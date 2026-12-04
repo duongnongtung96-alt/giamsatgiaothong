@@ -1,1 +1,2 @@
-﻿FAILED: Cloudflare Quick Tunnel provisioning unavailable (check quick_tunnel.log)
+﻿https://spy-parcel-appreciate-blonde.trycloudflare.com
+Updated: 2026-12-05 02:21:17

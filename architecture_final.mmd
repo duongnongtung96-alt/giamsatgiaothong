@@ -1,0 +1,123 @@
+flowchart TB
+    %% =========================================================================
+    %% KIẾN TRÚC TỔNG THỂ HỆ THỐNG GIÁM SÁT VI PHẠM GIAO THÔNG AI
+    %% Dự án tốt nghiệp - Phiên bản chính thức (architecture_final)
+    %% =========================================================================
+
+    subgraph CLIENT["1. NGƯỜI DÙNG & TRÌNH DUYỆT (Desktop / Mobile)"]
+        direction LR
+        GUEST["Khách truy cập (Guest)<br/>- Tra cứu biển số công khai<br/>- Phân tích ảnh/video công khai<br/>(Không cần đăng nhập)"]
+        ADMIN["Cán bộ / Admin<br/>- Đăng nhập phiên (Session Cookie)<br/>- Quản lý hồ sơ vi phạm & Camera<br/>- Hiệu chuẩn vạch dừng & Live Webcam"]
+    end
+
+    subgraph CF["2. HẠ TẦNG CLOUDFLARE EDGE (Chạy trên Cloudflare)"]
+        direction LR
+        PAGES["Cloudflare Pages – Frontend tĩnh<br/>https://giamsatgiaothong.pages.dev<br/>(index.html, admin/index.html, config.js)"]
+        PROXY["Pages Functions – API Reverse Proxy<br/>(functions/_proxy.js)<br/>Proxy cùng nguồn /api/*, /uploads/*, /results/*<br/>Chuyển tiếp Cookie & X-Forwarded-*"]
+        TUNNEL["Cloudflare Quick Tunnel<br/>(https://*.trycloudflare.com)<br/>Đường hầm mã hóa TLS 1.2+<br/>Tự đồng bộ BACKEND_ORIGIN + Watchdog"]
+    end
+
+    subgraph LAPTOP["3. MÁY CHỦ AI CỤC BỘ TRÊN LAPTOP (Local Windows Server)"]
+        direction TB
+
+        subgraph BACKEND["Tầng Web Backend & Bảo mật (127.0.0.1:5000)"]
+            direction LR
+            WAITRESS["Waitress WSGI + ProxyFix<br/>(wsgi_server.py, 8 threads)<br/>Single-instance trên 127.0.0.1:5000"]
+            FLASK["Flask Application (app.py)<br/>- /api/violations/search (Guest: chỉ trường công khai)<br/>- /api/violations, /api/admin/* (Admin: 403 với Guest)<br/>- /api/auth/status, /api/upload, /api/live-camera<br/>- Session Cookie, Rate Limit, Upload <= 100 MB"]
+            WAITRESS --> FLASK
+        end
+
+        subgraph AI_PIPE["Tầng Xử Lý AI (Luồng Nhận Diện & Xác Nhận Vi Phạm)"]
+            direction TB
+
+            subgraph DETECT["Nhận diện đồng thời trên từng khung hình (4 mô hình YOLO + CBAM)"]
+                direction LR
+                YOLOA["YOLO-A + CBAM<br/>(models/yoloA/best.pt)<br/>Phát hiện phương tiện<br/>(car, motorbike, bus, truck)"]
+                YOLOB["YOLO-B + CBAM<br/>(models/yoloB/best.pt)<br/>Phát hiện đèn tín hiệu<br/>(green, red, yellow)"]
+                YOLOD["YOLO-D + CBAM (tùy chọn)<br/>(models/yoloD/best.pt)<br/>Phân đoạn vạch dừng<br/>(stop_line)"]
+            end
+
+            subgraph LOGIC["Theo dõi, Làm mượt & Xác thực Hình học"]
+                direction LR
+                BYTETRACK["ByteTrack<br/>(PreTrackByteTracker)<br/>Gán & giữ Track ID phương tiện"]
+                SMOOTHER["SignalStateSmoother<br/>Làm mượt trạng thái đèn<br/>chống nhiễu từng frame"]
+                GEOM["Geometry & StopLine<br/>(stop_line_geometry.py,<br/>spatial_intelligence.py)<br/>Vùng ROI, hướng đi & vạch dừng"]
+            end
+
+            GATE["CrossingGate (crossing_gate.py)<br/>Xác thực phương tiện đi qua vạch dừng đúng hướng"]
+            ENGINE["ViolationEngine (violation_engine.py)<br/>Đối chiếu trạng thái ĐÈN ĐỎ + Vượt vạch dừng<br/>Chống trùng lặp theo Track ID"]
+
+            DECISION{"Xác nhận vi phạm<br/>vượt đèn đỏ?"}
+
+            subgraph VIOL_ONLY["NHÁNH CÓ ĐIỀU KIỆN: CHỈ CHẠY KHI XÁC NHẬN VI PHẠM"]
+                direction LR
+                YOLOC["YOLO-C + CBAM<br/>(models/yoloC/best.pt)<br/>Phát hiện khung biển số<br/>trên crop xe vi phạm"]
+                OCR["Tesseract OCR + PlateValidator<br/>(plate_validator.py)<br/>Đọc & chuẩn hóa biển số VN"]
+                YOLOC --> OCR
+            end
+
+            IGNORE["Không vi phạm<br/>Tiếp tục theo dõi frame kế tiếp<br/>(Bỏ qua YOLO-C & OCR)"]
+
+            YOLOA --> BYTETRACK
+            YOLOB --> SMOOTHER
+            YOLOD --> GEOM
+            BYTETRACK --> GATE
+            GEOM --> GATE
+            GATE --> ENGINE
+            SMOOTHER --> ENGINE
+            ENGINE --> DECISION
+            DECISION -- "Có (Vi phạm)" --> YOLOC
+            DECISION -- "Không" --> IGNORE
+        end
+
+        FLASK ==>|"Khung hình Video / Ảnh / Webcam"| DETECT
+        OCR ==>|"Kết quả vi phạm + Biển số + Crop bằng chứng"| FLASK
+    end
+
+    subgraph STORAGE["4. TẦNG LƯU TRỮ DỮ LIỆU (Local Data & Evidence Storage)"]
+        direction LR
+        SQLITE[("SQLite Database<br/>data/traffic_evidence.db<br/>- violations (hồ sơ vi phạm)<br/>- camera_zones (cấu hình ROI)<br/>- admin_accounts (tài khoản)")]
+        EVIDENCE[("Evidence & Media Storage<br/>- uploads/ (video, ảnh đầu vào)<br/>- results/web_outputs/evidence/<br/>(ảnh toàn cảnh, crop xe, crop biển số, video kết quả)")]
+    end
+
+    %% =========================================================================
+    %% LUỒNG REQUEST (ĐƯỜNG LIỀN) & RESPONSE (ĐƯỜNG NÉT ĐỨT)
+    %% =========================================================================
+    GUEST -->|"HTTPS Request (Giao diện / Tra cứu / Upload)"| PAGES
+    ADMIN -->|"HTTPS Request (Quản trị / Cấu hình / Live)"| PAGES
+    PAGES -->|"API / Media cùng nguồn"| PROXY
+    PROXY -->|"HTTPS Forward (BACKEND_ORIGIN)"| TUNNEL
+    TUNNEL -->|"HTTP Local (127.0.0.1:5000)"| WAITRESS
+
+    WAITRESS -.->|"HTTP Response (JSON / Media / Set-Cookie)"| TUNNEL
+    TUNNEL -.->|"HTTPS Response"| PROXY
+    PROXY -.->|"Same-Origin JSON / Ảnh / Video"| PAGES
+    PAGES -.->|"Hiển thị kết quả trên Desktop & Mobile"| GUEST
+    PAGES -.->|"Hiển thị Dashboard & Hồ sơ chi tiết"| ADMIN
+
+    %% =========================================================================
+    %% LUỒNG ĐỌC / GHI DỮ LIỆU
+    %% =========================================================================
+    FLASK -->|"Ghi hồ sơ vi phạm (Admin/Official)<br/>Đọc tra cứu biển số (/api/violations/search)"| SQLITE
+    SQLITE -.->|"Bản ghi vi phạm (đã lọc trường công khai cho Guest)"| FLASK
+    FLASK -->|"Lưu ảnh bằng chứng & video kết quả"| EVIDENCE
+    EVIDENCE -.->|"Phục vụ /uploads/* và /results/*"| FLASK
+
+    %% =========================================================================
+    %% PHÂN MÀU RÕ 4 PHÂN VÙNG HỆ THỐNG
+    %% =========================================================================
+    classDef clientStyle fill:#EBF5FF,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef cfStyle fill:#FFF7ED,stroke:#EA580C,stroke-width:2px,color:#431407
+    classDef backendStyle fill:#EEF2FF,stroke:#4338CA,stroke-width:2px,color:#1E1B4B
+    classDef aiStyle fill:#ECFDF5,stroke:#059669,stroke-width:2px,color:#064E3B
+    classDef condStyle fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
+    classDef storageStyle fill:#FAF5FF,stroke:#7E22CE,stroke-width:2px,color:#3B0764
+    classDef mutedStyle fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,color:#334155
+
+    class GUEST,ADMIN clientStyle
+    class PAGES,PROXY,TUNNEL cfStyle
+    class WAITRESS,FLASK backendStyle
+    class YOLOA,YOLOB,YOLOD,BYTETRACK,SMOOTHER,GEOM,GATE,ENGINE aiStyle
+    class DECISION,YOLOC,OCR condStyle
+    class IGNORE mutedStyle
+    class SQLITE,EVIDENCE storageStyle
