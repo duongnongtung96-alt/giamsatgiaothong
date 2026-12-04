@@ -67,6 +67,5 @@ HUONG_DAN_AP_PATCH.txt
 .DS_Store
 Thumbs.db
 
-# Cloudflare Pages generated build output & Wrangler local cache
-cloudflare_pages_dist/
+# Wrangler local cache (cloudflare_pages_dist/ is tracked ~204 KB so Cloudflare Pages GitHub deploy works with or without build command)
 .wrangler/

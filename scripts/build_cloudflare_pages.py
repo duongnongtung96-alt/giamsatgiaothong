@@ -1,4 +1,7 @@
-"""Build static Cloudflare Pages frontend bundle from Flask templates/index.html.
+"""Build static Cloudflare Pages frontend bundle from templates/index.html.
+
+Zero-dependency standalone builder (does NOT import app.py, torch, ultralytics, or cv2)
+so it runs cleanly both locally AND inside Cloudflare Pages' default build environment.
 
 Outputs to `cloudflare_pages_dist/`:
 - `index.html`        (public lookup, AI analysis, guide, admin login modal)
@@ -6,24 +9,26 @@ Outputs to `cloudflare_pages_dist/`:
 - `config.js`         (centralized API config; defaults to same-origin Pages Functions proxy)
 - `static/*`          (static assets such as demo-illustration.svg)
 - `_headers`          (Cloudflare Pages security & cache headers)
-
-Zero changes to Flask SSR behavior, YOLO models, SQLite DB, or local Waitress runtime.
 """
 
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import sys
-import tempfile
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
+TEMPLATE_PATH = ROOT / "templates" / "index.html"
 DIST_DIR = ROOT / "cloudflare_pages_dist"
+
+_URL_MAP = {
+    "index": "/",
+    "admin_dashboard": "/admin",
+    "staff_login": "/api/login",
+    "staff_logout": "/api/logout",
+}
 
 _CONFIG_SCRIPT_TAG = '<script src="/config.js"></script>\n'
 
@@ -87,6 +92,86 @@ _ADMIN_GUARD_SNIPPET = """<script>
 """
 
 
+def _url_for(endpoint: str, **_kwargs: Any) -> str:
+    if endpoint not in _URL_MAP:
+        raise KeyError(f"Unknown template url_for endpoint: {endpoint!r}")
+    return _URL_MAP[endpoint]
+
+
+def _render_with_stdlib_fallback(template_text: str, ctx: dict[str, Any]) -> str:
+    """Pure-stdlib Jinja2 subset renderer for templates/index.html when Jinja2 is unavailable."""
+    token_re = re.compile(r"\{%\s*(if\s+[^%]+?|elif\s+[^%]+?|else|endif)\s*%\}")
+
+    def eval_cond(expr: str) -> bool:
+        parts = [p.strip() for p in expr.split(" and ")]
+        for part in parts:
+            if part.startswith("not "):
+                if bool(ctx.get(part[4:].strip(), False)):
+                    return False
+            else:
+                if not bool(ctx.get(part, False)):
+                    return False
+        return True
+
+    def process_blocks(src: str) -> str:
+        out: list[str] = []
+        # stack entries: (parent_active, branch_active, any_branch_taken)
+        stack: list[tuple[bool, bool, bool]] = []
+        pos = 0
+        for m in token_re.finditer(src):
+            active = all(b for _, b, _ in stack)
+            if active:
+                out.append(src[pos : m.start()])
+            pos = m.end()
+            tag = m.group(1).strip()
+            if tag.startswith("if "):
+                cond = eval_cond(tag[3:])
+                taken = active and cond
+                stack.append((active, taken, taken))
+            elif tag.startswith("elif "):
+                parent_active, _, any_taken = stack.pop()
+                cond = eval_cond(tag[5:])
+                taken = parent_active and (not any_taken) and cond
+                stack.append((parent_active, taken, any_taken or taken))
+            elif tag == "else":
+                parent_active, _, any_taken = stack.pop()
+                taken = parent_active and (not any_taken)
+                stack.append((parent_active, taken, True))
+            elif tag == "endif":
+                stack.pop()
+        if all(b for _, b, _ in stack):
+            out.append(src[pos:])
+        return "".join(out)
+
+    rendered = process_blocks(template_text)
+
+    # Replace {{ ... }} expressions used in templates/index.html
+    def replace_expr(match: re.Match[str]) -> str:
+        expr = match.group(1).strip()
+        m_url = re.fullmatch(r"url_for\(\s*['\"]([A-Za-z0-9_]+)['\"]\s*\)", expr)
+        if m_url:
+            return _url_for(m_url.group(1))
+        m_tern = re.fullmatch(r"['\"]([^'\"]*)['\"]\s+if\s+([A-Za-z0-9_]+)\s+else\s+['\"]([^'\"]*)['\"]", expr)
+        if m_tern:
+            return m_tern.group(1) if ctx.get(m_tern.group(2)) else m_tern.group(3)
+        if expr in ctx:
+            return str(ctx[expr])
+        raise RuntimeError(f"Unsupported Jinja expression in stdlib fallback: {{{{ {expr} }}}}")
+
+    return re.sub(r"\{\{(.*?)\}\}", replace_expr, rendered)
+
+
+def _render_template_standalone(template_text: str, ctx: dict[str, Any]) -> str:
+    try:
+        from jinja2 import Environment
+
+        env = Environment(autoescape=True)
+        env.globals["url_for"] = _url_for
+        return env.from_string(template_text).render(**ctx)
+    except ImportError:
+        return _render_with_stdlib_fallback(template_text, ctx)
+
+
 def _inject_before_main_script(html: str, snippet: str) -> str:
     marker = "<script>\n(() => {"
     if marker not in html:
@@ -104,61 +189,33 @@ def _assert_clean_static_html(html: str, label: str) -> None:
 
 
 def build_cloudflare_pages(output_dir: Path = DIST_DIR) -> dict[str, int]:
-    # Isolate env so importing app never touches production DB or folders during static build
-    with tempfile.TemporaryDirectory(prefix="cf_pages_build_") as td:
-        td_path = Path(td)
-        prev_env = {k: os.environ.get(k) for k in ("TRAFFIC_AI_DB_PATH", "TRAFFIC_AI_UPLOAD_DIR", "TRAFFIC_AI_OUTPUT_DIR")}
-        os.environ["TRAFFIC_AI_DB_PATH"] = str(td_path / "build_noop.db")
-        os.environ["TRAFFIC_AI_UPLOAD_DIR"] = str(td_path / "uploads")
-        os.environ["TRAFFIC_AI_OUTPUT_DIR"] = str(td_path / "outputs")
-        try:
-            import app as traffic_app
-            from flask import render_template
+    template_text = TEMPLATE_PATH.read_text(encoding="utf-8")
 
-            common_ctx = dict(
-                source_url=None,
-                result_url=None,
-                stats={},
-                error=None,
-                gpu_status={"available": False},
-                model_status={"a": True, "b": True, "c": True, "d": True, "core_ready": True, "optional_stop_line_ready": True},
-                device_label="backend",
-                camera_zone={},
-            )
-
-            with traffic_app.app.test_request_context("/"):
-                public_html = render_template(
-                    "index.html",
-                    staff_authenticated=False,
-                    employee_code="",
-                    admin_view=False,
-                    show_admin_login=True,
-                    open_admin_login=False,
-                    auth_error=False,
-                    **common_ctx,
-                )
-
-            with traffic_app.app.test_request_context("/admin"):
-                admin_html = render_template(
-                    "index.html",
-                    staff_authenticated=True,
-                    employee_code="Admin",
-                    admin_view=True,
-                    show_admin_login=False,
-                    open_admin_login=False,
-                    auth_error=False,
-                    **common_ctx,
-                )
-        finally:
-            for k, v in prev_env.items():
-                if v is None:
-                    os.environ.pop(k, None)
-                else:
-                    os.environ[k] = v
+    public_html = _render_template_standalone(
+        template_text,
+        {
+            "staff_authenticated": False,
+            "employee_code": "",
+            "admin_view": False,
+            "show_admin_login": True,
+            "open_admin_login": False,
+            "auth_error": False,
+        },
+    )
+    admin_html = _render_template_standalone(
+        template_text,
+        {
+            "staff_authenticated": True,
+            "employee_code": "Admin",
+            "admin_view": True,
+            "show_admin_login": False,
+            "open_admin_login": False,
+            "auth_error": False,
+        },
+    )
 
     public_html = _inject_before_main_script(public_html, _PUBLIC_HYDRATE_SNIPPET)
     admin_html = _inject_before_main_script(admin_html, _ADMIN_GUARD_SNIPPET)
-    # Normalize any relative form action to /api/login
     public_html = re.sub(r'action="[^"]*/api/login"', 'action="/api/login"', public_html)
     admin_html = re.sub(r'action="[^"]*/api/login"', 'action="/api/login"', admin_html)
 
@@ -173,7 +230,6 @@ def build_cloudflare_pages(output_dir: Path = DIST_DIR) -> dict[str, int]:
     (output_dir / "index.html").write_text(public_html, encoding="utf-8")
     (output_dir / "admin" / "index.html").write_text(admin_html, encoding="utf-8")
 
-    # Centralized frontend API config (empty apiBaseUrl => same-origin Cloudflare Pages Functions proxy)
     (output_dir / "config.js").write_text(
         "// Centralized frontend runtime config for Cloudflare Pages.\n"
         "// Leave apiBaseUrl empty to use same-origin Pages Functions (/api/*, /uploads/*, /results/*).\n"
@@ -184,7 +240,6 @@ def build_cloudflare_pages(output_dir: Path = DIST_DIR) -> dict[str, int]:
         encoding="utf-8",
     )
 
-    # Security & caching headers for Cloudflare Pages
     (output_dir / "_headers").write_text(
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
