@@ -1,0 +1,5 @@
+video,decision_state,has_confirmed_enforcement_region,has_enforcement_ready_corridor,enforcement_eligible_detections,violation_engine_inputs,violations_emitted,ocr_calls
+cctv_6s_h264.mp4,NEEDS_CONFIRMATION,False,False,0,0,0,0
+giao_thong_nga_tu.mp4,NEEDS_CONFIRMATION,False,False,0,0,0,0
+Download.mp4,NEEDS_CONFIRMATION,False,False,0,0,0,0
+test_traffic.mp4,NEEDS_CONFIRMATION,False,False,0,0,0,0

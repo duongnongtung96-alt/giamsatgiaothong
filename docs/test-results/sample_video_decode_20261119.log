@@ -1,0 +1,7 @@
+Video: datasets/test_videos/test_traffic.mp4
+Resolution: 3840x2160
+FPS: 59.94006
+Declared frames: 497
+Decoded frames: 497
+Duration: 8.292s
+VIDEO_DECODE_PASS

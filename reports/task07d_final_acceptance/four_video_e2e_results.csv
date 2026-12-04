@@ -1,0 +1,5 @@
+video,frames_processed,geometry_status,violations,yolo_c_calls,tesseract_calls,temp_db_records,duplicate_count,evidence_count,evidence_readable,plate_classification,raw_ocr,final_plate,reason_code,audit_status
+cctv_6s_h264.mp4,96,ADMIN_CONFIRMED,1,4,0,1,0,3,3/3,UNVERIFIED,UNKNOWN,UNKNOWN,plate_crop_too_small,PASS
+giao_thong_nga_tu.mp4,52,ADMIN_CONFIRMED,0,0,0,0,0,0,0/0 (no violation),N/A,N/A,N/A,no_violation_ocr_not_invoked,PASS
+Download.mp4 (150f),150,NEEDS_CONFIRMATION,0,0,0,0,0,0,0/0 (no violation),N/A,N/A,N/A,geometry_unconfirmed_violation_blocked,PASS
+test_traffic.mp4 (30f),30,NEEDS_CONFIRMATION,0,0,0,0,0,0,0/0 (no violation),N/A,N/A,N/A,geometry_unconfirmed_violation_blocked,PASS

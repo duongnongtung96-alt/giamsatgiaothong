@@ -1,0 +1,5 @@
+video,decision_state,spatial_layers_populated,corridor_bindings,enforcement_ready_corridors,raw_detections,kept_after_filter,unique_tracks,corridor_tracks,opposing_tracks,cross_traffic_tracks,off_road_tracks,violations_emitted,yolo_c_ocr_calls,total_ms_per_frame,compare_overlay
+cctv_6s_h264.mp4,NEEDS_CONFIRMATION,2,0,0,167,167,5,0,0,0,4,0,0,127.01,reports/task13a_unified_spatial_intelligence/overlay_before_after/cctv_6s_h264_compare_f50.png
+giao_thong_nga_tu.mp4,NEEDS_CONFIRMATION,2,0,0,599,566,19,2,0,0,16,0,0,127.12,reports/task13a_unified_spatial_intelligence/overlay_before_after/giao_thong_nga_tu_compare_f27.png
+Download.mp4,NEEDS_CONFIRMATION,3,2,0,868,868,22,21,0,1,0,0,0,144.58,reports/task13a_unified_spatial_intelligence/overlay_before_after/Download_compare_f235.png
+test_traffic.mp4,NEEDS_CONFIRMATION,2,0,0,290,290,18,18,0,0,0,0,0,161.64,reports/task13a_unified_spatial_intelligence/overlay_before_after/d051f8f921b449a6b3e71aa4265c828c_test_traffic_compare_f259.png

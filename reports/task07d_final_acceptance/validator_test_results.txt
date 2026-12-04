@@ -1,0 +1,16 @@
+test_01_matrix_has_exact_62_specification_cases_and_separates_gt_vs_synthetic (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_01_matrix_has_exact_62_specification_cases_and_separates_gt_vs_synthetic) ... ok
+test_02_all_62_specification_matrix_cases_pass_exact_contract (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_02_all_62_specification_matrix_cases_pass_exact_contract) ... ok
+test_03_province_code_table_preserves_all_81_valid_2025_codes_and_rejects_19_invalid (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_03_province_code_table_preserves_all_81_valid_2025_codes_and_rejects_19_invalid) ... ok
+test_04_cd_dual_rule_strictly_separated_and_never_conflated (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_04_cd_dual_rule_strictly_separated_and_never_conflated) ... ok
+test_05_legacy_4digit_59X1_1234_never_corrupted_to_59X_112_34 (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_05_legacy_4digit_59X1_1234_never_corrupted_to_59X_112_34) ... ok
+test_06_no_character_substitution_O0_I1_S5_B8 (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_06_no_character_substitution_O0_I1_S5_B8) ... ok
+test_07_incomplete_special_series_rejected (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_07_incomplete_special_series_rejected) ... ok
+test_08_backward_compatible_app_wrappers_and_s036_support (tests.test_plate_validator.VietnamesePlateValidatorSpecTests.test_08_backward_compatible_app_wrappers_and_s036_support) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK
+
+EXIT_CODE=0
+ELAPSED_SECONDS=2.881

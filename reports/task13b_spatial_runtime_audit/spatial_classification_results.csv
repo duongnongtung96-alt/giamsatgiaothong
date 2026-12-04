@@ -1,0 +1,17 @@
+video,object_category,detection_count
+cctv_6s_h264.mp4,corridor_pending,4
+cctv_6s_h264.mp4,off_road_or_sidewalk,156
+cctv_6s_h264.mp4,unstable_detection,4
+giao_thong_nga_tu.mp4,corridor_pending,101
+giao_thong_nga_tu.mp4,noise_box,8
+giao_thong_nga_tu.mp4,off_road_or_sidewalk,432
+giao_thong_nga_tu.mp4,unstable_detection,16
+Download.mp4,corridor_aligned,76
+Download.mp4,corridor_edge_valid,10
+Download.mp4,corridor_pending,534
+Download.mp4,cross_traffic,33
+Download.mp4,distant_valid,200
+Download.mp4,opposing_lane,2
+test_traffic.mp4,corridor_pending,274
+test_traffic.mp4,off_road_or_sidewalk,5
+test_traffic.mp4,unstable_detection,2

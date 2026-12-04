@@ -1,0 +1,8 @@
+video,short,signal_roi,red_frames,yellow_frames,green_frames,unknown_frames,unconfirmed_road_taillight_guard
+1795532625388_213613169602811173_4786259612591525823.mp4,388,"[574, 14, 729, 90]",52,0,0,67,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+1795532625398_213613169602811173_4786259612591525823.mp4,398,"[1033, 179, 1105, 382]",104,0,0,42,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+1795532625410_213613169602811173_4786259612591525823.mp4,410,"[675, 0, 829, 65]",13,0,0,120,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+1795532625420_213613169602811173_4786259612591525823.mp4,420,"[1031, 183, 1103, 376]",130,0,0,1,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+1795532625428_213613169602811173_4786259612591525823.mp4,428,"[554, 0, 637, 135]",103,0,0,1,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+cctv_6s_h264.mp4,cctv_6s,"[241, 0, 353, 46]",95,0,0,1,ACTIVE (cy<=0.58H & outside_vehicle_bbox)
+Download.mp4,Download,"[476, 54, 602, 109]",3,104,43,302,ACTIVE (cy<=0.58H & outside_vehicle_bbox)

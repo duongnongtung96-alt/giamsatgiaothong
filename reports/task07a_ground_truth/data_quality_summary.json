@@ -1,0 +1,130 @@
+{
+  "task": "TASK_07A_VIETNAMESE_LICENSE_PLATE_GROUND_TRUTH_INVENTORY",
+  "mode": "READ_ONLY",
+  "generated_at": "2026-11-23T16:16:46.693931+07:00",
+  "total_samples_inventoried": 40,
+  "breakdown_by_source_cohort": {
+    "task05_ocr_diagnostic_samples_S001_S038": 38,
+    "supplementary_unique_upload_images_S039_S040": 2
+  },
+  "ground_truth_status_counts": {
+    "VERIFIED": 13,
+    "UNVERIFIED": 9,
+    "UNREADABLE": 18
+  },
+  "distinct_verified_physical_plates": {
+    "count": 10,
+    "plates": [
+      "20A-155.46",
+      "20AK-025.57",
+      "20B1-267.35",
+      "51A-175.56",
+      "59K2-894.26",
+      "59S2-114.42",
+      "59S2-920.06",
+      "59X3-080.50",
+      "59X3-280.30",
+      "77E1-264.54"
+    ],
+    "duplicate_scene_note": "S031/S032/S033 (4K still sample.jpg) depict the same 3 physical motorbikes as S015/S014/S018 (test_traffic.mp4): 77E1-264.54, 59X3-080.50, 59X3-280.30. Thus 13 VERIFIED crops correspond to 10 distinct physical plates."
+  },
+  "plate_layout_counts_all_40": {
+    "ONE_LINE": 3,
+    "TWO_LINE": 30,
+    "UNKNOWN": 7
+  },
+  "plate_layout_counts_verified_13": {
+    "ONE_LINE": 2,
+    "TWO_LINE": 11
+  },
+  "tiny_crop_lt_28x12_count": 15,
+  "tiny_crop_sample_ids": [
+    "S001",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007",
+    "S008",
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S013",
+    "S026",
+    "S027",
+    "S040"
+  ],
+  "yolo_c_false_positive_non_plate_ids": [
+    "S020",
+    "S030"
+  ],
+  "usable_for_validator_testing": {
+    "verified_real_samples_count": 13,
+    "verified_distinct_plates_count": 10,
+    "verified_sample_ids": [
+      "S002",
+      "S014",
+      "S015",
+      "S016",
+      "S018",
+      "S019",
+      "S031",
+      "S032",
+      "S033",
+      "S034",
+      "S035",
+      "S036",
+      "S037"
+    ],
+    "unverified_excluded_ids": [
+      "S017",
+      "S021",
+      "S022",
+      "S023",
+      "S024",
+      "S025",
+      "S028",
+      "S038",
+      "S039"
+    ],
+    "unreadable_excluded_ids": [
+      "S001",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S010",
+      "S011",
+      "S012",
+      "S013",
+      "S020",
+      "S026",
+      "S027",
+      "S029",
+      "S030",
+      "S040"
+    ]
+  },
+  "current_validator_baseline_on_verified_13": {
+    "accepted_exact_match": 12,
+    "false_rejected": 1,
+    "false_rejected_ids": [
+      "VERIFIED_S036"
+    ],
+    "critical_bugs_found": [
+      "FALSE_REJECT on verified real 2-letter motorbike plate S036 ('20-AK 025.57' -> UNKNOWN)",
+      "FALSE_ACCEPT_MISFORMAT on legacy 4-digit motorbike plate ('59X1-1234' -> corrupted into '59X-112.34')",
+      "FALSE_ACCEPT on invalid Vietnamese province codes ('00A-123.45', '10A-123.45' accepted by bare \\d{2})",
+      "No validation of disallowed series letters (I/O/Q/W/J pending TT 24/2023 & TT 79/2024 check in Task 07B)",
+      "Special formats (LD, RM, MD1) and legacy 4-digit car (29A-1234) currently rejected without explicit policy"
+    ]
+  },
+  "read_only_integrity": {
+    "protected_files_checked": 12,
+    "all_unchanged": true
+  }
+}

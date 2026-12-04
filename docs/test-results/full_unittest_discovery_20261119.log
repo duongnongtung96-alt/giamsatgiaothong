@@ -1,0 +1,201 @@
+test_admin_features (unittest.loader._FailedTest.test_admin_features) ... ERROR
+test_app_basic (unittest.loader._FailedTest.test_app_basic) ... ERROR
+test_camera_config (unittest.loader._FailedTest.test_camera_config) ... ERROR
+test_evidence_persistence (unittest.loader._FailedTest.test_evidence_persistence) ... ERROR
+test_class_aware_nms_deduplicates_overlap_but_keeps_other_class (test_media_analysis_context.MediaAnalysisContextTests.test_class_aware_nms_deduplicates_overlap_but_keeps_other_class) ... ok
+test_confirmed_geometry_is_validated_and_kept_per_context (test_media_analysis_context.MediaAnalysisContextTests.test_confirmed_geometry_is_validated_and_kept_per_context) ... ok
+test_confirmed_geometry_rejects_out_of_frame_and_unsupported_direction (test_media_analysis_context.MediaAnalysisContextTests.test_confirmed_geometry_rejects_out_of_frame_and_unsupported_direction) ... ok
+test_consistent_trajectories_and_road_markings_create_candidates_not_confirmation (test_media_analysis_context.MediaAnalysisContextTests.test_consistent_trajectories_and_road_markings_create_candidates_not_confirmation) ... ok
+test_missing_signal_detector_does_not_invent_signal_roi (test_media_analysis_context.MediaAnalysisContextTests.test_missing_signal_detector_does_not_invent_signal_roi) ... ok
+test_multiple_hough_lines_remain_ambiguous (test_media_analysis_context.MediaAnalysisContextTests.test_multiple_hough_lines_remain_ambiguous) ... ok
+test_no_stop_line_keeps_stop_line_unknown_or_unconfirmed (test_media_analysis_context.MediaAnalysisContextTests.test_no_stop_line_keeps_stop_line_unknown_or_unconfirmed) ... ok
+test_normalized_geometry_is_stable_across_resolution_changes (test_media_analysis_context.MediaAnalysisContextTests.test_normalized_geometry_is_stable_across_resolution_changes) ... ok
+test_overlapping_tiles_cover_frame_with_expected_overlap (test_media_analysis_context.MediaAnalysisContextTests.test_overlapping_tiles_cover_frame_with_expected_overlap) ... ok
+test_short_or_static_vehicle_tracks_cannot_estimate_direction (test_media_analysis_context.MediaAnalysisContextTests.test_short_or_static_vehicle_tracks_cannot_estimate_direction) ... ok
+test_static_detections_keep_road_geometry_unknown_and_signal_candidate_isolated (test_media_analysis_context.MediaAnalysisContextTests.test_static_detections_keep_road_geometry_unknown_and_signal_candidate_isolated) ... ok
+test_three_geometry_decision_states_remain_distinct (test_media_analysis_context.MediaAnalysisContextTests.test_three_geometry_decision_states_remain_distinct) ... ok
+test_tile_box_mapping_scales_back_to_original_frame (test_media_analysis_context.MediaAnalysisContextTests.test_tile_box_mapping_scales_back_to_original_frame) ... ok
+test_uncertain_geometry_never_becomes_violation_eligible (test_media_analysis_context.MediaAnalysisContextTests.test_uncertain_geometry_never_becomes_violation_eligible) ... ok
+test_unconfirmed_upload_geometry_cannot_emit_violation (test_media_analysis_context.MediaAnalysisContextTests.test_unconfirmed_upload_geometry_cannot_emit_violation) ... ok
+test_upload_geometry_builds_vertical_stop_line_candidates_for_left_and_right_traffic (test_media_analysis_context.MediaAnalysisContextTests.test_upload_geometry_builds_vertical_stop_line_candidates_for_left_and_right_traffic) ... ok
+test_pipeline_components (unittest.loader._FailedTest.test_pipeline_components) ... ERROR
+test_aborted_red_crossing_cannot_leak_into_later_green_crossing (test_temporal_evidence.TemporalSequenceTests.test_aborted_red_crossing_cannot_leak_into_later_green_crossing) ... ok
+test_crossing_outside_finite_stop_line_segment_is_rejected (test_temporal_evidence.TemporalSequenceTests.test_crossing_outside_finite_stop_line_segment_is_rejected) ... ok
+test_crossing_requires_correct_direction_for_vertical_line (test_temporal_evidence.TemporalSequenceTests.test_crossing_requires_correct_direction_for_vertical_line) ... ok
+test_green_crossing_then_red_is_not_retroactive (test_temporal_evidence.TemporalSequenceTests.test_green_crossing_then_red_is_not_retroactive) ... ok
+test_interpolated_crossing_timestamp_is_between_previous_and_current_frame (test_temporal_evidence.TemporalSequenceTests.test_interpolated_crossing_timestamp_is_between_previous_and_current_frame) ... ok
+test_red_at_physical_crossing_is_kept_when_confirmation_frame_is_green (test_temporal_evidence.TemporalSequenceTests.test_red_at_physical_crossing_is_kept_when_confirmation_frame_is_green) ... ok
+test_reset_and_new_job_do_not_reuse_before_line_history (test_temporal_evidence.TemporalSequenceTests.test_reset_and_new_job_do_not_reuse_before_line_history) ... ok
+test_signal_intervals_are_timestamped_without_unknown_as_red (test_temporal_evidence.TemporalSequenceTests.test_signal_intervals_are_timestamped_without_unknown_as_red) ... ok
+test_signal_smoother_does_not_emit_stale_red_on_green_or_conflict (test_temporal_evidence.TemporalSequenceTests.test_signal_smoother_does_not_emit_stale_red_on_green_or_conflict) ... ok
+test_slow_red_crossing_accumulates_across_hysteresis_band (test_temporal_evidence.TemporalSequenceTests.test_slow_red_crossing_accumulates_across_hysteresis_band) ... ok
+test_stopped_unknown_new_track_and_duplicate (test_temporal_evidence.TemporalSequenceTests.test_stopped_unknown_new_track_and_duplicate) ... ok
+test_unknown_at_physical_crossing_never_becomes_violation (test_temporal_evidence.TemporalSequenceTests.test_unknown_at_physical_crossing_never_becomes_violation) ... ok
+test_up_direction_and_long_detection_gap (test_temporal_evidence.TemporalSequenceTests.test_up_direction_and_long_detection_gap) ... ok
+test_vertical_stop_line_supports_left_and_right_direction (test_temporal_evidence.TemporalSequenceTests.test_vertical_stop_line_supports_left_and_right_direction) ... ok
+test_three_model_runtime (unittest.loader._FailedTest.test_three_model_runtime) ... ERROR
+test_lane_roi_and_cardinal_direction_are_required (test_vehicle_tracking.VehicleTrackingTests.test_lane_roi_and_cardinal_direction_are_required) ... ok
+test_lane_roi_point_check_accepts_rectangle_and_polygon (test_vehicle_tracking.VehicleTrackingTests.test_lane_roi_point_check_accepts_rectangle_and_polygon) ... ok
+test_nearby_short_gap_track_id_switch_is_merged (test_vehicle_tracking.VehicleTrackingTests.test_nearby_short_gap_track_id_switch_is_merged) ... ok
+test_polygon_lane_membership_uses_vehicle_bottom_center (test_vehicle_tracking.VehicleTrackingTests.test_polygon_lane_membership_uses_vehicle_bottom_center) ... ok
+test_repeated_boxes_for_one_track_count_as_one_vehicle (test_vehicle_tracking.VehicleTrackingTests.test_repeated_boxes_for_one_track_count_as_one_vehicle) ... ok
+test_reused_id_after_long_gap_starts_new_vehicle_generation (test_vehicle_tracking.VehicleTrackingTests.test_reused_id_after_long_gap_starts_new_vehicle_generation) ... ok
+test_reverse_direction_is_rejected_and_track_state_expires (test_vehicle_tracking.VehicleTrackingTests.test_reverse_direction_is_rejected_and_track_state_expires) ... ok
+test_side_by_side_same_class_tracks_are_not_merged_by_proximity (test_vehicle_tracking.VehicleTrackingTests.test_side_by_side_same_class_tracks_are_not_merged_by_proximity) ... ok
+test_single_frame_track_is_not_counted_as_a_vehicle (test_vehicle_tracking.VehicleTrackingTests.test_single_frame_track_is_not_counted_as_a_vehicle) ... ok
+test_violation_history_can_be_forgotten_and_pruned (test_vehicle_tracking.VehicleTrackingTests.test_violation_history_can_be_forgotten_and_pruned) ... ok
+test_video_delivery (unittest.loader._FailedTest.test_video_delivery) ... ERROR
+test_violation_logic (unittest.loader._FailedTest.test_violation_logic) ... ERROR
+
+======================================================================
+ERROR: test_admin_features (unittest.loader._FailedTest.test_admin_features)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_admin_features
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_admin_features.py", line 9, in <module>
+    from _test_support import app_module
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_app_basic (unittest.loader._FailedTest.test_app_basic)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_app_basic
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_app_basic.py", line 4, in <module>
+    from _test_support import THREE_MODEL_PATHS, app_module
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_camera_config (unittest.loader._FailedTest.test_camera_config)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_camera_config
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_camera_config.py", line 6, in <module>
+    from _test_support import app_module as runtime
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_evidence_persistence (unittest.loader._FailedTest.test_evidence_persistence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_evidence_persistence
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_evidence_persistence.py", line 12, in <module>
+    from _test_support import app_module as runtime
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_pipeline_components (unittest.loader._FailedTest.test_pipeline_components)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pipeline_components
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_pipeline_components.py", line 9, in <module>
+    from _test_support import app_module
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_three_model_runtime (unittest.loader._FailedTest.test_three_model_runtime)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_three_model_runtime
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_three_model_runtime.py", line 9, in <module>
+    from ultralytics.engine.results import Results
+ModuleNotFoundError: No module named 'ultralytics'
+
+
+======================================================================
+ERROR: test_video_delivery (unittest.loader._FailedTest.test_video_delivery)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_video_delivery
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_video_delivery.py", line 8, in <module>
+    from _test_support import app_module as runtime
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+======================================================================
+ERROR: test_violation_logic (unittest.loader._FailedTest.test_violation_logic)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_violation_logic
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/traffic_ai_project_full_review/tests/test_violation_logic.py", line 3, in <module>
+    from _test_support import app_module
+  File "/mnt/data/traffic_ai_project_full_review/tests/_test_support.py", line 18, in <module>
+    import app as app_module
+  File "/mnt/data/traffic_ai_project_full_review/app.py", line 29, in <module>
+    from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+ModuleNotFoundError: No module named 'flask'
+
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.553s
+
+FAILED (errors=8)

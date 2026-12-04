@@ -1,0 +1,23 @@
+{
+  "plate_masks": 222,
+  "run_plate_only_occluded": {
+    "run_label": "run_plate_only_occluded",
+    "job_id": "task34-run_plate_only_occluded-1795930833",
+    "input_video": "neutral_plate_only_occluded.mp4",
+    "input_sha256": "75823593c308a8ae59075b50a175a59b1fd0fb3cbf01738334bbe165580e7c10",
+    "yoloc_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+    "yoloc_checkpoint_sha256": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "decision_state": "NEEDS_CONFIRMATION",
+    "is_violation_ready": false,
+    "violation_count": 0,
+    "violation_events": [],
+    "yoloc_call_count": 0,
+    "yoloc_boxes_detected_total": 0,
+    "yoloc_sample_calls": [],
+    "tesseract_call_count": 0,
+    "tesseract_calls": [],
+    "db_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task34_reliability\\phase1_ocr\\run_plate_only_occluded\\run_plate_only_occluded.db",
+    "db_rows": [],
+    "evidence_files": {}
+  }
+}

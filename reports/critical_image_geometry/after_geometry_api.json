@@ -1,0 +1,204 @@
+{
+  "geometry_status": "NEEDS_GEOMETRY_REVIEW",
+  "is_violation_ready": false,
+  "note": "Ảnh tĩnh không có quỹ đạo thời gian; chỉ hiển thị hình học ở trạng thái DETECTED/ESTIMATED/CANDIDATE, không xử lý vi phạm.",
+  "road_roi": {
+    "polygon": [
+      [
+        137,
+        136
+      ],
+      [
+        618,
+        136
+      ],
+      [
+        824,
+        610
+      ],
+      [
+        69,
+        610
+      ]
+    ],
+    "status": "ESTIMATED"
+  },
+  "lanes": [
+    {
+      "lane_id": "LANE-1",
+      "label": "Làn 1 (rẽ trái)",
+      "polygon": [
+        [
+          162,
+          275
+        ],
+        [
+          428,
+          275
+        ],
+        [
+          453,
+          569
+        ],
+        [
+          137,
+          569
+        ]
+      ],
+      "status": "ESTIMATED",
+      "associated_signal_state": "green"
+    },
+    {
+      "lane_id": "LANE-2",
+      "label": "Làn 2 (đi thẳng)",
+      "polygon": [
+        [
+          477,
+          275
+        ],
+        [
+          731,
+          275
+        ],
+        [
+          755,
+          569
+        ],
+        [
+          453,
+          569
+        ]
+      ],
+      "status": "ESTIMATED",
+      "associated_signal_state": "red"
+    }
+  ],
+  "enforcement_corridor": {
+    "lane_id": "LANE-2",
+    "label": "Enforcement Corridor (Làn 2 (đi thẳng))",
+    "polygon": [
+      [
+        477,
+        275
+      ],
+      [
+        731,
+        275
+      ],
+      [
+        755,
+        569
+      ],
+      [
+        453,
+        569
+      ]
+    ],
+    "status": "CANDIDATE"
+  },
+  "stop_line": {
+    "endpoints": [
+      146,
+      569,
+      725,
+      569
+    ],
+    "source": "yoloD+opencv_hough",
+    "confidence": 0.534,
+    "white_paint_ratio": 0.946,
+    "status": "CANDIDATE"
+  },
+  "stop_line_candidates": [
+    {
+      "endpoints": [
+        146,
+        559,
+        725,
+        573
+      ],
+      "source": "yoloD",
+      "confidence": 0.1833,
+      "white_paint_ratio": 0.518,
+      "angle_deg": 1.39,
+      "status": "CANDIDATE"
+    },
+    {
+      "endpoints": [
+        365,
+        575,
+        855,
+        556
+      ],
+      "source": "yoloD",
+      "confidence": 0.147,
+      "white_paint_ratio": 0.393,
+      "angle_deg": 2.22,
+      "status": "CANDIDATE"
+    },
+    {
+      "endpoints": [
+        121,
+        560,
+        453,
+        575
+      ],
+      "source": "yoloD",
+      "confidence": 0.0813,
+      "white_paint_ratio": 0.622,
+      "angle_deg": 2.59,
+      "status": "CANDIDATE"
+    },
+    {
+      "endpoints": [
+        157,
+        572,
+        380,
+        572
+      ],
+      "source": "opencv_hough",
+      "confidence": 0.534,
+      "white_paint_ratio": 0.946,
+      "angle_deg": 0.0,
+      "status": "CANDIDATE"
+    }
+  ],
+  "rejected_markings": [],
+  "signal_associations": [
+    {
+      "signal_id": "SIG-1",
+      "lane_id": "LANE-1",
+      "lane_label": "Làn 1 (rẽ trái)",
+      "signal_bbox": [
+        331,
+        35,
+        358,
+        117
+      ],
+      "signal_state": "green",
+      "confidence": 0.807,
+      "target_point": [
+        295,
+        340
+      ],
+      "status": "ESTIMATED"
+    },
+    {
+      "signal_id": "SIG-2",
+      "lane_id": "LANE-2",
+      "lane_label": "Làn 2 (đi thẳng)",
+      "signal_bbox": [
+        547,
+        31,
+        577,
+        114
+      ],
+      "signal_state": "red",
+      "confidence": 0.725,
+      "target_point": [
+        604,
+        340
+      ],
+      "status": "ESTIMATED"
+    }
+  ]
+}

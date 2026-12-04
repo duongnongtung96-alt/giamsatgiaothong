@@ -1,0 +1,297 @@
+{
+  "checkpoint": "models\\yoloB\\best.pt",
+  "checkpoint_sha256": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+  "imgsz": 640,
+  "conf": 0.001,
+  "reliable_conf": 0.25,
+  "elapsed_s": 4.337706800000888,
+  "images_per_second": 5.5328774180853095,
+  "detections": [
+    {
+      "sample_id": "b10861283b_01",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_01_frame_000000_t_0000.000.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "class_id": 2,
+      "class_name": "vang",
+      "confidence": 0.0017159291310235858,
+      "reliable_at_0_25": false,
+      "bbox_xyxy": [
+        3079.311279296875,
+        905.1763916015625,
+        3131.53662109375,
+        1394.4803466796875
+      ],
+      "bbox_width": 52.225341796875,
+      "bbox_height": 489.303955078125,
+      "bbox_area_fraction": 0.0030808818992227316
+    }
+  ],
+  "frame_summaries": [
+    {
+      "sample_id": "b10861283b_01",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_01_frame_000000_t_0000.000.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "detections_at_0.001": 1,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0017159291310235858,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_02",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_02_frame_000045_t_0000.751.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 45,
+      "timestamp_s": 0.75075,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_03",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_03_frame_000090_t_0001.502.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 90,
+      "timestamp_s": 1.5015,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_04",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_04_frame_000135_t_0002.252.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 135,
+      "timestamp_s": 2.25225,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_05",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_05_frame_000180_t_0003.003.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 180,
+      "timestamp_s": 3.003,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_06",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_06_frame_000225_t_0003.754.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 225,
+      "timestamp_s": 3.75375,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_07",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_07_frame_000271_t_0004.521.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 271,
+      "timestamp_s": 4.521183,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_08",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_08_frame_000316_t_0005.272.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 316,
+      "timestamp_s": 5.271933,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_09",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_09_frame_000361_t_0006.023.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 361,
+      "timestamp_s": 6.022683,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_10",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_10_frame_000406_t_0006.773.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 406,
+      "timestamp_s": 6.773433,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_11",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_11_frame_000451_t_0007.524.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 451,
+      "timestamp_s": 7.524183,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "b10861283b_12",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_12_frame_000496_t_0008.275.jpg",
+      "video_source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 496,
+      "timestamp_s": 8.274933,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_01",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_01_frame_000000_t_0000.000.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_02",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_02_frame_000025_t_0001.562.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 25,
+      "timestamp_s": 1.5625,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_03",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_03_frame_000051_t_0003.188.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 51,
+      "timestamp_s": 3.1875,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_04",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_04_frame_000076_t_0004.750.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 76,
+      "timestamp_s": 4.75,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_05",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_05_frame_000102_t_0006.375.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 102,
+      "timestamp_s": 6.375,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_06",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_06_frame_000127_t_0007.938.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 127,
+      "timestamp_s": 7.9375,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_07",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_07_frame_000153_t_0009.562.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 153,
+      "timestamp_s": 9.5625,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_08",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_08_frame_000178_t_0011.125.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 178,
+      "timestamp_s": 11.125,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_09",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_09_frame_000204_t_0012.750.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 204,
+      "timestamp_s": 12.75,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_10",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_10_frame_000229_t_0014.312.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 229,
+      "timestamp_s": 14.3125,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_11",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_11_frame_000255_t_0015.938.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 255,
+      "timestamp_s": 15.9375,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    },
+    {
+      "sample_id": "27cc634e03_12",
+      "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_12_frame_000280_t_0017.500.jpg",
+      "video_source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 280,
+      "timestamp_s": 17.5,
+      "detections_at_0.001": 0,
+      "reliable_detections_at_0.25": 0,
+      "max_confidence": 0.0,
+      "note": "No ground truth label; inference is diagnostic only"
+    }
+  ]
+}

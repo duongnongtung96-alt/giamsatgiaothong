@@ -1,0 +1,65 @@
+{
+  "profile": "v1",
+  "device": "cpu",
+  "checkpoint": "models\\yoloB\\best.pt",
+  "model_names": {
+    "0": "do",
+    "1": "unknown",
+    "2": "vang",
+    "3": "xanh"
+  },
+  "all_three_models_loaded": true,
+  "sample_count": 1,
+  "raw_signal_state_counts": {
+    "unknown": 1
+  },
+  "smoothed_signal_state_counts": {
+    "unknown": 1
+  },
+  "full_frame_diagnostic_state_counts_roi_ignored": {
+    "unknown": 1
+  },
+  "total_signal_detections": 0,
+  "total_vehicle_detections": 10,
+  "total_plate_detections": 2,
+  "engine_evaluate_calls": 10,
+  "engine_states_received": {
+    "unknown": 10
+  },
+  "violation_events": 0,
+  "samples": [
+    {
+      "sample_id": "b10861283b_01",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 10,
+      "plate_detections": 2,
+      "engine_evaluate_calls": 10,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\runtime_profiles\\v1\\annotated\\b10861283b_01_frame_000000_t_0000.000.jpg"
+    }
+  ]
+}

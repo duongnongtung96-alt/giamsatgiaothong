@@ -1,0 +1,43 @@
+{
+  "model": "Hybrid YOLO11n + CBAM",
+  "dataset": "YOLOB_FINAL_35K",
+  "training_epochs": 50,
+  "total_images": 35000,
+  "train_images": 24500,
+  "validation_images": 7000,
+  "test_images": 3500,
+  "class_mapping": {
+    "0": "green",
+    "1": "red",
+    "2": "yellow"
+  },
+  "test_metrics": {
+    "precision": 0.9559953428118092,
+    "recall": 0.869029172115528,
+    "mAP50": 0.9031059249228884,
+    "mAP50_95": 0.705798394313726
+  },
+  "best_checkpoint": "/content/drive/MyDrive/Traffic_AI_Graduation/training_results/yolo_B/YOLOB_HYBRID_CBAM_35K_50E_RERUN/weights/best.pt",
+  "last_checkpoint": "/content/drive/MyDrive/Traffic_AI_Graduation/training_results/yolo_B/YOLOB_HYBRID_CBAM_35K_50E_RERUN/weights/last.pt",
+  "test_date": "2026-12-01T04:09:26.589399",
+  "per_class": {
+    "green": {
+      "precision": 0.953905728555528,
+      "recall": 0.8084581973208805,
+      "mAP50": 0.8541800566673169,
+      "mAP50_95": 0.6653630859575915
+    },
+    "red": {
+      "precision": 0.9373665886708024,
+      "recall": 0.874758407421724,
+      "mAP50": 0.9073261660505407,
+      "mAP50_95": 0.6646493400485332
+    },
+    "yellow": {
+      "precision": 0.9767137112090969,
+      "recall": 0.9238709116039797,
+      "mAP50": 0.9478115520508074,
+      "mAP50_95": 0.7873827569350531
+    }
+  }
+}

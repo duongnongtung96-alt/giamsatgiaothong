@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.1.0-task07b1-consistency-review",
+  "status": "SPECIFICATION_ONLY_READ_ONLY",
+  "generated_at": "2026-11-23T17:38:58.064543+07:00",
+  "changelog_from_07b": [
+    "Tách trạng thái LEGACY_CANDIDATE (khớp hình dạng biển cũ nhưng thiếu chứng cứ ngày đăng ký) khỏi LEGACY_TRANSITIONAL (chỉ gán khi có registration_period hoặc bằng chứng chuyển tiếp độc lập).",
+    "Tách dứt khoát sê-ri CD thành 2 quy tắc & 2 trạng thái riêng: (1) CD hiện hành cho xe máy chuyên dùng theo Điều 37 khoản 5 điểm e (-> SPECIAL_SERIES khi có vehicle_type phù hợp), (2) CD chuyển tiếp theo Điều 39 (-> LEGACY_TRANSITIONAL khi có registration_period=pre_2025_01_01), và (3) CD thiếu context -> UNVERIFIED.",
+    "Cập nhật chính xác viện dẫn Điều 37 khoản 5 điểm e (cho CD, RM, KT, HC) thay cho điểm đ.",
+    "Chuẩn hóa giao diện Context-Aware Validation với 5 đầu vào tùy chọn (raw_text, vehicle_type, plate_color, registration_period, source_image_quality) và chính sách fallback an toàn khi thiếu context.",
+    "Bổ sung bất biến đa mã trên mỗi tỉnh mới sau sắp xếp 2025 (unit_to_codes 1-nhiều, tuyệt đối không loại bỏ mã cũ hợp lệ) và bất biến raw_text bất biến tuyệt đối.",
+    "Mở rộng validator_test_matrix.csv từ 49 lên 62 test cases (bổ sung trọn bộ 12 nhóm test bắt buộc của Task 07B.1 + cột context đầy đủ và nhãn tách biệt SYNTHETIC_NOT_GROUND_TRUTH)."
+  ],
+  "legal_basis": {
+    "primary_document": "41/VBHN-BCA (11/09/2025) hợp nhất 79/2024/TT-BCA, 13/2025/TT-BCA, 51/2025/TT-BCA",
+    "effective_date_provinces": "2025-07-01",
+    "consolidation_date": "2025-09-11",
+    "key_provisions": [
+      "Điều 37 khoản 5 điểm a, b, c, đ: màu sắc, tập 11 chữ cái biển xanh, tập 20 chữ cái nền trắng/vàng, mô tô nền trắng 2 chữ cái, dải 000.01..999.99",
+      "Điều 37 khoản 5 điểm e: 4 sê-ri riêng hiện hành CD (xe máy chuyên dùng), RM (rơmoóc/sơ mi rơmoóc), KT (doanh nghiệp quân đội), HC (ô tô hạn chế/4 bánh gắn động cơ)",
+      "Điều 37 khoản 6: biển xe nước ngoài (NG, QT, CV, NN - ngoài phạm vi mặc định Task 07C)",
+      "Điều 39 khoản 1, khoản 3: biển 5 số định danh cấp trước 01/01/2025; điều khoản chuyển tiếp cho biển 3 số, 4 số và 9 ký hiệu (MK, TĐ, LD, DA, MĐ, R, CT, LB, CD cũ)",
+      "Phụ lục số 02 (51/2025/TT-BCA hiệu lực 01/07/2025): 34 tỉnh/thành sau sắp xếp + Cục CSGT (80) = 81 mã địa phương hợp lệ",
+      "Thông tư 81/2024/TT-BCA & QCVN 08:2024/BCA"
+    ],
+    "legal_unverified_items": [
+      "Biến thể chữ số phụ hiếm gặp của các sê-ri đặc thù ngoài MĐ1..MĐ9 lịch sử và một số mẫu biển 3 số trước 2010 chưa trích xuất trực tiếp từ bản vẽ QCVN 08:2024/BCA.",
+      "Chính sách mở rộng sang biển số nước ngoài (NG, QT, CV, NN - Điều 37 khoản 6)."
+    ]
+  },
+  "classifications": {
+    "CURRENT_STANDARD": "Cấu trúc, mã địa phương 2025, sê-ri chuẩn (20 chữ cái dân sự hoặc 11 chữ cái biển xanh) và nhóm 5 chữ số 000.01..999.99 phù hợp quy định hiện hành (bao gồm ô tô 1 chữ cái, mô tô 2 chữ cái Đ37 K5 c không xung đột sê-ri đặc thù, mô tô biển xanh Đ37 K5 b, và biển mô tô 5 số định danh Đ39 K1). Khi thiếu vehicle_type vẫn ghi context_warnings=['missing_vehicle_type'] và is_series_valid_for_vehicle=None.",
+    "SPECIAL_SERIES": "Sê-ri riêng hiện hành theo Điều 37 khoản 5 điểm e (CD cho xe máy chuyên dùng, RM cho rơmoóc/sơ mi rơmoóc, KT cho xe doanh nghiệp quân đội, HC cho ô tô phạm vi hoạt động hạn chế) — CHỈ ĐƯỢC GÁN khi có đủ ngữ cảnh vehicle_type phù hợp (KHÔNG tự gán nếu thiếu context).",
+    "LEGACY_CANDIDATE": "Chuỗi có cấu trúc có thể thuộc nhóm biển cũ/chuyển tiếp (3 số, 4 số có ranh giới rõ ràng, hoặc 5 số mang ký hiệu LD, DA, MĐ/MD, R, CT, LB, MK, TĐ/TD) NHƯNG THIẾU registration_period hoặc bằng chứng độc lập về thời điểm đăng ký. Không được tự nâng lên LEGACY_TRANSITIONAL và không auto-accept OCR.",
+    "LEGACY_TRANSITIONAL": "Biển cũ thuộc Điều 39 được phép tiếp tục lưu hành — CHỈ ĐƯỢC GÁN khi vừa khớp cấu trúc vừa có registration_period='pre_2025_01_01' (hoặc ngày đăng ký / chứng cứ độc lập xác nhận đăng ký trước mốc chuyển tiếp). Bao gồm biển 3 số, 4 số, 8 ký hiệu chuyển tiếp và nhánh CD chuyển tiếp (tách riêng khỏi CD hiện hành).",
+    "UNVERIFIED": "Thiếu ngữ cảnh bắt buộc để kết luận an toàn (ví dụ: CD thiếu cả vehicle_type lẫn registration_period; RM/KT/HC thiếu vehicle_type; chuỗi dính liền 8 ký tự mơ hồ giữa 4 và 5 số như '59X11234' khi thiếu ranh giới & loại xe; hoặc source_image_quality quá nhỏ/thấp như Tiny Crop Gate).",
+    "INVALID": "Vi phạm quy tắc cấu trúc hoặc pháp lý đã xác minh: mã địa phương không thuộc 81 mã hợp lệ (00..10, 13, 42, 44, 45, 46, 87, 91, 96), chữ cái cấm (I/J/O/Q/R/W ở sê-ri dân sự; ngoài 11 chữ cái khi plate_color='blue'), thiếu nhóm số thứ tự ('29MD1', '51LD', '51RM'), nhóm số '000.00', chữ số sê-ri '0' ở mô tô, hoặc xung đột loại xe cứng (RM trên motorcycle)."
+  },
+  "cd_dual_rule_separation": {
+    "invariant": "KHÔNG BAO GIỜ gộp CD hiện hành và CD chuyển tiếp vào chung một regex hay một trạng thái duy nhất.",
+    "case_1_current_specialized_machinery": {
+      "legal_basis": "Điều 37 khoản 5 điểm e (41/VBHN-BCA)",
+      "required_context": "vehicle_type in {'specialized_vehicle', 'special_machinery', 'xe_may_chuyen_dung'}",
+      "classification": "SPECIAL_SERIES",
+      "reason_code": "valid_current_special_CD_machinery"
+    },
+    "case_2_transitional_pre_cutoff": {
+      "legal_basis": "Điều 39 khoản 1, khoản 3 (41/VBHN-BCA)",
+      "required_context": "registration_period == 'pre_2025_01_01' (or verified pre-cutoff registration date)",
+      "classification": "LEGACY_TRANSITIONAL",
+      "reason_code": "valid_transitional_CD_pre_cutoff"
+    },
+    "case_3_missing_context": {
+      "required_context": "vehicle_type is None/unknown AND registration_period is None/unknown",
+      "classification": "UNVERIFIED",
+      "normalized_candidate": "UNKNOWN",
+      "reason_code": "cd_missing_context_vehicle_or_registration"
+    }
+  },
+  "context_aware_validation_interface": {
+    "inputs": {
+      "raw_text": "str (bắt buộc, bất biến tuyệt đối)",
+      "vehicle_type": "str | None = None (car, motorcycle, truck, bus, trailer, semi_trailer, specialized_vehicle, military_enterprise_car, restricted_4wheel_car, unknown, None)",
+      "plate_color": "str | None = None (white, yellow, blue, red, unknown, None)",
+      "registration_period": "str | None = None (pre_2025_01_01, post_2025_01_01, ISO-8601 date, unknown, None)",
+      "source_image_quality": "dict | str | None = None (crop_w, crop_h, ocr_confidence, quality_tier: ok|low|tiny)"
+    },
+    "missing_context_safety_rules": [
+      "Thiếu vehicle_type: KHÔNG suy đoán loại xe; đặt is_series_valid_for_vehicle=None; mọi sê-ri đặc thù (CD, RM, KT, HC) và chuỗi mơ hồ 4-vs-5 số PHẢI trả UNVERIFIED; riêng biển dân sự hiện hành không xung đột (20A-155.46, 20-AK 025.57) trả CURRENT_STANDARD kèm context_warnings=['missing_vehicle_type'] để đảm bảo fallback an toàn cho API/wrapper cũ.",
+      "Thiếu registration_period: KHÔNG tự khẳng định LEGACY_TRANSITIONAL; mọi biển 3 số, 4 số và 8 ký hiệu chuyển tiếp Đ39 trả LEGACY_CANDIDATE; riêng CD thiếu cả vehicle_type lẫn registration_period trả UNVERIFIED.",
+      "Thiếu plate_color: KHÔNG suy đoán màu nền; bỏ qua kiểm tra siết 11 chữ cái biển xanh và ghi context_warnings=['missing_plate_color'].",
+      "source_image_quality='tiny' hoặc dưới ngưỡng Tiny Crop Gate (<28x12 / diện tích <480): trả UNVERIFIED (plate_crop_too_small), không chạy OCR."
+    ]
+  },
+  "character_sets": {
+    "civilian_20_letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "K",
+      "L",
+      "M",
+      "N",
+      "P",
+      "S",
+      "T",
+      "U",
+      "V",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "blue_plate_11_letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "K",
+      "L",
+      "M"
+    ],
+    "disallowed_civilian_letters": [
+      "I",
+      "J",
+      "O",
+      "Q",
+      "R",
+      "W"
+    ],
+    "moto_series_digits": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "province_policy": {
+      "source": "Phụ lục số 02 - 41/VBHN-BCA (11/09/2025) hợp nhất 79/2024/TT-BCA, 13/2025/TT-BCA, 51/2025/TT-BCA",
+      "effective_date": "2025-07-01",
+      "preserve_all_pre_merger_codes": true,
+      "single_code_per_province_forbidden": true,
+      "valid_province_codes_count": 81,
+      "valid_province_codes_2025": [
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "43",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "88",
+        "89",
+        "90",
+        "92",
+        "93",
+        "94",
+        "95",
+        "97",
+        "98",
+        "99"
+      ],
+      "administrative_units_count": 35,
+      "unit_to_codes_2025": {
+        "Cao Bằng": [
+          "11"
+        ],
+        "Lạng Sơn": [
+          "12"
+        ],
+        "Quảng Ninh": [
+          "14"
+        ],
+        "Thành phố Hải Phòng": [
+          "15",
+          "16",
+          "34"
+        ],
+        "Hưng Yên": [
+          "17",
+          "89"
+        ],
+        "Ninh Bình": [
+          "18",
+          "35",
+          "90"
+        ],
+        "Phú Thọ": [
+          "19",
+          "28",
+          "88"
+        ],
+        "Thái Nguyên": [
+          "20",
+          "97"
+        ],
+        "Lào Cai": [
+          "21",
+          "24"
+        ],
+        "Tuyên Quang": [
+          "22",
+          "23"
+        ],
+        "Lai Châu": [
+          "25"
+        ],
+        "Sơn La": [
+          "26"
+        ],
+        "Điện Biên": [
+          "27"
+        ],
+        "Thành phố Hà Nội": [
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "40"
+        ],
+        "Thanh Hóa": [
+          "36"
+        ],
+        "Nghệ An": [
+          "37"
+        ],
+        "Hà Tĩnh": [
+          "38"
+        ],
+        "Đồng Nai": [
+          "39",
+          "60",
+          "93"
+        ],
+        "Thành phố Hồ Chí Minh": [
+          "41",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "61",
+          "72"
+        ],
+        "Thành phố Đà Nẵng": [
+          "43",
+          "92"
+        ],
+        "Đắk Lắk": [
+          "47",
+          "78"
+        ],
+        "Lâm Đồng": [
+          "48",
+          "49",
+          "86"
+        ],
+        "Tây Ninh": [
+          "62",
+          "70"
+        ],
+        "Đồng Tháp": [
+          "63",
+          "66"
+        ],
+        "Vĩnh Long": [
+          "64",
+          "71",
+          "84"
+        ],
+        "Thành phố Cần Thơ": [
+          "65",
+          "83",
+          "95"
+        ],
+        "An Giang": [
+          "67",
+          "68"
+        ],
+        "Cà Mau": [
+          "69",
+          "94"
+        ],
+        "Quảng Trị": [
+          "73",
+          "74"
+        ],
+        "Thành phố Huế": [
+          "75"
+        ],
+        "Quảng Ngãi": [
+          "76",
+          "82"
+        ],
+        "Gia Lai": [
+          "77",
+          "81"
+        ],
+        "Khánh Hòa": [
+          "79",
+          "85"
+        ],
+        "Cục Cảnh sát giao thông": [
+          "80"
+        ],
+        "Bắc Ninh": [
+          "98",
+          "99"
+        ]
+      },
+      "invalid_below_11": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "invalid_reserved_unassigned": [
+        "13",
+        "42",
+        "44",
+        "45",
+        "46",
+        "87",
+        "91",
+        "96"
+      ]
+    }
+  },
+  "normalization_and_raw_preservation_invariants": [
+    "1. raw_text BẤT BIẾN TUYỆT ĐỐI: result.raw_text == input_raw_text trong 100% mọi trường hợp.",
+    "2. CẤM tự thay ký tự O<->0, I<->1, S<->5, B<->8 chỉ để khớp regex.",
+    "3. Phân tách ranh giới cấu trúc TRƯỚC khi bỏ ký tự trình bày thừa; CẤM dịch chuyển ranh giới sê-ri/số thứ tự.",
+    "4. TUYỆT ĐỐI chặn lỗi 59X1-1234 -> 59X-112.34; CẤM chuyển biển 3/4 số thành 5 số.",
+    "5. CẤM tự tạo dấu chấm, dấu gạch hay bổ sung số còn thiếu.",
+    "6. Chuỗi mơ hồ nhiều cách phân tách (ví dụ '59X11234' không dấu phân cách và không rõ loại xe) -> UNVERIFIED (normalized_candidate='UNKNOWN').",
+    "7. Khớp cú pháp KHÔNG ĐỒNG NGHĨA đã xác minh thực tế: ground_truth_status của kết quả AI luôn là 'AI_UNVERIFIED_CANDIDATE'."
+  ],
+  "proposed_output_schema": {
+    "raw_text": "str (giữ nguyên 100% đầu vào gốc)",
+    "normalized_candidate": "str (chuỗi chuẩn hóa cho CURRENT_STANDARD/SPECIAL_SERIES/LEGACY_TRANSITIONAL/LEGACY_CANDIDATE; 'UNKNOWN' cho INVALID/UNVERIFIED)",
+    "classification": "CURRENT_STANDARD | SPECIAL_SERIES | LEGACY_CANDIDATE | LEGACY_TRANSITIONAL | UNVERIFIED | INVALID",
+    "reason_code": "str",
+    "confidence": "float | None",
+    "ground_truth_status": "AI_UNVERIFIED_CANDIDATE | HUMAN_VERIFIED | NOT_APPLICABLE",
+    "format_family": "str",
+    "province_code": "str | None",
+    "administrative_unit_2025": "str | None",
+    "context_warnings": "list[str]",
+    "is_syntax_valid": "bool",
+    "is_province_valid": "bool",
+    "is_series_valid_for_vehicle": "bool | None",
+    "is_ocr_auto_accepted": "bool",
+    "is_lookup_allowed": "bool"
+  },
+  "production_compatibility_and_fallback": {
+    "unchanged_components": [
+      "Chữ ký các wrapper cũ: normalize_plate(plate), _normalize_ocr_text(raw), _is_valid_plate_format(value)",
+      "OCR confidence thresholds (0.55 accept / 0.70 early_exit / 0.12 ambiguity margin)",
+      "Tiny Crop Gate (min_w=28, min_h=12, min_area=480)",
+      "Violation Engine & VehicleTrackLedger & DetectionFilter/VehicleZoneFilter",
+      "SQLite DB schema (data/traffic_evidence.db)",
+      "UI templates (templates/index.html)"
+    ],
+    "context_wiring_plan_for_task07c": {
+      "violation_pipeline": "process_traffic_frame() truyền vehicle_type=classify_vehicle_name(class_name) vào resolve_violation_plate_from_crops(..., vehicle_type=None) -> ocr_plate_details(..., vehicle_type=None, source_image_quality=...)",
+      "analysis_pipeline": "process_traffic_frame() truyền vehicle_type của vehicle đã associate (None nếu unmatched) vào ocr_plate_details()",
+      "plate_ocr_test_api": "POST /api/plate-ocr-test gọi ocr_plate_details(plate_crop) với vehicle_type=None -> chạy safe missing-context fallback",
+      "db_lookup_and_seed": "normalize_plate(plate) gọi validate_vietnamese_plate(plate, channel='lookup') cho phép tra cứu không bóp méo cả CURRENT_STANDARD và LEGACY_CANDIDATE/LEGACY_TRANSITIONAL có biên rõ ràng (59X1-1234, 29A-1234, 51LD-123.45)"
+    }
+  }
+}

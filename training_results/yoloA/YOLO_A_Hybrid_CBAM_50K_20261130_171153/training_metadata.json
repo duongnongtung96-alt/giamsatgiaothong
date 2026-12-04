@@ -1,0 +1,29 @@
+{
+    "model": "Hybrid YOLO11 + CBAM",
+    "architecture": "CBAM at layer 17 - Neck",
+    "dataset_images": 50000,
+    "train": 35000,
+    "validation": 10000,
+    "test": 5000,
+    "classes": [
+        "bus",
+        "car",
+        "motorbike",
+        "truck"
+    ],
+    "epochs_completed": 50,
+    "last_epoch_metrics": {
+        "metrics/precision(B)": 0.8262,
+        "metrics/recall(B)": 0.72113,
+        "metrics/mAP50(B)": 0.80866,
+        "metrics/mAP50-95(B)": 0.64893
+    },
+    "best_validation_metrics": {
+        "metrics/precision(B)": 0.8262,
+        "metrics/recall(B)": 0.72113,
+        "metrics/mAP50(B)": 0.80866,
+        "metrics/mAP50-95(B)": 0.64893
+    },
+    "run_directory": "/content/runs/yoloA/hybrid_yolo11_cbam_50k-2",
+    "test_evaluation": "Not yet recorded"
+}

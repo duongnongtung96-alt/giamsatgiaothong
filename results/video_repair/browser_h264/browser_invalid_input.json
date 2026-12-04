@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "errors": [],
+  "state": {
+    "status": "Tệp video không thể giải mã bằng OpenCV.",
+    "isError": true,
+    "output": "Không có kết quả: Tệp video không thể giải mã bằng OpenCV.",
+    "buttonEnabled": true,
+    "previousSummaryCleared": true
+  }
+}

@@ -1,0 +1,1346 @@
+[
+  {
+    "row": {
+      "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+      "frames": 119,
+      "elapsed_sec": 35.26,
+      "fps": 6.08,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 0,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 119,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": false,
+      "stop_line_detected": false,
+      "unique_tracks": 0,
+      "confirmed_violations": 0,
+      "ocr_plates": "NONE",
+      "evidence_complete_count": 0
+    },
+    "detection_counts": {
+      "vehicle": 357,
+      "signal": 68,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 864,
+      "rejected_counts": {
+        "duplicate_overlap": 14
+      },
+      "warning": "Chưa có polygon/ROI làn đủ tin cậy; chỉ áp dụng lọc phối cảnh mặt đường, không bật giám sát vi phạm toàn khung hình."
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 357,
+      "unique_track_ids": 3,
+      "candidate_track_entities": 3,
+      "estimated_unique_vehicles": 3,
+      "unconfirmed_short_track_entities": 0,
+      "max_active_track_ids": 3,
+      "reappeared_track_ids": 0,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 0,
+      "track_lifetimes": {
+        "1": {
+          "first_frame": 0,
+          "last_frame": 118,
+          "detections": 119,
+          "class_name": "car"
+        },
+        "2": {
+          "first_frame": 0,
+          "last_frame": 118,
+          "detections": 119,
+          "class_name": "motorcycle"
+        },
+        "4": {
+          "first_frame": 0,
+          "last_frame": 118,
+          "detections": 119,
+          "class_name": "motorcycle"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "NEEDS_CONFIRMATION",
+      "geometry_confirmed": false,
+      "confirmation_source": "unconfirmed",
+      "is_violation_ready": false,
+      "signal_roi_confirmed": false,
+      "detection_roi_enforced": false,
+      "lane_roi_enforced": false,
+      "stop_line_ready": false,
+      "direction_ready": false,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "candidate",
+        "stop_line": "unknown"
+      },
+      "blocking_reasons": [
+        "ambiguous_signal_clusters",
+        "geometry_not_confirmed",
+        "missing_or_unvalidated_signal_roi",
+        "missing_or_unvalidated_lane_roi",
+        "missing_or_unvalidated_stop_line",
+        "missing_or_unvalidated_direction"
+      ]
+    },
+    "events": []
+  },
+  {
+    "row": {
+      "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+      "frames": 146,
+      "elapsed_sec": 51.49,
+      "fps": 3.78,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 145,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 1,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": true,
+      "stop_line_detected": true,
+      "unique_tracks": 0,
+      "confirmed_violations": 1,
+      "ocr_plates": "UNKNOWN",
+      "evidence_complete_count": 1
+    },
+    "detection_counts": {
+      "vehicle": 92,
+      "signal": 146,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 922,
+      "rejected_counts": {
+        "outside_corridor_roi": 364
+      },
+      "warning": null
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 92,
+      "unique_track_ids": 2,
+      "candidate_track_entities": 3,
+      "estimated_unique_vehicles": 2,
+      "unconfirmed_short_track_entities": 1,
+      "max_active_track_ids": 1,
+      "reappeared_track_ids": 1,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 0,
+      "track_lifetimes": {
+        "1": {
+          "first_frame": 43,
+          "last_frame": 47,
+          "detections": 5,
+          "class_name": "motorcycle"
+        },
+        "5": {
+          "first_frame": 11,
+          "last_frame": 145,
+          "detections": 87,
+          "class_name": "car"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "AUTO_CONFIRMED",
+      "geometry_confirmed": true,
+      "confirmation_source": "auto_geometry",
+      "is_violation_ready": true,
+      "signal_roi_confirmed": true,
+      "detection_roi_enforced": true,
+      "lane_roi_enforced": true,
+      "stop_line_ready": true,
+      "direction_ready": true,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "validated",
+        "lane_roi": "validated",
+        "allowed_direction": "validated",
+        "stop_line": "validated"
+      },
+      "blocking_reasons": []
+    },
+    "events": [
+      {
+        "track_id": 5,
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "signal_cluster_id": "signal_01",
+        "post_line_violation_region": [
+          273,
+          675,
+          813,
+          675,
+          813,
+          579,
+          273,
+          579
+        ],
+        "vehicle_journey_id": 3,
+        "vehicle_type": "car",
+        "signal_state": "red",
+        "crossing_signal_state": "red",
+        "confidence": 0.9191279411315918,
+        "plate": "UNKNOWN",
+        "plate_confidence": 0.4675453007221222,
+        "plate_bbox": [
+          41,
+          128,
+          106,
+          158
+        ],
+        "ocr_details": {
+          "raw_ocr": "3328",
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.54,
+          "validation_status": "unverified",
+          "agreement_count": 1,
+          "ocr_reason": "invalid_vn_plate_format",
+          "plate_classification": "INVALID",
+          "plate_reason_code": "invalid_length_or_garbage",
+          "plate_format_family": "invalid",
+          "province_code": null,
+          "context_warnings": [
+            "missing_plate_color",
+            "missing_registration_period"
+          ],
+          "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+          "tesseract_calls": 20,
+          "early_exit": false,
+          "deskew_angle": 0.0,
+          "input_dimensions": [
+            75,
+            38
+          ],
+          "ocr_elapsed_ms": 3058.05,
+          "multi_frame_agreement": 0,
+          "evaluated_plate_crops": 4
+        },
+        "best_crop_meta": {
+          "best_crop_frame_index": 60,
+          "best_crop_score": 7.6236,
+          "best_plate_score": 56.5846,
+          "plate_bbox_in_vehicle_crop": [
+            41,
+            128,
+            106,
+            158
+          ],
+          "evaluated_vehicle_crops": 6,
+          "detected_plate_crops": 6
+        },
+        "frame_index": 70,
+        "source_id": "0604efd6d7d34d6ab0badb759a6e39a7",
+        "timestamp": 2.5299086757990867,
+        "source_timestamp_seconds": 2.5299086757990867,
+        "crossing_timestamp_seconds": 2.50498478301866,
+        "confirmation_timestamp_seconds": 2.5299086757990867,
+        "crossing_frame_index": 70,
+        "confirmation_frame_index": 70,
+        "crossing_interpolated": false,
+        "crossing_gap_frames": 1,
+        "crossing_timestamp_basis": "interpolated_adjacent_frames",
+        "crossing_gate": {
+          "track_id": 5,
+          "corridor_id": "corridor_up_01",
+          "stop_line_id": "stopline_confirmed_01",
+          "direction": "up",
+          "crossing_frame_index": 70,
+          "crossing_timestamp": 2.5299086757990867,
+          "previous_contact": [
+            476.6,
+            679.3
+          ],
+          "current_contact": [
+            484.4,
+            665.4
+          ],
+          "previous_signed_distance": -4.34,
+          "current_signed_distance": 9.65,
+          "pre_observations": 10,
+          "signal_state_at_crossing": "red",
+          "signal_window_states": [
+            "red",
+            "red",
+            "red"
+          ],
+          "classification": "crossing_red",
+          "segment_param": 0.391
+        },
+        "vehicle_class_verification": {
+          "class_name": "car",
+          "confidence": 0.775,
+          "votes": {
+            "car": 1.857,
+            "bus": 0.539
+          },
+          "runs": 2
+        },
+        "vehicle_class_status": "VERIFIED_MOTOR_VEHICLE",
+        "x1": 353,
+        "y1": 463,
+        "x2": 615,
+        "y2": 665,
+        "event_type": "RED_LIGHT_VIOLATION",
+        "reason": "Vượt đèn đỏ",
+        "violation_video_path": "audit_1795532625398_213613169602811173_4786259612591525823.mp4",
+        "ocr_confidence": 0.54,
+        "ocr_validation_status": "unverified",
+        "raw_ocr": "3328",
+        "evidence_path": "evidence\\0604efd6d7d34d6ab0badb759a6e39a7\\CAM-01_journey_3_frame_70_892716ea.jpg",
+        "original_frame_path": "evidence/0604efd6d7d34d6ab0badb759a6e39a7/original_frame_000070_track_5.jpg",
+        "vehicle_crop_path": "evidence\\0604efd6d7d34d6ab0badb759a6e39a7\\CAM-01_journey_3_frame_70_892716ea_vehicle.jpg",
+        "plate_crop_path": "evidence\\0604efd6d7d34d6ab0badb759a6e39a7\\CAM-01_journey_3_frame_70_892716ea_plate.jpg",
+        "violation_id": "PUB-0604EF-1"
+      }
+    ]
+  },
+  {
+    "row": {
+      "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+      "frames": 133,
+      "elapsed_sec": 39.29,
+      "fps": 4.8,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 132,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 1,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": true,
+      "stop_line_detected": true,
+      "unique_tracks": 0,
+      "confirmed_violations": 1,
+      "ocr_plates": "UNKNOWN",
+      "evidence_complete_count": 1
+    },
+    "detection_counts": {
+      "vehicle": 133,
+      "signal": 133,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 582,
+      "rejected_counts": {
+        "outside_corridor_roi": 65
+      },
+      "warning": null
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 133,
+      "unique_track_ids": 1,
+      "candidate_track_entities": 1,
+      "estimated_unique_vehicles": 1,
+      "unconfirmed_short_track_entities": 0,
+      "max_active_track_ids": 1,
+      "reappeared_track_ids": 0,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 0,
+      "track_lifetimes": {
+        "2": {
+          "first_frame": 0,
+          "last_frame": 132,
+          "detections": 133,
+          "class_name": "car"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "AUTO_CONFIRMED",
+      "geometry_confirmed": true,
+      "confirmation_source": "auto_geometry",
+      "is_violation_ready": true,
+      "signal_roi_confirmed": true,
+      "detection_roi_enforced": true,
+      "lane_roi_enforced": true,
+      "stop_line_ready": true,
+      "direction_ready": true,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "validated",
+        "lane_roi": "validated",
+        "allowed_direction": "validated",
+        "stop_line": "validated"
+      },
+      "blocking_reasons": []
+    },
+    "events": [
+      {
+        "track_id": 2,
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "signal_cluster_id": "signal_01",
+        "post_line_violation_region": [
+          632,
+          642,
+          1052,
+          642,
+          1052,
+          544,
+          632,
+          544
+        ],
+        "vehicle_journey_id": 1,
+        "vehicle_type": "car",
+        "signal_state": "red",
+        "crossing_signal_state": "red",
+        "confidence": 0.9136451482772827,
+        "plate": "UNKNOWN",
+        "plate_confidence": 0.0,
+        "plate_bbox": null,
+        "ocr_details": {
+          "raw_ocr": "UNKNOWN",
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.0,
+          "validation_status": "no_plate",
+          "ocr_reason": "no_plate_detected_on_best_crops",
+          "tesseract_calls": 0,
+          "early_exit": false,
+          "deskew_angle": 0.0,
+          "ocr_elapsed_ms": 0.0
+        },
+        "best_crop_meta": {
+          "best_crop_frame_index": 55,
+          "best_crop_score": 5.7593,
+          "evaluated_vehicle_crops": 6,
+          "detected_plate_crops": 0
+        },
+        "frame_index": 73,
+        "source_id": "f48735782cf2469a91094d419dcfd89e",
+        "timestamp": 2.56140350877193,
+        "source_timestamp_seconds": 2.56140350877193,
+        "crossing_timestamp_seconds": 2.436780587090336,
+        "confirmation_timestamp_seconds": 2.56140350877193,
+        "crossing_frame_index": 70,
+        "confirmation_frame_index": 73,
+        "crossing_interpolated": false,
+        "crossing_gap_frames": 1,
+        "crossing_timestamp_basis": "interpolated_adjacent_frames",
+        "crossing_gate": {
+          "track_id": 2,
+          "corridor_id": "corridor_up_01",
+          "stop_line_id": "stopline_confirmed_01",
+          "direction": "up",
+          "crossing_frame_index": 70,
+          "crossing_timestamp": 2.456140350877193,
+          "previous_contact": [
+            756.2,
+            645.7
+          ],
+          "current_contact": [
+            754.2,
+            637.5
+          ],
+          "previous_signed_distance": -3.69,
+          "current_signed_distance": 4.54,
+          "pre_observations": 70,
+          "signal_state_at_crossing": "red",
+          "signal_window_states": [
+            "red",
+            "red",
+            "red"
+          ],
+          "classification": "crossing_red",
+          "segment_param": 0.291
+        },
+        "vehicle_class_verification": {
+          "class_name": "car",
+          "confidence": 1.0,
+          "votes": {
+            "car": 2.066
+          },
+          "runs": 2
+        },
+        "vehicle_class_status": "VERIFIED_MOTOR_VEHICLE",
+        "x1": 661,
+        "y1": 443,
+        "x2": 841,
+        "y2": 631,
+        "event_type": "RED_LIGHT_VIOLATION",
+        "reason": "Vượt đèn đỏ",
+        "violation_video_path": "audit_1795532625410_213613169602811173_4786259612591525823.mp4",
+        "ocr_confidence": 0.0,
+        "ocr_validation_status": "no_plate",
+        "raw_ocr": "UNKNOWN",
+        "evidence_path": "evidence\\f48735782cf2469a91094d419dcfd89e\\CAM-01_journey_1_frame_73_bd9599d8.jpg",
+        "original_frame_path": "evidence/f48735782cf2469a91094d419dcfd89e/original_frame_000073_track_2.jpg",
+        "vehicle_crop_path": "evidence\\f48735782cf2469a91094d419dcfd89e\\CAM-01_journey_1_frame_73_bd9599d8_vehicle.jpg",
+        "plate_crop_path": null,
+        "violation_id": "PUB-F48735-1"
+      }
+    ]
+  },
+  {
+    "row": {
+      "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+      "frames": 131,
+      "elapsed_sec": 36.97,
+      "fps": 5.39,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 0,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 131,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": false,
+      "stop_line_detected": false,
+      "unique_tracks": 0,
+      "confirmed_violations": 0,
+      "ocr_plates": "NONE",
+      "evidence_complete_count": 0
+    },
+    "detection_counts": {
+      "vehicle": 389,
+      "signal": 275,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 1090,
+      "rejected_counts": {},
+      "warning": "Chưa có polygon/ROI làn đủ tin cậy; chỉ áp dụng lọc phối cảnh mặt đường, không bật giám sát vi phạm toàn khung hình."
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 389,
+      "unique_track_ids": 9,
+      "candidate_track_entities": 9,
+      "estimated_unique_vehicles": 8,
+      "unconfirmed_short_track_entities": 1,
+      "max_active_track_ids": 5,
+      "reappeared_track_ids": 0,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 0,
+      "track_lifetimes": {
+        "1": {
+          "first_frame": 0,
+          "last_frame": 28,
+          "detections": 29,
+          "class_name": "car"
+        },
+        "3": {
+          "first_frame": 0,
+          "last_frame": 86,
+          "detections": 87,
+          "class_name": "truck"
+        },
+        "6": {
+          "first_frame": 0,
+          "last_frame": 130,
+          "detections": 131,
+          "class_name": "car"
+        },
+        "7": {
+          "first_frame": 0,
+          "last_frame": 130,
+          "detections": 131,
+          "class_name": "motorcycle"
+        },
+        "11": {
+          "first_frame": 14,
+          "last_frame": 16,
+          "detections": 3,
+          "class_name": "motorcycle"
+        },
+        "12": {
+          "first_frame": 18,
+          "last_frame": 19,
+          "detections": 2,
+          "class_name": "motorcycle"
+        },
+        "13": {
+          "first_frame": 21,
+          "last_frame": 22,
+          "detections": 2,
+          "class_name": "motorcycle"
+        },
+        "14": {
+          "first_frame": 28,
+          "last_frame": 28,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "21": {
+          "first_frame": 128,
+          "last_frame": 130,
+          "detections": 3,
+          "class_name": "motorcycle"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "NEEDS_CONFIRMATION",
+      "geometry_confirmed": false,
+      "confirmation_source": "unconfirmed",
+      "is_violation_ready": false,
+      "signal_roi_confirmed": false,
+      "detection_roi_enforced": false,
+      "lane_roi_enforced": false,
+      "stop_line_ready": false,
+      "direction_ready": false,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "candidate",
+        "stop_line": "unknown"
+      },
+      "blocking_reasons": [
+        "geometry_not_confirmed",
+        "missing_or_unvalidated_signal_roi",
+        "missing_or_unvalidated_lane_roi",
+        "missing_or_unvalidated_stop_line",
+        "missing_or_unvalidated_direction"
+      ]
+    },
+    "events": []
+  },
+  {
+    "row": {
+      "video": "1795532625428_213613169602811173_4786259612591525823.mp4",
+      "frames": 104,
+      "elapsed_sec": 50.12,
+      "fps": 2.49,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 103,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 1,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": true,
+      "stop_line_detected": true,
+      "unique_tracks": 0,
+      "confirmed_violations": 1,
+      "ocr_plates": "UNKNOWN",
+      "evidence_complete_count": 1
+    },
+    "detection_counts": {
+      "vehicle": 104,
+      "signal": 104,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 528,
+      "rejected_counts": {
+        "outside_corridor_roi": 320
+      },
+      "warning": null
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 104,
+      "unique_track_ids": 1,
+      "candidate_track_entities": 1,
+      "estimated_unique_vehicles": 1,
+      "unconfirmed_short_track_entities": 0,
+      "max_active_track_ids": 1,
+      "reappeared_track_ids": 0,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 0,
+      "track_lifetimes": {
+        "1": {
+          "first_frame": 0,
+          "last_frame": 103,
+          "detections": 104,
+          "class_name": "car"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "AUTO_CONFIRMED",
+      "geometry_confirmed": true,
+      "confirmation_source": "auto_geometry",
+      "is_violation_ready": true,
+      "signal_roi_confirmed": true,
+      "detection_roi_enforced": true,
+      "lane_roi_enforced": true,
+      "stop_line_ready": true,
+      "direction_ready": true,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "validated",
+        "lane_roi": "validated",
+        "allowed_direction": "validated",
+        "stop_line": "validated"
+      },
+      "blocking_reasons": []
+    },
+    "events": [
+      {
+        "track_id": 1,
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "signal_cluster_id": "signal_01",
+        "post_line_violation_region": [
+          452,
+          680,
+          1120,
+          680,
+          1120,
+          582,
+          452,
+          582
+        ],
+        "vehicle_journey_id": 1,
+        "vehicle_type": "car",
+        "signal_state": "red",
+        "crossing_signal_state": "red",
+        "confidence": 0.8880981802940369,
+        "plate": "UNKNOWN",
+        "plate_confidence": 0.7891284823417664,
+        "plate_bbox": [
+          74,
+          127,
+          117,
+          155
+        ],
+        "ocr_details": {
+          "raw_ocr": "AL",
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.13,
+          "validation_status": "unverified",
+          "agreement_count": 1,
+          "ocr_reason": "invalid_vn_plate_format",
+          "plate_classification": "INVALID",
+          "plate_reason_code": "invalid_length_or_garbage",
+          "plate_format_family": "invalid",
+          "province_code": null,
+          "context_warnings": [
+            "missing_plate_color",
+            "missing_registration_period"
+          ],
+          "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+          "tesseract_calls": 20,
+          "early_exit": false,
+          "deskew_angle": 0.0,
+          "input_dimensions": [
+            49,
+            36
+          ],
+          "ocr_elapsed_ms": 4176.17,
+          "multi_frame_agreement": 0,
+          "evaluated_plate_crops": 4
+        },
+        "best_crop_meta": {
+          "best_crop_frame_index": 8,
+          "best_crop_score": 5.7654,
+          "best_plate_score": 77.9457,
+          "plate_bbox_in_vehicle_crop": [
+            74,
+            127,
+            117,
+            155
+          ],
+          "evaluated_vehicle_crops": 6,
+          "detected_plate_crops": 6
+        },
+        "frame_index": 13,
+        "source_id": "fb611c6577d64a51b27334a7775224b0",
+        "timestamp": 0.47854166666666664,
+        "source_timestamp_seconds": 0.47854166666666664,
+        "crossing_timestamp_seconds": 0.44647333642225107,
+        "confirmation_timestamp_seconds": 0.47854166666666664,
+        "crossing_frame_index": 13,
+        "confirmation_frame_index": 13,
+        "crossing_interpolated": false,
+        "crossing_gap_frames": 1,
+        "crossing_timestamp_basis": "interpolated_adjacent_frames",
+        "crossing_gate": {
+          "track_id": 1,
+          "corridor_id": "corridor_up_01",
+          "stop_line_id": "stopline_confirmed_01",
+          "direction": "up",
+          "crossing_frame_index": 13,
+          "crossing_timestamp": 0.47854166666666664,
+          "previous_contact": [
+            793.8,
+            683.6
+          ],
+          "current_contact": [
+            797.3,
+            655.8
+          ],
+          "previous_signed_distance": -3.59,
+          "current_signed_distance": 24.25,
+          "pre_observations": 13,
+          "signal_state_at_crossing": "red",
+          "signal_window_states": [
+            "red",
+            "red",
+            "red"
+          ],
+          "classification": "crossing_red",
+          "segment_param": 0.517
+        },
+        "vehicle_class_verification": {
+          "class_name": "car",
+          "confidence": 1.0,
+          "votes": {
+            "car": 2.147
+          },
+          "runs": 2
+        },
+        "vehicle_class_status": "VERIFIED_MOTOR_VEHICLE",
+        "x1": 701,
+        "y1": 451,
+        "x2": 893,
+        "y2": 655,
+        "event_type": "RED_LIGHT_VIOLATION",
+        "reason": "Vượt đèn đỏ",
+        "violation_video_path": "audit_1795532625428_213613169602811173_4786259612591525823.mp4",
+        "ocr_confidence": 0.13,
+        "ocr_validation_status": "unverified",
+        "raw_ocr": "AL",
+        "evidence_path": "evidence\\fb611c6577d64a51b27334a7775224b0\\CAM-01_journey_1_frame_13_1fb650a7.jpg",
+        "original_frame_path": "evidence/fb611c6577d64a51b27334a7775224b0/original_frame_000013_track_1.jpg",
+        "vehicle_crop_path": "evidence\\fb611c6577d64a51b27334a7775224b0\\CAM-01_journey_1_frame_13_1fb650a7_vehicle.jpg",
+        "plate_crop_path": "evidence\\fb611c6577d64a51b27334a7775224b0\\CAM-01_journey_1_frame_13_1fb650a7_plate.jpg",
+        "violation_id": "PUB-FB611C-1"
+      }
+    ]
+  },
+  {
+    "row": {
+      "video": "cctv_6s_h264.mp4",
+      "frames": 96,
+      "elapsed_sec": 32.06,
+      "fps": 5.16,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 0,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 96,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": false,
+      "stop_line_detected": false,
+      "unique_tracks": 0,
+      "confirmed_violations": 0,
+      "ocr_plates": "NONE",
+      "evidence_complete_count": 0
+    },
+    "detection_counts": {
+      "vehicle": 23,
+      "signal": 192,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 314,
+      "rejected_counts": {},
+      "warning": "Chưa có polygon/ROI làn đủ tin cậy; chỉ áp dụng lọc phối cảnh mặt đường, không bật giám sát vi phạm toàn khung hình."
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 23,
+      "unique_track_ids": 3,
+      "candidate_track_entities": 1,
+      "estimated_unique_vehicles": 1,
+      "unconfirmed_short_track_entities": 0,
+      "max_active_track_ids": 1,
+      "reappeared_track_ids": 3,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 2,
+      "track_lifetimes": {
+        "4": {
+          "first_frame": 19,
+          "last_frame": 24,
+          "detections": 6,
+          "class_name": "motorcycle"
+        },
+        "5": {
+          "first_frame": 32,
+          "last_frame": 32,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "10": {
+          "first_frame": 45,
+          "last_frame": 71,
+          "detections": 16,
+          "class_name": "motorcycle"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "NEEDS_CONFIRMATION",
+      "geometry_confirmed": false,
+      "confirmation_source": "unconfirmed",
+      "is_violation_ready": false,
+      "signal_roi_confirmed": false,
+      "detection_roi_enforced": false,
+      "lane_roi_enforced": false,
+      "stop_line_ready": false,
+      "direction_ready": false,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "candidate",
+        "stop_line": "candidate"
+      },
+      "blocking_reasons": [
+        "ambiguous_signal_clusters",
+        "geometry_not_confirmed",
+        "missing_or_unvalidated_signal_roi",
+        "missing_or_unvalidated_lane_roi",
+        "missing_or_unvalidated_stop_line",
+        "missing_or_unvalidated_direction"
+      ]
+    },
+    "events": []
+  },
+  {
+    "row": {
+      "video": "Download.mp4",
+      "frames": 452,
+      "elapsed_sec": 98.58,
+      "fps": 5.63,
+      "raw_vehicle_detections": 0,
+      "filtered_vehicle_detections": 0,
+      "raw_signal_detections": 0,
+      "signal_red_frames": 0,
+      "signal_green_frames": 0,
+      "signal_yellow_frames": 0,
+      "signal_unknown_frames": 452,
+      "geometry_status": "UNKNOWN",
+      "is_violation_ready": false,
+      "stop_line_detected": false,
+      "unique_tracks": 0,
+      "confirmed_violations": 0,
+      "ocr_plates": "NONE",
+      "evidence_complete_count": 0
+    },
+    "detection_counts": {
+      "vehicle": 5154,
+      "signal": 10,
+      "plate": 0
+    },
+    "detection_filter": {
+      "raw_vehicle_detections_total": 7218,
+      "rejected_counts": {
+        "duplicate_overlap": 4
+      },
+      "warning": "Chưa có polygon/ROI làn đủ tin cậy; chỉ áp dụng lọc phối cảnh mặt đường, không bật giám sát vi phạm toàn khung hình."
+    },
+    "tracking_counts": {
+      "vehicle_detections_total": 5154,
+      "unique_track_ids": 62,
+      "candidate_track_entities": 60,
+      "estimated_unique_vehicles": 51,
+      "unconfirmed_short_track_entities": 9,
+      "max_active_track_ids": 18,
+      "reappeared_track_ids": 132,
+      "possible_id_reuse_after_gap": 0,
+      "id_switch_merges": 2,
+      "track_lifetimes": {
+        "2": {
+          "first_frame": 0,
+          "last_frame": 222,
+          "detections": 194,
+          "class_name": "motorcycle"
+        },
+        "3": {
+          "first_frame": 0,
+          "last_frame": 108,
+          "detections": 95,
+          "class_name": "motorcycle"
+        },
+        "4": {
+          "first_frame": 0,
+          "last_frame": 152,
+          "detections": 153,
+          "class_name": "motorcycle"
+        },
+        "5": {
+          "first_frame": 0,
+          "last_frame": 55,
+          "detections": 56,
+          "class_name": "motorcycle"
+        },
+        "8": {
+          "first_frame": 0,
+          "last_frame": 61,
+          "detections": 50,
+          "class_name": "motorcycle"
+        },
+        "9": {
+          "first_frame": 0,
+          "last_frame": 17,
+          "detections": 18,
+          "class_name": "car"
+        },
+        "10": {
+          "first_frame": 0,
+          "last_frame": 154,
+          "detections": 138,
+          "class_name": "truck"
+        },
+        "12": {
+          "first_frame": 0,
+          "last_frame": 128,
+          "detections": 127,
+          "class_name": "motorcycle"
+        },
+        "13": {
+          "first_frame": 0,
+          "last_frame": 1,
+          "detections": 2,
+          "class_name": "motorcycle"
+        },
+        "14": {
+          "first_frame": 0,
+          "last_frame": 71,
+          "detections": 66,
+          "class_name": "motorcycle"
+        },
+        "15": {
+          "first_frame": 0,
+          "last_frame": 15,
+          "detections": 12,
+          "class_name": "motorcycle"
+        },
+        "16": {
+          "first_frame": 3,
+          "last_frame": 3,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "17": {
+          "first_frame": 3,
+          "last_frame": 114,
+          "detections": 70,
+          "class_name": "motorcycle"
+        },
+        "18": {
+          "first_frame": 5,
+          "last_frame": 5,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "19": {
+          "first_frame": 15,
+          "last_frame": 69,
+          "detections": 39,
+          "class_name": "motorcycle"
+        },
+        "24": {
+          "first_frame": 33,
+          "last_frame": 35,
+          "detections": 3,
+          "class_name": "truck"
+        },
+        "27": {
+          "first_frame": 38,
+          "last_frame": 41,
+          "detections": 4,
+          "class_name": "motorcycle"
+        },
+        "28": {
+          "first_frame": 43,
+          "last_frame": 65,
+          "detections": 7,
+          "class_name": "motorcycle"
+        },
+        "30": {
+          "first_frame": 45,
+          "last_frame": 134,
+          "detections": 84,
+          "class_name": "motorcycle"
+        },
+        "31": {
+          "first_frame": 45,
+          "last_frame": 360,
+          "detections": 299,
+          "class_name": "motorcycle"
+        },
+        "32": {
+          "first_frame": 45,
+          "last_frame": 49,
+          "detections": 3,
+          "class_name": "motorcycle"
+        },
+        "33": {
+          "first_frame": 47,
+          "last_frame": 61,
+          "detections": 15,
+          "class_name": "motorcycle"
+        },
+        "34": {
+          "first_frame": 51,
+          "last_frame": 256,
+          "detections": 163,
+          "class_name": "motorcycle"
+        },
+        "35": {
+          "first_frame": 55,
+          "last_frame": 152,
+          "detections": 68,
+          "class_name": "motorcycle"
+        },
+        "36": {
+          "first_frame": 57,
+          "last_frame": 63,
+          "detections": 3,
+          "class_name": "motorcycle"
+        },
+        "37": {
+          "first_frame": 61,
+          "last_frame": 352,
+          "detections": 231,
+          "class_name": "motorcycle"
+        },
+        "38": {
+          "first_frame": 63,
+          "last_frame": 277,
+          "detections": 215,
+          "class_name": "truck"
+        },
+        "39": {
+          "first_frame": 63,
+          "last_frame": 63,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "41": {
+          "first_frame": 71,
+          "last_frame": 112,
+          "detections": 40,
+          "class_name": "motorcycle"
+        },
+        "42": {
+          "first_frame": 77,
+          "last_frame": 327,
+          "detections": 249,
+          "class_name": "motorcycle"
+        },
+        "43": {
+          "first_frame": 77,
+          "last_frame": 77,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "44": {
+          "first_frame": 81,
+          "last_frame": 160,
+          "detections": 70,
+          "class_name": "motorcycle"
+        },
+        "45": {
+          "first_frame": 96,
+          "last_frame": 240,
+          "detections": 124,
+          "class_name": "motorcycle"
+        },
+        "46": {
+          "first_frame": 104,
+          "last_frame": 430,
+          "detections": 321,
+          "class_name": "motorcycle"
+        },
+        "47": {
+          "first_frame": 108,
+          "last_frame": 212,
+          "detections": 105,
+          "class_name": "motorcycle"
+        },
+        "48": {
+          "first_frame": 110,
+          "last_frame": 194,
+          "detections": 85,
+          "class_name": "motorcycle"
+        },
+        "50": {
+          "first_frame": 116,
+          "last_frame": 315,
+          "detections": 198,
+          "class_name": "motorcycle"
+        },
+        "54": {
+          "first_frame": 128,
+          "last_frame": 317,
+          "detections": 146,
+          "class_name": "motorcycle"
+        },
+        "57": {
+          "first_frame": 142,
+          "last_frame": 451,
+          "detections": 303,
+          "class_name": "motorcycle"
+        },
+        "58": {
+          "first_frame": 144,
+          "last_frame": 144,
+          "detections": 1,
+          "class_name": "truck"
+        },
+        "60": {
+          "first_frame": 148,
+          "last_frame": 269,
+          "detections": 122,
+          "class_name": "motorcycle"
+        },
+        "61": {
+          "first_frame": 162,
+          "last_frame": 327,
+          "detections": 160,
+          "class_name": "car"
+        },
+        "64": {
+          "first_frame": 184,
+          "last_frame": 184,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "65": {
+          "first_frame": 190,
+          "last_frame": 451,
+          "detections": 254,
+          "class_name": "motorcycle"
+        },
+        "70": {
+          "first_frame": 212,
+          "last_frame": 212,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "72": {
+          "first_frame": 220,
+          "last_frame": 451,
+          "detections": 200,
+          "class_name": "motorcycle"
+        },
+        "77": {
+          "first_frame": 242,
+          "last_frame": 451,
+          "detections": 204,
+          "class_name": "motorcycle"
+        },
+        "81": {
+          "first_frame": 244,
+          "last_frame": 384,
+          "detections": 83,
+          "class_name": "car"
+        },
+        "83": {
+          "first_frame": 254,
+          "last_frame": 271,
+          "detections": 10,
+          "class_name": "motorcycle"
+        },
+        "85": {
+          "first_frame": 269,
+          "last_frame": 269,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "89": {
+          "first_frame": 281,
+          "last_frame": 291,
+          "detections": 7,
+          "class_name": "motorcycle"
+        },
+        "91": {
+          "first_frame": 287,
+          "last_frame": 451,
+          "detections": 155,
+          "class_name": "motorcycle"
+        },
+        "95": {
+          "first_frame": 311,
+          "last_frame": 315,
+          "detections": 3,
+          "class_name": "motorcycle"
+        },
+        "96": {
+          "first_frame": 313,
+          "last_frame": 313,
+          "detections": 1,
+          "class_name": "motorcycle"
+        },
+        "99": {
+          "first_frame": 321,
+          "last_frame": 370,
+          "detections": 17,
+          "class_name": "motorcycle"
+        },
+        "104": {
+          "first_frame": 343,
+          "last_frame": 364,
+          "detections": 11,
+          "class_name": "car"
+        },
+        "106": {
+          "first_frame": 345,
+          "last_frame": 378,
+          "detections": 26,
+          "class_name": "motorcycle"
+        },
+        "113": {
+          "first_frame": 392,
+          "last_frame": 394,
+          "detections": 3,
+          "class_name": "motorcycle"
+        },
+        "116": {
+          "first_frame": 395,
+          "last_frame": 451,
+          "detections": 40,
+          "class_name": "car"
+        },
+        "117": {
+          "first_frame": 396,
+          "last_frame": 451,
+          "detections": 35,
+          "class_name": "motorcycle"
+        },
+        "118": {
+          "first_frame": 400,
+          "last_frame": 451,
+          "detections": 50,
+          "class_name": "motorcycle"
+        },
+        "120": {
+          "first_frame": 430,
+          "last_frame": 438,
+          "detections": 9,
+          "class_name": "motorcycle"
+        }
+      }
+    },
+    "geometry_decision": {
+      "decision_state": "NEEDS_CONFIRMATION",
+      "geometry_confirmed": false,
+      "confirmation_source": "unconfirmed",
+      "is_violation_ready": false,
+      "signal_roi_confirmed": false,
+      "detection_roi_enforced": false,
+      "lane_roi_enforced": false,
+      "stop_line_ready": false,
+      "direction_ready": false,
+      "component_statuses": {
+        "vehicle_detection_roi": "validated",
+        "signal_roi": "validated",
+        "lane_roi": "validated",
+        "allowed_direction": "candidate",
+        "stop_line": "unknown"
+      },
+      "blocking_reasons": [
+        "geometry_not_confirmed",
+        "missing_or_unvalidated_stop_line",
+        "missing_or_unvalidated_direction"
+      ]
+    },
+    "events": []
+  }
+]

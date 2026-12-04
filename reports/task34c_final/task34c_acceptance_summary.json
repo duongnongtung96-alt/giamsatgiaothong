@@ -1,0 +1,420 @@
+{
+  "checkpoints": {
+    "yoloA": {
+      "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "576CABAF4DCC3DB5"
+    },
+    "yoloB": {
+      "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "E1A3490112B73544"
+    },
+    "yoloC": {
+      "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "41652FC8A0C83E67"
+    },
+    "yoloD": {
+      "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloD\\best.pt",
+      "size_mb": 5.74,
+      "sha256_16": "68575DF006A5D0A6"
+    }
+  },
+  "videos": {
+    "1795532625388_213613169602811173_4786259612591525823.mp4": {
+      "job_id": "task34c-1795532625-1795932251",
+      "frames": 119,
+      "src_fps": 27.4,
+      "decision_state": "AUTO_CONFIRMED",
+      "is_violation_ready": true,
+      "signal_roi": [
+        588,
+        22,
+        715,
+        74
+      ],
+      "signal_roi_orientation": "horizontal",
+      "stop_line": [
+        215,
+        636,
+        866,
+        636
+      ],
+      "c3_roi_calls": 119,
+      "c3_triggered_frames": 119,
+      "raw_upright_boxes": 119,
+      "rot90_boxes": 119,
+      "final_mapped_boxes": 119,
+      "signal_state_counts": {
+        "unknown": 1,
+        "red": 118
+      },
+      "violation_count": 1,
+      "violations": [
+        {
+          "track_id": 1,
+          "vehicle_type": "car",
+          "crossing_frame": 14,
+          "crossing_signal": "red",
+          "plate": "UNKNOWN",
+          "raw_ocr": "TST",
+          "ocr_confidence": 0.52
+        }
+      ],
+      "evidence_file_count": 4,
+      "timing": {
+        "autogeometry_s": 16.88,
+        "process_video_s": 49.28,
+        "total_pipeline_s": 66.17,
+        "e2e_fps_process_only": 2.41,
+        "e2e_fps_total": 1.8,
+        "yolob_avg_ms_per_frame": 75.02,
+        "roi_fn_avg_ms_per_frame": 76.88,
+        "rss_before_mb": 278.9,
+        "rss_after_mb": 994.1,
+        "cpu_pct": 355.1
+      }
+    },
+    "1795532625398_213613169602811173_4786259612591525823.mp4": {
+      "job_id": "task34c-1795532625-1795932317",
+      "frames": 146,
+      "src_fps": 27.67,
+      "decision_state": "AUTO_CONFIRMED",
+      "is_violation_ready": true,
+      "signal_roi": [
+        1040,
+        203,
+        1098,
+        354
+      ],
+      "signal_roi_orientation": "vertical",
+      "stop_line": [
+        273,
+        675,
+        813,
+        675
+      ],
+      "c3_roi_calls": 146,
+      "c3_triggered_frames": 0,
+      "raw_upright_boxes": 146,
+      "rot90_boxes": 0,
+      "final_mapped_boxes": 146,
+      "signal_state_counts": {
+        "unknown": 1,
+        "red": 145
+      },
+      "violation_count": 1,
+      "violations": [
+        {
+          "track_id": 5,
+          "vehicle_type": "car",
+          "crossing_frame": 70,
+          "crossing_signal": "red",
+          "plate": "UNKNOWN",
+          "raw_ocr": "ES",
+          "ocr_confidence": 0.51
+        }
+      ],
+      "evidence_file_count": 4,
+      "timing": {
+        "autogeometry_s": 11.46,
+        "process_video_s": 36.86,
+        "total_pipeline_s": 48.32,
+        "e2e_fps_process_only": 3.96,
+        "e2e_fps_total": 3.02,
+        "yolob_avg_ms_per_frame": 33.46,
+        "roi_fn_avg_ms_per_frame": 34.56,
+        "rss_before_mb": 997.3,
+        "rss_after_mb": 1472.9,
+        "cpu_pct": 438.7
+      }
+    },
+    "1795532625410_213613169602811173_4786259612591525823.mp4": {
+      "job_id": "task34c-1795532625-1795932365",
+      "frames": 133,
+      "src_fps": 28.5,
+      "decision_state": "AUTO_CONFIRMED",
+      "is_violation_ready": true,
+      "signal_roi": [
+        689,
+        2,
+        815,
+        57
+      ],
+      "signal_roi_orientation": "horizontal",
+      "stop_line": [
+        632,
+        642,
+        1052,
+        642
+      ],
+      "c3_roi_calls": 133,
+      "c3_triggered_frames": 133,
+      "raw_upright_boxes": 133,
+      "rot90_boxes": 133,
+      "final_mapped_boxes": 133,
+      "signal_state_counts": {
+        "unknown": 1,
+        "red": 132
+      },
+      "violation_count": 1,
+      "violations": [
+        {
+          "track_id": 2,
+          "vehicle_type": "car",
+          "crossing_frame": 70,
+          "crossing_signal": "red",
+          "plate": "UNKNOWN",
+          "raw_ocr": "UNKNOWN",
+          "ocr_confidence": 0.0
+        }
+      ],
+      "evidence_file_count": 3,
+      "timing": {
+        "autogeometry_s": 9.88,
+        "process_video_s": 25.25,
+        "total_pipeline_s": 35.14,
+        "e2e_fps_process_only": 5.27,
+        "e2e_fps_total": 3.79,
+        "yolob_avg_ms_per_frame": 67.27,
+        "roi_fn_avg_ms_per_frame": 69.02,
+        "rss_before_mb": 1472.6,
+        "rss_after_mb": 1552.0,
+        "cpu_pct": 642.0
+      }
+    },
+    "1795532625420_213613169602811173_4786259612591525823.mp4": {
+      "job_id": "task34c-1795532625-1795932400",
+      "frames": 131,
+      "src_fps": 26.94,
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_roi": [
+        595,
+        39,
+        713,
+        128
+      ],
+      "signal_roi_orientation": "horizontal",
+      "stop_line": null,
+      "c3_roi_calls": 0,
+      "c3_triggered_frames": 0,
+      "raw_upright_boxes": 0,
+      "rot90_boxes": 0,
+      "final_mapped_boxes": 0,
+      "signal_state_counts": {
+        "unknown": 131
+      },
+      "violation_count": 0,
+      "violations": [],
+      "evidence_file_count": 0,
+      "timing": {
+        "autogeometry_s": 10.84,
+        "process_video_s": 20.24,
+        "total_pipeline_s": 31.08,
+        "e2e_fps_process_only": 6.47,
+        "e2e_fps_total": 4.22,
+        "yolob_avg_ms_per_frame": 53.23,
+        "roi_fn_avg_ms_per_frame": 0.0,
+        "rss_before_mb": 1524.5,
+        "rss_after_mb": 1925.6,
+        "cpu_pct": 638.9
+      }
+    },
+    "1795532625428_213613169602811173_4786259612591525823 - Copy.mp4": {
+      "job_id": "task34c-1795532625-1795932432",
+      "frames": 104,
+      "src_fps": 27.17,
+      "decision_state": "AUTO_CONFIRMED",
+      "is_violation_ready": true,
+      "signal_roi": [
+        566,
+        0,
+        624,
+        104
+      ],
+      "signal_roi_orientation": "vertical",
+      "stop_line": [
+        452,
+        680,
+        1120,
+        680
+      ],
+      "c3_roi_calls": 104,
+      "c3_triggered_frames": 0,
+      "raw_upright_boxes": 104,
+      "rot90_boxes": 0,
+      "final_mapped_boxes": 104,
+      "signal_state_counts": {
+        "unknown": 1,
+        "red": 103
+      },
+      "violation_count": 1,
+      "violations": [
+        {
+          "track_id": 2,
+          "vehicle_type": "car",
+          "crossing_frame": 13,
+          "crossing_signal": "red",
+          "plate": "UNKNOWN",
+          "raw_ocr": "5",
+          "ocr_confidence": 0.3
+        }
+      ],
+      "evidence_file_count": 4,
+      "timing": {
+        "autogeometry_s": 6.58,
+        "process_video_s": 38.32,
+        "total_pipeline_s": 44.89,
+        "e2e_fps_process_only": 2.71,
+        "e2e_fps_total": 2.32,
+        "yolob_avg_ms_per_frame": 44.41,
+        "roi_fn_avg_ms_per_frame": 45.29,
+        "rss_before_mb": 1928.5,
+        "rss_after_mb": 1904.9,
+        "cpu_pct": 352.3
+      }
+    },
+    "Clip-12H-019.21-Vuot.mp4": {
+      "job_id": "task34c-Clip-12H-0-1795932477",
+      "frames": 358,
+      "src_fps": 29.88,
+      "decision_state": "AUTO_CONFIRMED",
+      "is_violation_ready": true,
+      "signal_roi": [
+        1181,
+        215,
+        1290,
+        434
+      ],
+      "signal_roi_orientation": "vertical",
+      "stop_line": [
+        622,
+        583,
+        1063,
+        583
+      ],
+      "c3_roi_calls": 358,
+      "c3_triggered_frames": 0,
+      "raw_upright_boxes": 472,
+      "rot90_boxes": 0,
+      "final_mapped_boxes": 446,
+      "signal_state_counts": {
+        "unknown": 3,
+        "yellow": 27,
+        "red": 328
+      },
+      "violation_count": 1,
+      "violations": [
+        {
+          "track_id": 2,
+          "vehicle_type": "car",
+          "crossing_frame": 180,
+          "crossing_signal": "red",
+          "plate": "12H-019.21",
+          "raw_ocr": "12H-019 21",
+          "ocr_confidence": 0.825
+        }
+      ],
+      "evidence_file_count": 4,
+      "timing": {
+        "autogeometry_s": 11.09,
+        "process_video_s": 86.16,
+        "total_pipeline_s": 97.25,
+        "e2e_fps_process_only": 4.15,
+        "e2e_fps_total": 3.68,
+        "yolob_avg_ms_per_frame": 37.95,
+        "roi_fn_avg_ms_per_frame": 39.25,
+        "rss_before_mb": 1907.2,
+        "rss_after_mb": 3533.9,
+        "cpu_pct": 490.2
+      }
+    },
+    "Download.mp4": {
+      "job_id": "task34c-Download-1795932574",
+      "frames": 452,
+      "src_fps": 29.93,
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_roi": [
+        490,
+        60,
+        590,
+        102
+      ],
+      "signal_roi_orientation": "horizontal",
+      "stop_line": null,
+      "c3_roi_calls": 0,
+      "c3_triggered_frames": 0,
+      "raw_upright_boxes": 0,
+      "rot90_boxes": 0,
+      "final_mapped_boxes": 0,
+      "signal_state_counts": {
+        "unknown": 452
+      },
+      "violation_count": 0,
+      "violations": [],
+      "evidence_file_count": 0,
+      "timing": {
+        "autogeometry_s": 11.86,
+        "process_video_s": 64.33,
+        "total_pipeline_s": 76.18,
+        "e2e_fps_process_only": 7.03,
+        "e2e_fps_total": 5.93,
+        "yolob_avg_ms_per_frame": 61.34,
+        "roi_fn_avg_ms_per_frame": 0.0,
+        "rss_before_mb": 3535.5,
+        "rss_after_mb": 4134.6,
+        "cpu_pct": 638.8
+      }
+    }
+  },
+  "db_rows": [
+    {
+      "id": 1,
+      "session_id": "task34c-1795532625-1795932251",
+      "plate": "UNKNOWN",
+      "vehicle_type": "car",
+      "crossing_frame_index": 14,
+      "light_state": "red",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "session_id": "task34c-1795532625-1795932317",
+      "plate": "UNKNOWN",
+      "vehicle_type": "car",
+      "crossing_frame_index": 70,
+      "light_state": "red",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "session_id": "task34c-1795532625-1795932365",
+      "plate": "UNKNOWN",
+      "vehicle_type": "car",
+      "crossing_frame_index": 70,
+      "light_state": "red",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "session_id": "task34c-1795532625-1795932432",
+      "plate": "UNKNOWN",
+      "vehicle_type": "car",
+      "crossing_frame_index": 13,
+      "light_state": "red",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "session_id": "task34c-Clip-12H-0-1795932477",
+      "plate": "12H-019.21",
+      "vehicle_type": "car",
+      "crossing_frame_index": 180,
+      "light_state": "red",
+      "status": "pending"
+    }
+  ]
+}

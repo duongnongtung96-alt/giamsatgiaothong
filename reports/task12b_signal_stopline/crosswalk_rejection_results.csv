@@ -1,0 +1,5 @@
+video,crossing_cluster_id,polygon_norm,support_frames,stripe_segments_count,confidence,status
+Download.mp4,crossing_1,"[0.19271, 0.25694, 0.72656, 0.45399]",16,35,1.0,rejected_as_crosswalk
+Download.mp4,crossing_4,"[0.01302, 0.53125, 0.76172, 0.79688]",18,60,1.0,rejected_as_crosswalk
+Download.mp4,crossing_7,"[0.79557, 0.63368, 0.99609, 0.72483]",14,16,0.688,rejected_as_crosswalk
+test_traffic.mp4,crossing_1,"[0.18854, 0.77083, 0.8875, 0.91134]",16,41,0.917,rejected_as_crosswalk

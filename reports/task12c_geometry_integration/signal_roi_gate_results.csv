@@ -1,0 +1,5 @@
+video,signal_roi_component_status,signal_roi_confidence,signal_roi_px,decision_state,signal_roi_confirmed,runtime_signal_roi_passed,runtime_signal_states_observed
+cctv_6s_h264.mp4,validated,0.968,"[666, 73, 707, 218]",NEEDS_CONFIRMATION,False,null,"{""unknown"": 96}"
+giao_thong_nga_tu.mp4,validated,0.989,"[488, 0, 551, 146]",NEEDS_CONFIRMATION,False,null,"{""unknown"": 52}"
+Download.mp4,unknown,0.0,null,NEEDS_CONFIRMATION,False,null,"{""unknown"": 60}"
+test_traffic.mp4,unknown,0.0,null,NEEDS_CONFIRMATION,False,null,"{""unknown"": 30}"

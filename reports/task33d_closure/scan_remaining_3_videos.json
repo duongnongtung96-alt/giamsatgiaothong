@@ -1,0 +1,233 @@
+{
+  "388": {
+    "filename": "1795532625388_213613169602811173_4786259612591525823.mp4",
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 27.4,
+    "total_frames": 119,
+    "total_car_plate_hits": 23,
+    "max_raw_plate_w_h": [
+      62,
+      20
+    ],
+    "meets_90x45": false,
+    "top3": [
+      {
+        "rank": 0,
+        "frame": 0,
+        "timecode_s": 0.0,
+        "class": "car",
+        "car_size": [
+          248,
+          202
+        ],
+        "raw_bbox_size": [
+          62,
+          20
+        ],
+        "padded_crop_size": [
+          70,
+          26
+        ],
+        "plate_conf": 0.7071,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\388_rank0_f0_raw62x20.png"
+      },
+      {
+        "rank": 1,
+        "frame": 3,
+        "timecode_s": 0.109,
+        "class": "car",
+        "car_size": [
+          235,
+          204
+        ],
+        "raw_bbox_size": [
+          59,
+          20
+        ],
+        "padded_crop_size": [
+          67,
+          26
+        ],
+        "plate_conf": 0.6515,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\388_rank1_f3_raw59x20.png"
+      },
+      {
+        "rank": 2,
+        "frame": 6,
+        "timecode_s": 0.219,
+        "class": "car",
+        "car_size": [
+          227,
+          205
+        ],
+        "raw_bbox_size": [
+          55,
+          19
+        ],
+        "padded_crop_size": [
+          63,
+          23
+        ],
+        "plate_conf": 0.6679,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\388_rank2_f6_raw55x19.png"
+      }
+    ]
+  },
+  "420": {
+    "filename": "1795532625420_213613169602811173_4786259612591525823.mp4",
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 26.94,
+    "total_frames": 131,
+    "total_car_plate_hits": 37,
+    "max_raw_plate_w_h": [
+      158,
+      74
+    ],
+    "meets_90x45": true,
+    "top3": [
+      {
+        "rank": 0,
+        "frame": 18,
+        "timecode_s": 0.668,
+        "class": "truck",
+        "car_size": [
+          324,
+          223
+        ],
+        "raw_bbox_size": [
+          158,
+          74
+        ],
+        "padded_crop_size": [
+          170,
+          96
+        ],
+        "plate_conf": 0.1825,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\420_rank0_f18_raw158x74.png"
+      },
+      {
+        "rank": 1,
+        "frame": 15,
+        "timecode_s": 0.557,
+        "class": "truck",
+        "car_size": [
+          309,
+          212
+        ],
+        "raw_bbox_size": [
+          144,
+          69
+        ],
+        "padded_crop_size": [
+          155,
+          89
+        ],
+        "plate_conf": 0.3102,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\420_rank1_f15_raw144x69.png"
+      },
+      {
+        "rank": 2,
+        "frame": 81,
+        "timecode_s": 3.007,
+        "class": "truck",
+        "car_size": [
+          242,
+          176
+        ],
+        "raw_bbox_size": [
+          83,
+          23
+        ],
+        "padded_crop_size": [
+          95,
+          29
+        ],
+        "plate_conf": 0.2007,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\420_rank2_f81_raw83x23.png"
+      }
+    ]
+  },
+  "Download": {
+    "filename": "Download.mp4",
+    "resolution": [
+      768,
+      576
+    ],
+    "fps": 29.93,
+    "total_frames": 452,
+    "total_car_plate_hits": 31,
+    "max_raw_plate_w_h": [
+      122,
+      123
+    ],
+    "meets_90x45": true,
+    "top3": [
+      {
+        "rank": 0,
+        "frame": 70,
+        "timecode_s": 2.338,
+        "class": "truck",
+        "car_size": [
+          283,
+          265
+        ],
+        "raw_bbox_size": [
+          122,
+          123
+        ],
+        "padded_crop_size": [
+          140,
+          151
+        ],
+        "plate_conf": 0.4988,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\Download_rank0_f70_raw122x123.png"
+      },
+      {
+        "rank": 1,
+        "frame": 55,
+        "timecode_s": 1.837,
+        "class": "truck",
+        "car_size": [
+          264,
+          268
+        ],
+        "raw_bbox_size": [
+          119,
+          120
+        ],
+        "padded_crop_size": [
+          137,
+          154
+        ],
+        "plate_conf": 0.2446,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\Download_rank1_f55_raw119x120.png"
+      },
+      {
+        "rank": 2,
+        "frame": 155,
+        "timecode_s": 5.178,
+        "class": "truck",
+        "car_size": [
+          157,
+          202
+        ],
+        "raw_bbox_size": [
+          76,
+          62
+        ],
+        "padded_crop_size": [
+          88,
+          80
+        ],
+        "plate_conf": 0.1957,
+        "crop_file": "reports\\task33d_closure\\raw_crops\\Download_rank2_f155_raw76x62.png"
+      }
+    ]
+  }
+}

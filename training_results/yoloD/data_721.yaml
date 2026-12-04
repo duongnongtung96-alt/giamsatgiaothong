@@ -1,0 +1,7 @@
+path: /content/YOLO_D_dataset
+train: train/images
+val: valid/images
+test: test/images
+nc: 1
+names:
+- stop_line

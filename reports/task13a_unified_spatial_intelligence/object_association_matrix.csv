@@ -1,0 +1,12 @@
+object_group,requirement,test_verification,real_video_observation,status
+Xe đúng hành lang,Giữ lại,"test_02 PASS (corridor_aligned -> keep=True, viol_eligible=True when confirmed)",Download.mp4 primary corridor_up_01 tracks retained (0 dropped by ROI),PASS
+Xe đối diện,Không vào luồng xét vi phạm,"test_03, test_09 PASS (opposing_lane -> viol_eligible=False, 0 OCR calls)",test_traffic.mp4 & Download.mp4 opposing tracks blocked from ViolationEngine,PASS
+Xe chạy ngang,Không vào luồng xét vi phạm,"test_03, test_07 PASS (cross_traffic / corridor_left_01 -> enforcement_ready=False)",Download.mp4 corridor_left_01 kept distinct & blocked from primary enforcement,PASS
+Xe ngoài mặt đường,Không vào luồng xét vi phạm,test_04 PASS (off_road_or_sidewalk -> viol_eligible=False),Sidewalk/background boxes blocked from ViolationEngine on all 4 videos,PASS
+Xe nhỏ ở xa,Không loại nhầm nếu hợp lệ,test_05 PASS (distant_valid motorbike inside corridor kept by DetectionFilter & SpatialAssessment),Download.mp4 distant vehicles retained (0 perspective drops on unconfirmed upload),PASS
+Xe sát biên,Xử lý ổn định,test_05 PASS (corridor_edge_valid -> keep=True),Edge vehicles in cctv/giao_thong/Download preserved across begin/mid/end,PASS
+Xe bị che khuất,Không mất track tùy tiện,"test_06 PASS (occluded_grace -> keep=True, viol_eligible=False) + VehicleZoneFilter edge_grace_frames=3",PARTIAL/NOT_VERIFIED_PER_ID (no manual per-frame occlusion ground truth on 4 videos),PARTIAL
+Detection nhiễu,Không tạo track/violation giả,test_04 PASS (extreme_aspect_noise rejected before ByteTrack; noise_box blocked),0 false violations across all 4 videos,PASS
+Đèn sai hướng,Không liên kết nhầm,"test_07 PASS (signal_01 bound only to corridor_up_01, never corridor_left_01)",Download.mp4 & test_traffic.mp4 false signals rejected (unknown); cctv/giao_thong unlinked_no_corridor,PASS
+Crosswalk,Không coi là stop-line,Task 12B test_07 + Task 13A build_spatial_model excludes crosswalk from bindings,Download.mp4 3 crosswalk clusters & test_traffic.mp4 1 crosswalk rejected,PASS
+Stop-line candidate,Không tạo violation,test_08 + Task 12C test_06/15 PASS (candidate -> enforcement_ready=False),cctv/giao_thong/Download stop-line candidates emit 0 violations,PASS

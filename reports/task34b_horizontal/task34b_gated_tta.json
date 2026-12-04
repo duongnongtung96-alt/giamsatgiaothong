@@ -1,0 +1,482 @@
+{
+  "D3_Gated_TTA_Rot90_c45": {
+    "h_recall_iou30": 0.5333,
+    "h_recall_iou50": 0.4667,
+    "h_recall_center": 0.6667,
+    "h_tp_counts": "8/15 (iou30), 7/15 (iou50), 10/15 (center)",
+    "v_recall_iou30": 0.8667,
+    "v_recall_center": 0.9333,
+    "precision_raw_center": 0.5455,
+    "precision_post_iou30": 0.6364,
+    "f1_raw_center": 0.6486,
+    "f1_post_iou30": 0.6667,
+    "cls_acc_raw": 0.9583,
+    "cls_acc_post": 1.0,
+    "fp_raw": 19,
+    "fp_post": 12,
+    "dup_raw": 1,
+    "latency_ms": 130.2,
+    "fn_cases": [
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 10,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 59,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 104,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625410_2136131696",
+        "frame": 10,
+        "head_id": "410_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 116,
+        "head_id": "420_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "Clip-12H-019.21-Vuot.mp4",
+        "frame": 185,
+        "head_id": "12H_V1",
+        "ori": "vertical",
+        "state": "red"
+      }
+    ],
+    "fp_post_cases": [
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 10,
+        "class": "red",
+        "conf": 0.643,
+        "bbox": [
+          156,
+          78,
+          216,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 73,
+        "class": "red",
+        "conf": 0.614,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 131,
+        "class": "red",
+        "conf": 0.552,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625410_2136131696",
+        "frame": 66,
+        "class": "red",
+        "conf": 0.45,
+        "bbox": [
+          157,
+          78,
+          228,
+          96
+        ]
+      },
+      {
+        "video": "1795532625410_2136131696",
+        "frame": 118,
+        "class": "red",
+        "conf": 0.465,
+        "bbox": [
+          155,
+          79,
+          217,
+          97
+        ]
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 65,
+        "class": "red",
+        "conf": 0.515,
+        "bbox": [
+          182,
+          83,
+          239,
+          102
+        ]
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 116,
+        "class": "red",
+        "conf": 0.452,
+        "bbox": [
+          180,
+          83,
+          240,
+          103
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 10,
+        "class": "red",
+        "conf": 0.53,
+        "bbox": [
+          287,
+          75,
+          446,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 52,
+        "class": "red",
+        "conf": 0.512,
+        "bbox": [
+          286,
+          74,
+          444,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 52,
+        "class": "red",
+        "conf": 0.473,
+        "bbox": [
+          166,
+          75,
+          269,
+          94
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 89,
+        "class": "red",
+        "conf": 0.574,
+        "bbox": [
+          286,
+          74,
+          447,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 89,
+        "class": "red",
+        "conf": 0.54,
+        "bbox": [
+          167,
+          75,
+          269,
+          95
+        ]
+      }
+    ]
+  },
+  "D3_Gated_TTA_Rot90_c50": {
+    "h_recall_iou30": 0.4667,
+    "h_recall_iou50": 0.4,
+    "h_recall_center": 0.6667,
+    "h_tp_counts": "7/15 (iou30), 6/15 (iou50), 10/15 (center)",
+    "v_recall_iou30": 0.8667,
+    "v_recall_center": 0.9333,
+    "precision_raw_center": 0.6154,
+    "precision_post_iou30": 0.7143,
+    "f1_raw_center": 0.6957,
+    "f1_post_iou30": 0.6897,
+    "cls_acc_raw": 0.9583,
+    "cls_acc_post": 1.0,
+    "fp_raw": 15,
+    "fp_post": 8,
+    "dup_raw": 0,
+    "latency_ms": 127.5,
+    "fn_cases": [
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 10,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 59,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 104,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625410_2136131696",
+        "frame": 10,
+        "head_id": "410_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 116,
+        "head_id": "420_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "Clip-12H-019.21-Vuot.mp4",
+        "frame": 185,
+        "head_id": "12H_V1",
+        "ori": "vertical",
+        "state": "red"
+      }
+    ],
+    "fp_post_cases": [
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 10,
+        "class": "red",
+        "conf": 0.643,
+        "bbox": [
+          156,
+          78,
+          216,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 73,
+        "class": "red",
+        "conf": 0.614,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 131,
+        "class": "red",
+        "conf": 0.552,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 65,
+        "class": "red",
+        "conf": 0.515,
+        "bbox": [
+          182,
+          83,
+          239,
+          102
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 10,
+        "class": "red",
+        "conf": 0.53,
+        "bbox": [
+          287,
+          75,
+          446,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 52,
+        "class": "red",
+        "conf": 0.512,
+        "bbox": [
+          286,
+          74,
+          444,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 89,
+        "class": "red",
+        "conf": 0.574,
+        "bbox": [
+          286,
+          74,
+          447,
+          97
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 89,
+        "class": "red",
+        "conf": 0.54,
+        "bbox": [
+          167,
+          75,
+          269,
+          95
+        ]
+      }
+    ]
+  },
+  "D3_Gated_TTA_Rot90_c55": {
+    "h_recall_iou30": 0.4667,
+    "h_recall_iou50": 0.4,
+    "h_recall_center": 0.6667,
+    "h_tp_counts": "7/15 (iou30), 6/15 (iou50), 10/15 (center)",
+    "v_recall_iou30": 0.8667,
+    "v_recall_center": 0.9333,
+    "precision_raw_center": 0.6857,
+    "precision_post_iou30": 0.8333,
+    "f1_raw_center": 0.7385,
+    "f1_post_iou30": 0.7407,
+    "cls_acc_raw": 0.9583,
+    "cls_acc_post": 1.0,
+    "fp_raw": 11,
+    "fp_post": 4,
+    "dup_raw": 0,
+    "latency_ms": 105.0,
+    "fn_cases": [
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 10,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 59,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625388_2136131696",
+        "frame": 104,
+        "head_id": "388_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625410_2136131696",
+        "frame": 10,
+        "head_id": "410_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "1795532625420_2136131696",
+        "frame": 116,
+        "head_id": "420_H1",
+        "ori": "horizontal",
+        "state": "red"
+      },
+      {
+        "video": "Clip-12H-019.21-Vuot.mp4",
+        "frame": 185,
+        "head_id": "12H_V1",
+        "ori": "vertical",
+        "state": "red"
+      }
+    ],
+    "fp_post_cases": [
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 10,
+        "class": "red",
+        "conf": 0.643,
+        "bbox": [
+          156,
+          78,
+          216,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 73,
+        "class": "red",
+        "conf": 0.614,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625398_2136131696",
+        "frame": 131,
+        "class": "red",
+        "conf": 0.552,
+        "bbox": [
+          152,
+          78,
+          215,
+          96
+        ]
+      },
+      {
+        "video": "1795532625428_2136131696",
+        "frame": 89,
+        "class": "red",
+        "conf": 0.574,
+        "bbox": [
+          286,
+          74,
+          447,
+          97
+        ]
+      }
+    ]
+  }
+}

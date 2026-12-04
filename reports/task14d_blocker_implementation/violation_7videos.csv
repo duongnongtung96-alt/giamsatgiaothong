@@ -1,0 +1,8 @@
+video,mode,expected_real_violators,actual_db_records,signal_counts,vehicle_types,plates,all_bundles_healthy,status
+1795532625388_213613169602811173_4786259612591525823.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 17, ""red"": 102}",car,UNKNOWN,True,PASS
+1795532625398_213613169602811173_4786259612591525823.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 1, ""red"": 145}",car,UNKNOWN,True,PASS
+1795532625410_213613169602811173_4786259612591525823.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 1, ""red"": 132}",car,UNKNOWN,True,PASS
+1795532625420_213613169602811173_4786259612591525823.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 5, ""red"": 126}",car,UNKNOWN,True,PASS
+1795532625428_213613169602811173_4786259612591525823.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 1, ""red"": 103}",car,UNKNOWN,True,PASS
+cctv_6s_h264.mp4,admin_confirmed_temp_db,1,1,"{""unknown"": 1, ""red"": 95}",motorcycle,UNKNOWN,True,PASS
+Download.mp4,autogeometry_unconfirmed_negative,0,0,"{""unknown"": 452}",N/A,N/A,N/A,PASS

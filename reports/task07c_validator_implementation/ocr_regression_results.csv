@@ -1,0 +1,8 @@
+sample_id,expected,vehicle_type_ctx,plate_crop_dims,resolver_plate,raw_ocr,ocr_conf,validation_status,plate_classification,plate_reason_code,ocr_reason,tesseract_calls,elapsed_ms,status,notes
+S035,20A-155.46,car,822x322,UNKNOWN,20A-155.46,,unverified,CURRENT_STANDARD,valid_current_car_5digit,below_confidence_threshold,15,3923.06,PASS,not 20A-159.46
+S034,20B1-267.35,motorcycle,339x296,20B1-267.35,20-B 1267.3 5,0.597,format_valid,CURRENT_STANDARD,valid_current_moto_5digit_identified,ok,15,2018.6,PASS,not 20B1-267.39
+S014,59X3-080.50,motorcycle,89x65,UNKNOWN,59-X3 08050,0.465,unverified,CURRENT_STANDARD,valid_current_moto_5digit_identified,below_confidence_threshold,15,1890.32,PASS,59X3-080.50 or safe UNKNOWN
+S037,51A-175.56,car,182x71,51A-175.56,51A-175.56,0.71,format_valid,CURRENT_STANDARD,valid_current_car_5digit,ok,1,270.17,PASS,exact 51A-175.56
+S036,20AK-025.57,motorcycle,351x317,UNKNOWN,70-AK 075.57,,unverified,CURRENT_STANDARD,valid_current_moto_2letter_5digit,below_confidence_threshold,15,1853.68,PASS,validator accepts 20AK-025.57; OCR honest | validator('20-AK 025.57')=CURRENT_STANDARD:20AK-025.57
+S002,59K2-894.26,motorcycle,53x48,59K2-894.26,59-K2 894.26,0.815,format_valid,CURRENT_STANDARD,valid_current_moto_5digit_identified,ok,6,815.42,PASS,exact 59K2-894.26
+S001,UNKNOWN (tiny gate),motorcycle,10x9,UNKNOWN,UNKNOWN,0.0,unverified,UNVERIFIED,plate_crop_too_small,plate_crop_too_small,0,35.82,PASS,"0 Tesseract calls, plate_crop_too_small"

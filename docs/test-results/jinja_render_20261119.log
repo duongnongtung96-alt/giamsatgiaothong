@@ -1,0 +1,7 @@
+Command: Jinja2 Environment.from_string(...).render(...)
+Result: PASS
+Cases:
+- public: public navigation exposes lookup + guide; no AI/camera navigation; no default officer login button.
+- admin_login: login entry visible only on the explicit admin-login redirect page; data-admin-login=1.
+- authenticated admin: AI/camera/Admin navigation and upload form present.
+Note: this is template rendering, not a Flask route/client integration test.

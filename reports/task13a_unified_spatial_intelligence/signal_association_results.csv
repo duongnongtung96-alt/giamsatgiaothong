@@ -1,0 +1,14 @@
+video,signal_cluster_id,geometry_status,confidence,observed_states,corridor_association_status,associated_corridor_ids,signal_roi_confirmed_gate
+cctv_6s_h264.mp4,signal_01,validated,0.968,red,unlinked_no_corridor,none,False
+giao_thong_nga_tu.mp4,signal_01,validated,0.989,red,unlinked_no_corridor,none,False
+giao_thong_nga_tu.mp4,signal_02,rejected,0.235,red,unlinked_no_corridor,none,False
+Download.mp4,signal_01,rejected,0.35,green,unlinked_no_corridor,none,False
+Download.mp4,signal_02,rejected,0.35,green,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_01,rejected,0.35,green,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_02,rejected,0.35,green,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_03,rejected,0.35,green,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_04,rejected,0.332,red,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_05,rejected,0.327,"green,red",unlinked_no_corridor,none,False
+test_traffic.mp4,signal_06,rejected,0.283,green,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_07,rejected,0.274,red,unlinked_no_corridor,none,False
+test_traffic.mp4,signal_08,rejected,0.245,green,unlinked_no_corridor,none,False

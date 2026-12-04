@@ -1,0 +1,5 @@
+video,ledger_unique_tracks_admitted,excluded_from_ledger_track_ids,pending_track_ids,excluded_off_road_detections,excluded_cross_traffic_detections,excluded_opposing_detections,excluded_noise_detections,ground_truth_misclassification
+cctv_6s_h264.mp4,1,5,1,156,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT
+giao_thong_nga_tu.mp4,2,17,2,432,0,0,8,NOT_VERIFIED_NO_PER_VEHICLE_GT
+Download.mp4,22,4,18,0,33,2,0,NOT_VERIFIED_NO_PER_VEHICLE_GT
+test_traffic.mp4,18,2,18,5,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT

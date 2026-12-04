@@ -1,0 +1,40 @@
+{
+  "test_only": true,
+  "note": "Synthetic geometry for UI and persistence checks only; not calibrated for a live camera.",
+  "zone": {
+    "camera_id": "TEST-CAMERA-CALIBRATION",
+    "stop_line_ratio": 0.7465277777777778,
+    "stop_line_x1": 40,
+    "stop_line_x2": 720,
+    "stop_line_y1": 430,
+    "stop_line_y2": 430,
+    "stop_line_configured": true,
+    "direction": "down",
+    "location": "",
+    "signal_roi": [
+      610,
+      20,
+      750,
+      140
+    ],
+    "lane_roi": [
+      30,
+      150,
+      700,
+      150,
+      730,
+      560,
+      20,
+      560
+    ],
+    "direction_vector": [
+      350,
+      200,
+      350,
+      350
+    ],
+    "allowed_direction": "down",
+    "reference_width": 768,
+    "reference_height": 576
+  }
+}

@@ -1,0 +1,5 @@
+video,frames_evaluated,decision_state,detection_roi_enforced,lane_roi_enforced,raw_vehicle_detections,before_kept_with_unconfirmed_perspective,before_dropped_perspective,before_dropped_above_road,after_kept_task12c,after_dropped_perspective,after_dropped_above_road,after_dropped_duplicate_nms,recovered_valid_detections
+cctv_6s_h264.mp4,96,NEEDS_CONFIRMATION,False,False,314,26,2,286,304,0,0,0,288
+giao_thong_nga_tu.mp4,52,NEEDS_CONFIRMATION,False,False,611,112,0,499,584,0,0,17,482
+Download.mp4,60,NEEDS_CONFIRMATION,False,False,980,620,360,0,827,0,0,1,359
+test_traffic.mp4,30,NEEDS_CONFIRMATION,False,False,374,371,0,2,273,0,0,1,2

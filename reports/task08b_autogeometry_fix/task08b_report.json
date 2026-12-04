@@ -1,0 +1,114 @@
+{
+  "task_id": "TASK_08B",
+  "title": "Controlled AutoGeometry Fix",
+  "date": "2026-11-23",
+  "backup_dir": ".codex_backups/task08b_before",
+  "modified_production_files": [
+    "source/media_analysis.py",
+    "app.py"
+  ],
+  "added_test_files": [
+    "tests/test_task08b_autogeometry_fixes.py"
+  ],
+  "sha256_summary": {
+    "protected_files_matched": "36/36",
+    "unexpected_mismatches": 0,
+    "allowed_modified": "2/2",
+    "production_db_unchanged": true,
+    "yolo_checkpoints_unchanged": true,
+    "plate_validator_unchanged": true,
+    "task08a_artifacts_unchanged": true
+  },
+  "test_verification": {
+    "baseline_tests_before": "190/190 PASS",
+    "full_suite_after": "198/198 PASS (190 legacy + 8 new Task 08B tests)",
+    "exit_code": 0
+  },
+  "item_verdicts": {
+    "P0_1_decouple_component_validation": "PARTIAL (PASS on independent Signal ROI & Hough stability/border gating; giao_thong_nga_tu signal_roi elevated to validated(0.966) while cctv_6s_h264 honestly remains estimated(0.727) and both Hough stop-lines stay candidate without direction relation)",
+    "P0_2_per_corridor_direction": "PARTIAL (PASS on multi-branch unit tests & preserving all primary/secondary corridors with independent pending/candidate/validated status; on real Download.mp4 19 up tracks split into narrow motorbike sub-corridors whose upper tip overlaps left cross-traffic so allowed_direction stays candidate(0.841))",
+    "P0_3_direction_vector": "PASS (Derived strictly from multi-frame trajectories in source-frame pixel convention [x1,y1,x2,y2] matching validate_confirmed_geometry & JSON artifacts; Download.mp4 now produces [433,295,411,227]; static/sparse/noisy videos honestly stay null)",
+    "P0_4_tighten_signal_roi_confirmed": "PASS (Upload signal_roi_confirmed strictly gated on AUTO_CONFIRMED/ADMIN_CONFIRMED; 4/4 real videos in NEEDS_CONFIRMATION including giao_thong_nga_tu validated signal have e2e_signal_roi_confirmed=False; Live Camera Admin config preserved)",
+    "P1_vehicle_detection_roi_false_negative_fix": "PASS (Unconfirmed uploads fall back to full-frame + perspective road filter in DetectionFilter so edge vehicles are not dropped; confirmed uploads & Live Camera Admin ROI remain strictly enforced)",
+    "Section_H_yolod_and_hough_fallback": "PASS for fallback safety / FAIL for YOLO-D model itself (0/4 usable, intentionally not retrained; noisy YOLO-D never overrides Hough and Hough never auto-confirms without direction)"
+  },
+  "four_video_e2e_summary": [
+    {
+      "video": "cctv_6s_h264.mp4",
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_before": "estimated (0.711)",
+      "signal_after": "estimated (0.727)",
+      "stop_line_before": "candidate (0.194) [opencv_hough]",
+      "stop_line_after": "candidate (0.662) [opencv_hough]",
+      "direction_vector_after": null,
+      "corridors_count": 3,
+      "e2e_signal_roi_confirmed": false,
+      "e2e_enforced_detection_roi": null,
+      "e2e_violations": 0,
+      "e2e_db_rows_added": 0,
+      "e2e_yolo_c_calls": 0,
+      "e2e_tesseract_calls": 0
+    },
+    {
+      "video": "giao_thong_nga_tu.mp4",
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_before": "estimated (0.966)",
+      "signal_after": "validated (0.966) [independent_validation_used=True]",
+      "stop_line_before": "candidate (0.308) [opencv_hough]",
+      "stop_line_after": "candidate (0.680) [opencv_hough]",
+      "direction_vector_after": null,
+      "corridors_count": 2,
+      "e2e_signal_roi_confirmed": false,
+      "e2e_enforced_detection_roi": null,
+      "e2e_violations": 0,
+      "e2e_db_rows_added": 0,
+      "e2e_yolo_c_calls": 0,
+      "e2e_tesseract_calls": 0
+    },
+    {
+      "video": "Download.mp4",
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_before": "candidate (0.498)",
+      "signal_after": "candidate (0.563)",
+      "lane_after": "validated (0.795)",
+      "direction_after": "None / candidate (0.841)",
+      "direction_vector_before": null,
+      "direction_vector_after": [433, 295, 411, 227],
+      "corridors_count": 9,
+      "stop_line_after": "unknown (0.0)",
+      "e2e_signal_roi_confirmed": false,
+      "e2e_enforced_detection_roi": null,
+      "e2e_violations": 0,
+      "e2e_db_rows_added": 0,
+      "e2e_yolo_c_calls": 0,
+      "e2e_tesseract_calls": 0
+    },
+    {
+      "video": "test_traffic.mp4",
+      "decision_state": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "signal_before": "candidate (0.454)",
+      "signal_after": "candidate (0.373)",
+      "stop_line_after": "unknown (0.0)",
+      "direction_vector_after": null,
+      "corridors_count": 7,
+      "e2e_signal_roi_confirmed": false,
+      "e2e_enforced_detection_roi": null,
+      "e2e_violations": 0,
+      "e2e_db_rows_added": 0,
+      "e2e_yolo_c_calls": 0,
+      "e2e_tesseract_calls": 0
+    }
+  ],
+  "open_issues_and_risks": [
+    "YOLO-D model (models/yoloD/best.pt) remains FAIL on 4/4 real videos (intentionally not retrained before freeze).",
+    "YOLO-B misses top-right red signal + countdown on Download.mp4 (3/24 green detections only).",
+    "Download.mp4 crosswalk clusters still suppress the real stop-line below the zebra crossing.",
+    "Download.mp4 19 upward motorbike tracks split into narrow sub-corridors (6+5+5) whose upper tip intersects the left cross-traffic zone (corridor_agreement=0.545), keeping allowed_direction at candidate(0.841).",
+    "Confidence scores remain heuristic and uncalibrated on a labeled real-video geometry GT benchmark (NOT VERIFIED).",
+    "4K overlay video re-encoding latency (test_traffic.mp4) and in-memory UPLOAD_JOB_CONTEXTS persistence remain outside Task 08B narrow scope."
+  ]
+}

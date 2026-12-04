@@ -1,0 +1,31 @@
+{
+  "rbac": {
+    "admin_violations_unauth": 403,
+    "camera_zone_unauth": 403,
+    "public_search": 200,
+    "invalid_violation_id_json_404": {
+      "status": 404,
+      "content_type": "application/json"
+    }
+  },
+  "live_image_upload": {
+    "http_status": 200,
+    "job_status": null,
+    "output_url": null
+  },
+  "live_video_398_upload": {
+    "http_status": 200,
+    "job_id": "e85d6de19fb84caea3a2583085d449dd",
+    "job_status": null,
+    "elapsed_sec": 181.82,
+    "output_url": null,
+    "output_video_http": null,
+    "violation_count": 0,
+    "events": []
+  },
+  "sqlite_db": {
+    "total_violations": 3,
+    "camera_zones": 131,
+    "admin_accounts": 1
+  }
+}

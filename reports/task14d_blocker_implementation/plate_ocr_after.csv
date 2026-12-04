@@ -1,0 +1,7 @@
+video,violation_id,track_id,vehicle_type,crossing_frame,confirm_frame,crossing_gap_frames,best_crop_frame,plate_crop_saved,plate_crop_dims,plate_bbox,plate_conf,raw_ocr,normalized_plate,ocr_confidence,ocr_validation_status,multi_frame_agreement,evaluated_plate_crops,healthy
+1795532625388_213613169602811173_4786259612591525823.mp4,1,1,car,16,16,1,6,True,"[63, 23]","[52, 120, 107, 139]",0.668,TST,UNKNOWN,0.44,unverified,0,4,True
+1795532625398_213613169602811173_4786259612591525823.mp4,1,2,car,76,82,1,60,True,"[75, 38]","[41, 128, 106, 158]",0.468,3328,UNKNOWN,0.54,unverified,0,4,True
+1795532625410_213613169602811173_4786259612591525823.mp4,1,2,car,70,73,1,55,False,None,null,0.0,UNKNOWN,UNKNOWN,0.0,no_plate,0,0,True
+1795532625420_213613169602811173_4786259612591525823.mp4,1,2,car,33,36,1,25,True,"[67, 28]","[61, 138, 120, 160]",0.73,3,UNKNOWN,0.02,unverified,0,4,True
+1795532625428_213613169602811173_4786259612591525823.mp4,1,1,car,13,13,1,8,True,"[49, 36]","[74, 127, 117, 155]",0.789,AL,UNKNOWN,0.13,unverified,0,4,True
+cctv_6s_h264.mp4,1,5,motorcycle,45,45,13,24,True,"[10, 9]","[52, 109, 58, 114]",0.268,UNKNOWN,UNKNOWN,0.0,unverified,0,1,True

@@ -1,0 +1,8 @@
+video,short,expected_violation,confirmed_events,vehicle_type,plate_text,signal_at_crossing,evidence_vehicle_crop_present,evidence_plate_crop_present,verdict
+1795532625388_213613169602811173_4786259612591525823.mp4,388,True,0,—,UNKNOWN,—,False,False,FAIL
+1795532625398_213613169602811173_4786259612591525823.mp4,398,True,0,—,UNKNOWN,—,False,False,FAIL
+1795532625410_213613169602811173_4786259612591525823.mp4,410,True,0,—,UNKNOWN,—,False,False,FAIL
+1795532625420_213613169602811173_4786259612591525823.mp4,420,True,1,car,UNKNOWN,red,True,True,PASS
+1795532625428_213613169602811173_4786259612591525823.mp4,428,True,1,car,UNKNOWN,red,True,True,PASS
+cctv_6s_h264.mp4,cctv_6s,True,1,motorcycle,UNKNOWN,red,True,True,PASS
+Download.mp4,Download,False,0,—,UNKNOWN,—,False,False,PASS

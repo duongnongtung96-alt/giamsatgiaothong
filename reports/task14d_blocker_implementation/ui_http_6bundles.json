@@ -1,0 +1,52 @@
+{
+  "rbac": {
+    "guest_root": 200,
+    "guest_admin": 302,
+    "guest_admin_api": 403,
+    "guest_zones": 403,
+    "guest_evidence": 403,
+    "admin_login": 200,
+    "admin_page": 200,
+    "admin_list_count": 6
+  },
+  "records": [
+    {
+      "bundle": "1795532625388_2136131696",
+      "id": 1,
+      "healthy": true,
+      "imgs_ok": "4/4"
+    },
+    {
+      "bundle": "1795532625398_2136131696",
+      "id": 2,
+      "healthy": true,
+      "imgs_ok": "4/4"
+    },
+    {
+      "bundle": "1795532625410_2136131696",
+      "id": 3,
+      "healthy": true,
+      "imgs_ok": "3/3"
+    },
+    {
+      "bundle": "1795532625420_2136131696",
+      "id": 4,
+      "healthy": true,
+      "imgs_ok": "4/4"
+    },
+    {
+      "bundle": "1795532625428_2136131696",
+      "id": 5,
+      "healthy": true,
+      "imgs_ok": "4/4"
+    },
+    {
+      "bundle": "cctv_6s_h264_vid1",
+      "id": 6,
+      "healthy": true,
+      "imgs_ok": "4/4"
+    }
+  ],
+  "total_images_200": 23,
+  "total_images_checked": 23
+}

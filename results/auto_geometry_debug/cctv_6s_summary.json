@@ -1,0 +1,260 @@
+{
+  "input": "results\\video_repair\\inputs\\cctv_6s.mp4",
+  "width": 768,
+  "height": 576,
+  "debug_width": 768,
+  "debug_height": 576,
+  "fps": 16.0,
+  "frame_count": 96,
+  "processed_frames": 96,
+  "runtime_seconds": 13.41,
+  "debug_video": "results\\auto_geometry_debug\\cctv_6s_debug.mp4",
+  "contact_sheet": "results\\auto_geometry_debug\\cctv_6s_contact_sheet.jpg",
+  "context": {
+    "source_path": "cctv_6s.mp4",
+    "width": 768,
+    "height": 576,
+    "fps": 16.0,
+    "frame_count": 96,
+    "vehicle_detection_roi": [
+      0,
+      0,
+      577,
+      576
+    ],
+    "lane_roi": null,
+    "signal_roi": [
+      665,
+      72,
+      707,
+      219
+    ],
+    "stop_line": null,
+    "allowed_direction": null,
+    "status": "ready_for_detection_only",
+    "limitations": [
+      "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+      "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+      "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+      "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+    ],
+    "sampled_frames": 24,
+    "vehicle_samples": 80,
+    "signal_samples": 48,
+    "geometry_confidence": {
+      "vehicle_detection_roi": 1.0,
+      "signal_roi": 1.0,
+      "lane_roi": 0.0,
+      "allowed_direction": 0.0,
+      "stop_line": 0.0
+    },
+    "geometry_status": {
+      "vehicle_detection_roi": "estimated",
+      "signal_roi": "estimated",
+      "lane_roi": "unknown",
+      "allowed_direction": "unknown",
+      "stop_line": "candidate"
+    },
+    "stop_line_candidates": [
+      [
+        0,
+        24,
+        100,
+        24
+      ],
+      [
+        20,
+        24,
+        100,
+        24
+      ],
+      [
+        20,
+        24,
+        100,
+        36
+      ],
+      [
+        480,
+        204,
+        580,
+        216
+      ],
+      [
+        200,
+        60,
+        320,
+        60
+      ]
+    ]
+  },
+  "signal_state_frames": {
+    "red": 95,
+    "green": 0,
+    "yellow": 0,
+    "unknown": 1
+  },
+  "track_ids": 10,
+  "track_directions": {
+    "1": "pending",
+    "2": "left",
+    "3": "left",
+    "4": "pending",
+    "5": "pending",
+    "8": "up",
+    "10": "left",
+    "12": "pending",
+    "13": "right",
+    "15": "pending"
+  },
+  "track_observation_counts": {
+    "1": 96,
+    "2": 32,
+    "3": 90,
+    "4": 6,
+    "5": 1,
+    "8": 45,
+    "10": 18,
+    "12": 1,
+    "13": 19,
+    "15": 2
+  },
+  "hough_horizontal_candidates": [
+    [
+      [
+        0,
+        24,
+        100,
+        24
+      ],
+      102
+    ],
+    [
+      [
+        20,
+        24,
+        100,
+        24
+      ],
+      83
+    ],
+    [
+      [
+        20,
+        24,
+        100,
+        36
+      ],
+      44
+    ],
+    [
+      [
+        200,
+        60,
+        320,
+        60
+      ],
+      38
+    ],
+    [
+      [
+        480,
+        204,
+        580,
+        216
+      ],
+      32
+    ],
+    [
+      [
+        20,
+        36,
+        100,
+        36
+      ],
+      31
+    ],
+    [
+      [
+        480,
+        468,
+        580,
+        468
+      ],
+      24
+    ],
+    [
+      [
+        0,
+        84,
+        100,
+        84
+      ],
+      22
+    ],
+    [
+      [
+        20,
+        36,
+        140,
+        36
+      ],
+      22
+    ],
+    [
+      [
+        60,
+        36,
+        160,
+        36
+      ],
+      17
+    ],
+    [
+      [
+        400,
+        456,
+        500,
+        468
+      ],
+      15
+    ],
+    [
+      [
+        240,
+        0,
+        360,
+        0
+      ],
+      15
+    ],
+    [
+      [
+        0,
+        192,
+        120,
+        204
+      ],
+      15
+    ],
+    [
+      [
+        280,
+        0,
+        380,
+        0
+      ],
+      14
+    ],
+    [
+      [
+        0,
+        24,
+        100,
+        36
+      ],
+      13
+    ]
+  ],
+  "violation_events": "not evaluated or persisted by diagnostic harness"
+}

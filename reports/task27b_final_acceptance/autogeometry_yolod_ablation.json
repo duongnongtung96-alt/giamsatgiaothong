@@ -1,0 +1,193 @@
+[
+  {
+    "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+    "is_violation_ready": false,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'estimated', 'lane_roi': 'unknown', 'allowed_direction': 'candidate', 'stop_line': 'unknown'}",
+    "stop_line": null,
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      574,
+      14,
+      729,
+      90
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": null,
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": false,
+    "without_yolo_d_stop_line": null,
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "is_violation_ready": true,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'validated', 'lane_roi': 'validated', 'allowed_direction': 'validated', 'stop_line': 'validated'}",
+    "stop_line": [
+      273,
+      675,
+      813,
+      675
+    ],
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      1033,
+      179,
+      1105,
+      382
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": "up",
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": true,
+    "without_yolo_d_stop_line": [
+      273,
+      675,
+      813,
+      675
+    ],
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+    "is_violation_ready": true,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'validated', 'lane_roi': 'validated', 'allowed_direction': 'validated', 'stop_line': 'validated'}",
+    "stop_line": [
+      632,
+      642,
+      1052,
+      642
+    ],
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      675,
+      0,
+      829,
+      65
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": "up",
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": true,
+    "without_yolo_d_stop_line": [
+      632,
+      642,
+      1052,
+      642
+    ],
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+    "is_violation_ready": false,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'estimated', 'lane_roi': 'unknown', 'allowed_direction': 'candidate', 'stop_line': 'unknown'}",
+    "stop_line": null,
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      1031,
+      183,
+      1103,
+      376
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": null,
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": false,
+    "without_yolo_d_stop_line": null,
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "1795532625428_213613169602811173_4786259612591525823.mp4",
+    "is_violation_ready": true,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'validated', 'lane_roi': 'validated', 'allowed_direction': 'validated', 'stop_line': 'validated'}",
+    "stop_line": [
+      452,
+      680,
+      1120,
+      680
+    ],
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      560,
+      0,
+      631,
+      123
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": "up",
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": true,
+    "without_yolo_d_stop_line": [
+      452,
+      680,
+      1120,
+      680
+    ],
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "cctv_6s_h264.mp4",
+    "is_violation_ready": false,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'estimated', 'lane_roi': 'unknown', 'allowed_direction': 'candidate', 'stop_line': 'candidate'}",
+    "stop_line": null,
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      241,
+      0,
+      353,
+      46
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": null,
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": false,
+    "without_yolo_d_stop_line": null,
+    "yolo_d_changed_outcome": false
+  },
+  {
+    "video": "Download.mp4",
+    "is_violation_ready": false,
+    "geometry_status": "{'vehicle_detection_roi': 'validated', 'signal_roi': 'validated', 'lane_roi': 'validated', 'allowed_direction': 'candidate', 'stop_line': 'unknown'}",
+    "stop_line": null,
+    "stop_line_source": null,
+    "yolo_d_enabled": null,
+    "yolo_d_proposals": null,
+    "hough_proposals": null,
+    "signal_roi": [
+      476,
+      54,
+      602,
+      109
+    ],
+    "signal_roi_confirmed": false,
+    "allowed_direction": null,
+    "reasons": null,
+    "raw_context_keys": [],
+    "without_yolo_d_ready": false,
+    "without_yolo_d_stop_line": null,
+    "yolo_d_changed_outcome": false
+  }
+]

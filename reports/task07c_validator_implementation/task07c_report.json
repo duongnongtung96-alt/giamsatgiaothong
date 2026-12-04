@@ -1,0 +1,88 @@
+{
+  "task": "TASK_07C_IMPLEMENT_CONTEXT_AWARE_VIETNAMESE_LICENSE_PLATE_VALIDATOR",
+  "generated_at": "2026-11-23T19:07:00+07:00",
+  "verdict": "PASS",
+  "backup_directory": ".codex_backups/20261123_task07c_before",
+  "files_created": [
+    "source/plate_validator.py",
+    "tests/test_plate_validator.py"
+  ],
+  "files_modified": [
+    "app.py"
+  ],
+  "protected_files_checked": 35,
+  "protected_files_unchanged": true,
+  "protected_breaches": [],
+  "baseline_before_changes": {
+    "regression_total": 182,
+    "regression_passed": 182,
+    "regression_failed": 0,
+    "regression_errors": 0,
+    "regression_skipped": 0,
+    "elapsed_seconds": 11.738
+  },
+  "e1_test_results": {
+    "new_validator_suite": {
+      "file": "tests/test_plate_validator.py",
+      "test_methods": 8,
+      "specification_matrix_cases_executed": 62,
+      "verified_image_gt_cases": 10,
+      "synthetic_cases": 49,
+      "real_error_or_unreadable_cases": 3,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 2.527
+    },
+    "existing_regression_suite": {
+      "passed": 182,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_regression_suite": {
+      "total": 190,
+      "passed": 190,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "unittest_elapsed_seconds": 9.952,
+      "subprocess_elapsed_seconds": 12.48
+    }
+  },
+  "e2_ocr_regression_06c": {
+    "passed": 7,
+    "total": 7,
+    "status": "PASS",
+    "samples": {
+      "S035": {"resolver_plate": "UNKNOWN", "raw_ocr": "20A-155.46", "classification": "CURRENT_STANDARD", "api_plate": "20A-155.46", "api_conf": 0.79, "status": "PASS"},
+      "S034": {"resolver_plate": "20B1-267.35", "raw_ocr": "20-B 1267.3 5", "conf": 0.597, "classification": "CURRENT_STANDARD", "status": "PASS"},
+      "S014": {"resolver_plate": "UNKNOWN", "raw_ocr": "59-X3 08050", "conf": 0.465, "classification": "CURRENT_STANDARD", "status": "PASS"},
+      "S037": {"resolver_plate": "51A-175.56", "raw_ocr": "51A-175.56", "conf": 0.71, "calls": 1, "api_plate": "51A-175.56", "api_conf": 0.91, "status": "PASS"},
+      "S036": {"resolver_plate": "UNKNOWN", "raw_ocr": "70-AK 075.57", "validator_gt_check": "CURRENT_STANDARD:20AK-025.57", "status": "PASS"},
+      "S002": {"resolver_plate": "59K2-894.26", "raw_ocr": "59-K2 894.26", "conf": 0.815, "calls": 6, "status": "PASS"},
+      "S001": {"resolver_plate": "UNKNOWN", "ocr_reason": "plate_crop_too_small", "calls": 0, "classification": "UNVERIFIED", "status": "PASS"}
+    }
+  },
+  "e3_production_e2e_temp_db": {
+    "passed": 5,
+    "total": 5,
+    "status": "PASS",
+    "scenarios": [
+      {"name": "process_video:cctv_6s_h264.mp4 (y=470 ADMIN_CONFIRMED)", "violations": 1, "db_rows": 1, "dedup_run2_added": 0, "plate": "UNKNOWN", "tesseract_calls": 0, "evidence_readable": true, "status": "PASS"},
+      {"name": "process_video:giao_thong_nga_tu.mp4 (negative)", "violations": 0, "yolo_c_calls": 0, "tesseract_calls": 0, "status": "PASS"},
+      {"name": "process_traffic_frame(analysis_mode):giao_thong_nga_tu.mp4 f=10", "plate": "59K2-894.26", "status": "PASS"},
+      {"name": "POST /api/plate-ocr-test (S035)", "http": 200, "plate": "20A-155.46", "conf": 0.79, "classification": "CURRENT_STANDARD", "status": "PASS"},
+      {"name": "POST /api/plate-ocr-test (S037)", "http": 200, "plate": "51A-175.56", "conf": 0.91, "classification": "CURRENT_STANDARD", "status": "PASS"}
+    ]
+  },
+  "remaining_limitations_and_risks": [
+    "YOLO-A currently predicts 4 classes (car, motorcycle, truck, bus) and has no separate trailer/semi-trailer or specialized_vehicle class; therefore RM/CD/KT/HC safely fall back to UNVERIFIED in automated video OCR until dedicated vehicle/color context or Admin review is supplied.",
+    "Registration period is not stored in live camera/video metadata; therefore 3/4-digit and Article 39 transitional shapes remain LEGACY_CANDIDATE (not auto-promoted to LEGACY_TRANSITIONAL) in automated OCR.",
+    "S036 raw OCR from Tesseract on the 2-line crop still has character confusion ('70-AK 075.57' with low confidence -> safely rejected to UNKNOWN); 2-line OCR segmentation improvement is out of Task 07C scope.",
+    "Foreign plates (NG, QT, CV, NN - Article 37.6) and unverified QCVN 08:2024/BCA sub-variants remain outside Task 07C scope."
+  ]
+}

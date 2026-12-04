@@ -1,0 +1,11 @@
+case_id,scenario,endpoint_or_method,expected_behavior,actual_result,db_rows_impact,status
+T01,Create valid camera config (CAM-A),POST /api/camera-zones,HTTP 201; persisted in camera_zones with CONFIRMED status and updated_at,HTTP 201; exists=True; geometry_status=CONFIRMED; config_version assigned,1 row inserted (temp DB),PASS
+T02,Duplicate camera create rejected,POST /api/camera-zones (CAM-A again),HTTP 409 Conflict; no duplicate row,HTTP 409; DB row count unchanged,0 rows inserted,PASS
+T03,Read single camera and list cameras,GET /api/camera-zones/CAM-A & GET /api/camera-zones,HTTP 200; exact geometry & no secrets leaked,HTTP 200; exact ROIs/stop_line/direction_vector; 0 sensitive keys,Read-only (0 rows),PASS
+T04,Update existing camera config (CAM-A),PUT /api/camera-zones/CAM-A,HTTP 200; new version persisted; updated fields returned,HTTP 200; config_version incremented; stop_line updated to [90,240,550,240],1 new version row inserted,PASS
+T05,Non-existent camera rejected,GET/PUT/DELETE /api/camera-zones/CAM-NO-EXIST & POST /api/live-camera/reload,HTTP 404 Not Found; zero writes,All 4 endpoints returned HTTP 404,0 rows inserted,PASS
+T06,Invalid polygons rejected atomically,POST /api/camera-zones (7 bad polygon cases: <3 pts/odd/duplicate/zero-area/bowtie/OOB/inverted),HTTP 400; transaction rolled back / zero partial writes,All 7 cases returned HTTP 400,0 rows inserted,PASS
+T07,NaN / Infinity / bool coordinates rejected,validate_camera_geometry_payload & save_camera_zone (7 cases),Raise ValueError; zero writes,All 7 cases raised ValueError,0 rows inserted,PASS
+T08,Invalid direction & parallel stop-line rejected,POST /api/camera-zones (diagonal/northwest/parallel stop-line),HTTP 400; zero writes,All 3 cases returned HTTP 400,0 rows inserted,PASS
+T09,Camera A and B distinct configs isolated,create_camera_zone(CAM-A & CAM-B) + get_camera_zone,Each camera retains own resolution/ROI/direction/signal_roi,CAM-A(640x360,up) & CAM-B(1280x720,left) strictly isolated,2 distinct camera rows,PASS
+T10,Restart / reload from SQLite disk DB,LIVE_CAMERA_RUNTIME_MANAGER.reset_all() + re-read from SQLite,Exact saved configs reloaded for CAM-A and CAM-B,Both CAM-A and CAM-B reloaded identically from disk temp DB,Verified on disk temp DB,PASS

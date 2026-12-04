@@ -1,0 +1,153 @@
+{
+  "video": "results\\video_repair\\inputs\\cctv_6s_h264.mp4",
+  "video_ground_truth": "not provided",
+  "models": {
+    "mode": "three_models",
+    "device": "cpu",
+    "ocr": "Tesseract",
+    "traffic_light_profile": "v2",
+    "roles": {
+      "vehicle_detector": {
+        "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+        "classes": [
+          "bus",
+          "car",
+          "motorbike",
+          "truck"
+        ]
+      },
+      "traffic_light_detector": {
+        "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+        "classes": [
+          "green",
+          "red",
+          "yellow"
+        ]
+      },
+      "plate_detector": {
+        "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+        "classes": [
+          "license_plate"
+        ]
+      }
+    }
+  },
+  "yolo_b_class_names": {
+    "0": "green",
+    "1": "red",
+    "2": "yellow"
+  },
+  "inference_completed": true,
+  "frame_count": 96,
+  "detection_counts_by_model": {
+    "vehicle": 304,
+    "signal": 192,
+    "plate": 32
+  },
+  "tracking_counts": {
+    "vehicle_detections_total": 304,
+    "unique_track_ids": 9,
+    "candidate_track_entities": 9,
+    "estimated_unique_vehicles": 7,
+    "unconfirmed_short_track_entities": 2,
+    "max_active_track_ids": 5,
+    "reappeared_track_ids": 6,
+    "possible_id_reuse_after_gap": 0,
+    "id_switch_merges": 0,
+    "track_lifetimes": {
+      "1": {
+        "first_frame": 0,
+        "last_frame": 95,
+        "detections": 96,
+        "class_name": "car"
+      },
+      "2": {
+        "first_frame": 0,
+        "last_frame": 32,
+        "detections": 32,
+        "class_name": "motorcycle"
+      },
+      "3": {
+        "first_frame": 0,
+        "last_frame": 95,
+        "detections": 91,
+        "class_name": "car"
+      },
+      "4": {
+        "first_frame": 19,
+        "last_frame": 24,
+        "detections": 6,
+        "class_name": "motorcycle"
+      },
+      "5": {
+        "first_frame": 32,
+        "last_frame": 32,
+        "detections": 1,
+        "class_name": "motorcycle"
+      },
+      "9": {
+        "first_frame": 40,
+        "last_frame": 57,
+        "detections": 18,
+        "class_name": "motorcycle"
+      },
+      "10": {
+        "first_frame": 45,
+        "last_frame": 95,
+        "detections": 40,
+        "class_name": "motorcycle"
+      },
+      "12": {
+        "first_frame": 77,
+        "last_frame": 95,
+        "detections": 19,
+        "class_name": "motorcycle"
+      },
+      "13": {
+        "first_frame": 83,
+        "last_frame": 83,
+        "detections": 1,
+        "class_name": "car"
+      }
+    }
+  },
+  "lane_direction_filter": {
+    "configured": false,
+    "lane_roi": null,
+    "allowed_direction": null,
+    "needs_calibration": true,
+    "detection_status_counts": {
+      "needs_lane_and_direction_calibration": 304
+    }
+  },
+  "signal_state_counts": {
+    "unknown": 1,
+    "red": 95
+  },
+  "violation_events_in_memory": 0,
+  "persisted_events": false,
+  "persisted_event_count": 0,
+  "timings": {
+    "decode_seconds": 0.1284,
+    "vehicle_detection_tracking_seconds": 7.2527,
+    "vehicle_model_internal_seconds": 4.9723,
+    "signal_detection_seconds": 5.2078,
+    "plate_detection_seconds": 0.74,
+    "plate_analysis_calls": 12,
+    "ocr_seconds": 41.7779,
+    "ocr_calls": 24,
+    "video_write_seconds": 0.2991
+  },
+  "total_seconds": 58.942,
+  "output_video": {
+    "readable": true,
+    "frames": 96,
+    "width": 768,
+    "height": 576,
+    "fps": 16.0,
+    "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\integration_three_models\\yolo_b_v2_runtime\\cctv_6s_h264_result.mp4",
+    "codec": "h264",
+    "transcoded": true,
+    "web_ready": true
+  }
+}

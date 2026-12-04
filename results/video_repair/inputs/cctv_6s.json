@@ -1,0 +1,10 @@
+{
+  "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+  "source_sha256": "05862fff9b5940b2b3f659f8850243a06603baa52dae6f030491797d5c1dacd8",
+  "first_frame": 0,
+  "last_frame": 95,
+  "fps": 16.0,
+  "frames": 96,
+  "resize": false,
+  "synthetic": false
+}

@@ -1,0 +1,5 @@
+video,decision_state,has_road_roi,enforcement_corridors_count,has_detection_support_region,has_confirmed_enforcement_region,has_enforcement_ready_corridor,is_violation_ready,violations_emitted,yolo_c_ocr_calls,temp_db_rows
+cctv_6s_h264.mp4,NEEDS_CONFIRMATION,True,0,True,False,False,False,0,0,0
+giao_thong_nga_tu.mp4,NEEDS_CONFIRMATION,True,0,True,False,False,False,0,0,0
+Download.mp4,NEEDS_CONFIRMATION,True,2,True,False,False,False,0,0,0
+test_traffic.mp4,NEEDS_CONFIRMATION,True,0,True,False,False,False,0,0,0

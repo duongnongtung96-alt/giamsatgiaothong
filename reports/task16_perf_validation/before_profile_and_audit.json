@@ -1,0 +1,158 @@
+{
+  "hardware_and_models": {
+    "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cuda_available": false,
+    "gpu_name": "CPU-only",
+    "loaded_device": "cpu",
+    "chrome_bin": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "models_audit": {
+      "models/yoloA/best.pt": {
+        "size_mb": 5.48,
+        "names": {
+          "0": "bus",
+          "1": "car",
+          "2": "motorbike",
+          "3": "truck"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2594878
+      },
+      "models/yolo-A/best.pt": {
+        "size_mb": 5.49,
+        "names": {
+          "0": "car",
+          "1": "motorcycle",
+          "2": "truck",
+          "3": "bus",
+          "4": "red_light",
+          "5": "yellow_light",
+          "6": "green_light"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2595463
+      },
+      "models/yoloB/best.pt": {
+        "size_mb": 5.48,
+        "names": {
+          "0": "green",
+          "1": "red",
+          "2": "yellow"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2594683
+      },
+      "models/yoloB/yoloB_finetuned_v2.pt": {
+        "size_mb": 5.48,
+        "names": {
+          "0": "green",
+          "1": "red",
+          "2": "yellow"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2594683
+      },
+      "models/yoloC/best.pt": {
+        "size_mb": 5.48,
+        "names": {
+          "0": "license_plate"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2594293
+      },
+      "models/yoloD/best.pt": {
+        "size_mb": 6.02,
+        "names": {
+          "0": "stop_line"
+        },
+        "attention_modules": [
+          "Attention",
+          "CBAM",
+          "ChannelAttention",
+          "Concat",
+          "ConvTranspose2d",
+          "Segment",
+          "SegmentationModel",
+          "Sequential",
+          "SpatialAttention"
+        ],
+        "param_count": 2847061
+      }
+    }
+  },
+  "before_profile": {
+    "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "resolution": "1280x720",
+    "total_frames": 146,
+    "autogeometry_seconds": 27.527,
+    "process_video_seconds": 51.657,
+    "total_wall_seconds": 79.185,
+    "effective_fps_total": 1.84,
+    "effective_fps_process_only": 2.83,
+    "avg_ms_per_frame_total": 542.4,
+    "timings_breakdown": {
+      "decode_seconds": 0.56,
+      "vehicle_detection_tracking_seconds": 12.385,
+      "vehicle_model_internal_seconds": 11.759,
+      "signal_detection_seconds": 9.504,
+      "video_write_seconds": 1.331,
+      "plate_event_calls": 1.0,
+      "plate_detection_seconds": 0.694,
+      "plate_crop_detector_calls": 6.0,
+      "ocr_seconds": 13.765,
+      "ocr_calls": 4.0,
+      "tesseract_calls": 80.0
+    },
+    "detection_counts": {
+      "vehicle": 92,
+      "signal": 180,
+      "plate": 0
+    },
+    "signal_state_counts": {
+      "unknown": 4,
+      "red": 142
+    },
+    "confirmed_violations": 1,
+    "event_summary": {
+      "track_id": 5,
+      "vehicle_type": "car",
+      "signal_state": "red",
+      "crossing_frame_index": 70,
+      "plate": "UNKNOWN"
+    }
+  }
+}

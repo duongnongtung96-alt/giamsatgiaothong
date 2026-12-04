@@ -1,0 +1,258 @@
+{
+  "input": "results\\video_repair\\inputs\\cctv_6s_h264.mp4",
+  "width": 768,
+  "height": 576,
+  "debug_width": 768,
+  "debug_height": 576,
+  "fps": 16.0,
+  "frame_count": 96,
+  "processed_frames": 96,
+  "runtime_seconds": 16.04,
+  "debug_video": "results\\auto_geometry_debug\\cctv_6s_h264_debug.mp4",
+  "contact_sheet": "results\\auto_geometry_debug\\cctv_6s_h264_contact_sheet.jpg",
+  "context": {
+    "source_path": "cctv_6s_h264.mp4",
+    "width": 768,
+    "height": 576,
+    "fps": 16.0,
+    "frame_count": 96,
+    "vehicle_detection_roi": [
+      0,
+      0,
+      576,
+      576
+    ],
+    "lane_roi": null,
+    "signal_roi": [
+      665,
+      73,
+      707,
+      216
+    ],
+    "stop_line": null,
+    "allowed_direction": null,
+    "status": "ready_for_detection_only",
+    "limitations": [
+      "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+      "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+      "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+      "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+    ],
+    "sampled_frames": 24,
+    "vehicle_samples": 78,
+    "signal_samples": 48,
+    "geometry_confidence": {
+      "vehicle_detection_roi": 1.0,
+      "signal_roi": 1.0,
+      "lane_roi": 0.0,
+      "allowed_direction": 0.0,
+      "stop_line": 0.0
+    },
+    "geometry_status": {
+      "vehicle_detection_roi": "estimated",
+      "signal_roi": "estimated",
+      "lane_roi": "unknown",
+      "allowed_direction": "unknown",
+      "stop_line": "candidate"
+    },
+    "stop_line_candidates": [
+      [
+        20,
+        24,
+        100,
+        24
+      ],
+      [
+        20,
+        36,
+        100,
+        36
+      ],
+      [
+        0,
+        24,
+        100,
+        24
+      ],
+      [
+        480,
+        468,
+        580,
+        468
+      ],
+      [
+        20,
+        24,
+        100,
+        36
+      ]
+    ]
+  },
+  "signal_state_frames": {
+    "red": 95,
+    "green": 0,
+    "yellow": 0,
+    "unknown": 1
+  },
+  "track_ids": 9,
+  "track_directions": {
+    "1": "pending",
+    "2": "left",
+    "3": "left",
+    "4": "pending",
+    "5": "pending",
+    "9": "left",
+    "10": "up",
+    "12": "right",
+    "13": "pending"
+  },
+  "track_observation_counts": {
+    "1": 96,
+    "2": 32,
+    "3": 91,
+    "4": 6,
+    "5": 1,
+    "9": 18,
+    "10": 40,
+    "12": 19,
+    "13": 1
+  },
+  "hough_horizontal_candidates": [
+    [
+      [
+        20,
+        24,
+        100,
+        24
+      ],
+      92
+    ],
+    [
+      [
+        0,
+        24,
+        100,
+        24
+      ],
+      86
+    ],
+    [
+      [
+        20,
+        36,
+        100,
+        36
+      ],
+      50
+    ],
+    [
+      [
+        480,
+        468,
+        580,
+        468
+      ],
+      35
+    ],
+    [
+      [
+        200,
+        60,
+        320,
+        60
+      ],
+      33
+    ],
+    [
+      [
+        20,
+        24,
+        100,
+        36
+      ],
+      28
+    ],
+    [
+      [
+        480,
+        204,
+        580,
+        216
+      ],
+      27
+    ],
+    [
+      [
+        20,
+        24,
+        140,
+        36
+      ],
+      21
+    ],
+    [
+      [
+        0,
+        84,
+        100,
+        84
+      ],
+      20
+    ],
+    [
+      [
+        20,
+        36,
+        120,
+        36
+      ],
+      18
+    ],
+    [
+      [
+        240,
+        0,
+        360,
+        0
+      ],
+      15
+    ],
+    [
+      [
+        360,
+        156,
+        540,
+        168
+      ],
+      13
+    ],
+    [
+      [
+        400,
+        456,
+        500,
+        468
+      ],
+      13
+    ],
+    [
+      [
+        0,
+        192,
+        100,
+        204
+      ],
+      13
+    ],
+    [
+      [
+        20,
+        36,
+        140,
+        36
+      ],
+      12
+    ]
+  ],
+  "violation_events": "not evaluated or persisted by diagnostic harness"
+}

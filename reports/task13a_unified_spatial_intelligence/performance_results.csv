@@ -1,0 +1,5 @@
+video,frames_evaluated,autogeometry_init_s,yolo_a_ms_per_frame,roi_and_spatial_ms_per_frame,bytetrack_ms_per_frame,yolo_b_signal_ms_per_frame,total_ms_per_frame,effective_fps
+cctv_6s_h264.mp4,48,8.613,58.51,0.36,1.04,67.1,127.01,7.87
+giao_thong_nga_tu.mp4,51,6.06,61.72,1.09,2.05,62.26,127.12,7.87
+Download.mp4,60,7.977,69.49,4.23,2.6,68.26,144.58,6.92
+test_traffic.mp4,25,47.066,81.53,1.42,2.12,76.57,161.64,6.19

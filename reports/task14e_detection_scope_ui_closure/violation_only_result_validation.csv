@@ -1,0 +1,8 @@
+video,unconf_ui_rows_shown,unconf_empty_state,conf_expected_violators,conf_violation_events_for_ui,all_events_have_violation_id,all_events_have_vehicle_crop,status
+1795532625388_213613169602811173_4786259612591525823.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+1795532625398_213613169602811173_4786259612591525823.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+1795532625410_213613169602811173_4786259612591525823.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+1795532625420_213613169602811173_4786259612591525823.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+1795532625428_213613169602811173_4786259612591525823.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+cctv_6s_h264.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,1,1,True,True,PASS
+Download.mp4,0,Không phát hiện phương tiện vượt đèn đỏ.,0,0,N/A,N/A,PASS

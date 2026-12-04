@@ -1,0 +1,5 @@
+video,decision_state,spatial_runtime_active,raw_detections,spatially_eligible,tracking_eligible,ledger_tracks_admitted,excluded_tracks_from_ledger,enforcement_eligible,violation_engine_inputs,violations_emitted,ocr_calls,elapsed_s
+cctv_6s_h264.mp4,NEEDS_CONFIRMATION,True,167,4,4,1,5,0,0,0,0,21.974
+giao_thong_nga_tu.mp4,NEEDS_CONFIRMATION,True,599,101,101,2,17,0,0,0,0,14.758
+Download.mp4,NEEDS_CONFIRMATION,True,868,855,820,22,4,0,0,0,0,25.26
+test_traffic.mp4,NEEDS_CONFIRMATION,True,290,274,274,18,2,0,0,0,0,105.903

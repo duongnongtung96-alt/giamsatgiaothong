@@ -1,0 +1,920 @@
+[
+  {
+    "method": "A_raw",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 396.8,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "N",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "B_trim_pad",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 408.0,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "59",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "BTAP.A",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "LALA",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "C1_bicubic_2x",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 354.6,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "I",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "LALAMOQ",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "C2_bicubic_3x",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 364.3,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "71  MO  SS",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "C3_lanczos_3x",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 399.5,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "AMO  SS",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "C4_lanczos_4x",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 403.2,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "..",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "CG",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "SE  LAL  AMO  OO  -7  3",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "D_gray_clahe",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 457.6,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "A",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "E1_bilateral",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 485.2,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "59-K2. 1894.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "PA",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "E2_nlm_denoise",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 491.8,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "E",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "BALA",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "EE",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "LAL  M",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "F_unsharp",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 549.8,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "EB",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "F",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "ALAM",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "G1_otsu",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 19.5,
+    "false_accept": 1,
+    "far_pct": 20.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 476.9,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-994.26",
+        "raw": "59-K2 994.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "4",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "-",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "I",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "P",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "G2_adaptive",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 19.5,
+    "false_accept": 1,
+    "far_pct": 20.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 488.1,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-994.26",
+        "raw": "59-K2 994.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "S",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "A",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "PEE",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "H_deskew",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 0.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 5,
+    "unknown_pct": 100.0,
+    "avg_ms": 578.3,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "UNKNOWN",
+        "raw": "EA",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "BTAP.A",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "FE",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "LAL  M",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "I1_lanczos3x_clahe",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 19.5,
+    "false_accept": 1,
+    "far_pct": 20.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 519.8,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-994.26",
+        "raw": "59-K2 994.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "TTET.  TAPLAIT",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "EJ",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "S  LALAMO",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "I2_lanczos3x_bilat_sharp",
+    "n": 5,
+    "exact": 1,
+    "exact_pct": 20.0,
+    "char_acc_pct": 22.0,
+    "false_accept": 0,
+    "far_pct": 0.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 497.8,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-894.26",
+        "raw": "59-K2 894.26",
+        "exact": true
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "VLALAMO",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "I3_deskew_lanczos3x_clahe",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 19.5,
+    "false_accept": 1,
+    "far_pct": 20.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 655.7,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-994.26",
+        "raw": "59-K2 994.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "UNKNOWN",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "TTET.  TAPLAIT",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "EJ",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "S  LALAMO",
+        "exact": false
+      }
+    ]
+  },
+  {
+    "method": "I4_current_prod_pipeline",
+    "n": 5,
+    "exact": 0,
+    "exact_pct": 0.0,
+    "char_acc_pct": 19.5,
+    "false_accept": 1,
+    "far_pct": 20.0,
+    "unknown": 4,
+    "unknown_pct": 80.0,
+    "avg_ms": 3663.6,
+    "per_sample": [
+      {
+        "id": "G2_59K2",
+        "group": "Group2_Medium",
+        "gt": "59K2-894.26",
+        "pred": "59K2-994.26",
+        "raw": "59-K2 994.26",
+        "exact": false
+      },
+      {
+        "id": "G3_398_f105",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-129.68",
+        "pred": "UNKNOWN",
+        "raw": "WA",
+        "exact": false
+      },
+      {
+        "id": "G3_410_f75",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-194.90",
+        "pred": "UNKNOWN",
+        "raw": "A",
+        "exact": false
+      },
+      {
+        "id": "G3_428_f3",
+        "group": "Group3_LowResCCTV",
+        "gt": "78A-193.28",
+        "pred": "UNKNOWN",
+        "raw": "STE",
+        "exact": false
+      },
+      {
+        "id": "G3_61K",
+        "group": "Group3_LowResCCTV",
+        "gt": "61K-102.75",
+        "pred": "UNKNOWN",
+        "raw": "LA .",
+        "exact": false
+      }
+    ]
+  }
+]

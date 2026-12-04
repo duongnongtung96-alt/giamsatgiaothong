@@ -1,0 +1,280 @@
+{
+  "input": "uploads\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+  "width": 552,
+  "height": 466,
+  "debug_width": 552,
+  "debug_height": 466,
+  "fps": 30.0,
+  "frame_count": 52,
+  "processed_frames": 52,
+  "runtime_seconds": 10.75,
+  "debug_video": "results\\auto_geometry_debug\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu_debug.mp4",
+  "contact_sheet": "results\\auto_geometry_debug\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu_contact_sheet.jpg",
+  "context": {
+    "source_path": "21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+    "width": 552,
+    "height": 466,
+    "fps": 30.0,
+    "frame_count": 52,
+    "vehicle_detection_roi": null,
+    "lane_roi": null,
+    "signal_roi": [
+      487,
+      0,
+      550,
+      145
+    ],
+    "stop_line": null,
+    "allowed_direction": null,
+    "status": "ready_for_detection_only",
+    "limitations": [
+      "Không đủ detection ổn định để ước lượng vehicle detection ROI; dùng toàn khung hình.",
+      "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+      "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+      "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+      "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+    ],
+    "sampled_frames": 24,
+    "vehicle_samples": 284,
+    "signal_samples": 28,
+    "geometry_confidence": {
+      "vehicle_detection_roi": 0.0,
+      "signal_roi": 1.0,
+      "lane_roi": 0.0,
+      "allowed_direction": 0.0,
+      "stop_line": 0.0
+    },
+    "geometry_status": {
+      "vehicle_detection_roi": "unknown",
+      "signal_roi": "estimated",
+      "lane_roi": "unknown",
+      "allowed_direction": "unknown",
+      "stop_line": "candidate"
+    },
+    "stop_line_candidates": [
+      [
+        180,
+        432,
+        280,
+        432
+      ],
+      [
+        120,
+        48,
+        220,
+        48
+      ],
+      [
+        100,
+        420,
+        240,
+        420
+      ],
+      [
+        240,
+        432,
+        400,
+        432
+      ],
+      [
+        40,
+        36,
+        120,
+        36
+      ]
+    ]
+  },
+  "signal_state_frames": {
+    "red": 51,
+    "green": 0,
+    "yellow": 0,
+    "unknown": 1
+  },
+  "track_ids": 22,
+  "track_directions": {
+    "1": "pending",
+    "2": "pending",
+    "3": "up",
+    "4": "pending",
+    "5": "pending",
+    "6": "pending",
+    "7": "pending",
+    "8": "pending",
+    "9": "pending",
+    "10": "pending",
+    "11": "pending",
+    "12": "pending",
+    "13": "pending",
+    "14": "pending",
+    "15": "left",
+    "16": "pending",
+    "17": "pending",
+    "18": "pending",
+    "19": "pending",
+    "21": "pending",
+    "22": "pending",
+    "23": "pending"
+  },
+  "track_observation_counts": {
+    "1": 26,
+    "2": 17,
+    "3": 51,
+    "4": 52,
+    "5": 52,
+    "6": 52,
+    "7": 52,
+    "8": 52,
+    "9": 52,
+    "10": 26,
+    "11": 43,
+    "12": 24,
+    "13": 15,
+    "14": 7,
+    "15": 17,
+    "16": 8,
+    "17": 16,
+    "18": 8,
+    "19": 8,
+    "21": 7,
+    "22": 7,
+    "23": 7
+  },
+  "hough_horizontal_candidates": [
+    [
+      [
+        180,
+        432,
+        280,
+        432
+      ],
+      17
+    ],
+    [
+      [
+        100,
+        420,
+        240,
+        420
+      ],
+      17
+    ],
+    [
+      [
+        240,
+        432,
+        400,
+        432
+      ],
+      17
+    ],
+    [
+      [
+        120,
+        48,
+        220,
+        48
+      ],
+      16
+    ],
+    [
+      [
+        40,
+        36,
+        120,
+        36
+      ],
+      14
+    ],
+    [
+      [
+        100,
+        432,
+        160,
+        432
+      ],
+      13
+    ],
+    [
+      [
+        120,
+        108,
+        180,
+        108
+      ],
+      11
+    ],
+    [
+      [
+        360,
+        12,
+        440,
+        12
+      ],
+      11
+    ],
+    [
+      [
+        20,
+        48,
+        100,
+        48
+      ],
+      10
+    ],
+    [
+      [
+        140,
+        432,
+        300,
+        444
+      ],
+      10
+    ],
+    [
+      [
+        120,
+        48,
+        240,
+        48
+      ],
+      10
+    ],
+    [
+      [
+        140,
+        48,
+        220,
+        48
+      ],
+      10
+    ],
+    [
+      [
+        160,
+        36,
+        240,
+        48
+      ],
+      9
+    ],
+    [
+      [
+        100,
+        420,
+        220,
+        420
+      ],
+      9
+    ],
+    [
+      [
+        220,
+        432,
+        380,
+        432
+      ],
+      9
+    ]
+  ],
+  "violation_events": "not evaluated or persisted by diagnostic harness"
+}

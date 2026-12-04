@@ -1,0 +1,5 @@
+﻿video,frames,unique_tracks,yolo_c_calls,plate_crops,tiny_blocked,tesseract_calls,violation_events,db_rows,dedup_run2_persisted,plate,ocr_reason
+cctv_6s_h264.mp4,96,3,4,1,1,0,1,1,0,UNKNOWN,plate_crop_too_small
+giao_thong_nga_tu.mp4,52,2,0,0,0,0,0,0,0,,
+Download.mp4,150,46,0,0,0,0,0,0,0,,
+test_traffic.mp4,30,13,0,0,0,0,0,0,0,,

@@ -1,0 +1,8 @@
+video,road_topology,has_confirmed_corridor,corridor_id,allowed_direction,signal_linked,stopline_linked
+1795532625388_213613169602811173_4786259612591525823.mp4,two_way,True,corridor_up_01,up,True,True
+1795532625398_213613169602811173_4786259612591525823.mp4,multi_approach,True,corridor_up_01,up,True,True
+1795532625410_213613169602811173_4786259612591525823.mp4,one_way,True,corridor_up_01,up,True,True
+1795532625420_213613169602811173_4786259612591525823.mp4,multi_approach,True,corridor_up_01,up,True,True
+1795532625428_213613169602811173_4786259612591525823.mp4,two_way,True,corridor_up_01,up,True,True
+cctv_6s_h264.mp4,multi_approach,True,corridor_up_01,up,True,True
+Download.mp4,multi_approach,False,corridor_up_01,up,False,False

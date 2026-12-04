@@ -1,0 +1,430 @@
+{
+  "images": [
+    {
+      "tag": "01_diag_61K10275",
+      "filename": "1395a000aff14e1ea01e74bc7513db97_1795691473564_6486644564987969238_6486644564987969238_94a446f7e031dcb1c8336c4dc3c19c40.jpg",
+      "size": [
+        858,
+        611
+      ],
+      "image_assessment_status": "UNDETERMINED",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": [
+          146,
+          569,
+          725,
+          569
+        ],
+        "source": "yoloD+opencv_hough",
+        "confidence": 0.534,
+        "white_paint_ratio": 0.946,
+        "status": "CANDIDATE"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 8,
+        "in_road_roi": 4,
+        "in_monitoring_region": 2,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 2,
+        "display_output": 2,
+        "filtered_out_outside_road": 4,
+        "filtered_out_upstream_far": 2
+      },
+      "ocr_plates": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\01_diag_61K10275_clean.png"
+    },
+    {
+      "tag": "02_moto_59K2",
+      "filename": "20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg",
+      "size": [
+        721,
+        833
+      ],
+      "image_assessment_status": "UNDETERMINED",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": [
+          0,
+          515,
+          569,
+          515
+        ],
+        "source": "yoloD+opencv_hough",
+        "confidence": 0.547,
+        "white_paint_ratio": 0.785,
+        "status": "CANDIDATE"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 1,
+        "in_road_roi": 1,
+        "in_monitoring_region": 0,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 0,
+        "display_output": 0,
+        "filtered_out_outside_road": 0,
+        "filtered_out_upstream_far": 1
+      },
+      "ocr_plates": [],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\02_moto_59K2_clean.png"
+    },
+    {
+      "tag": "03_suv",
+      "filename": "cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg",
+      "size": [
+        727,
+        825
+      ],
+      "image_assessment_status": "UNDETERMINED",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": [
+          199,
+          512,
+          476,
+          512
+        ],
+        "source": "yoloD+opencv_hough",
+        "confidence": 0.616,
+        "white_paint_ratio": 0.968,
+        "status": "CANDIDATE"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 1,
+        "in_road_roi": 1,
+        "in_monitoring_region": 0,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 0,
+        "display_output": 0,
+        "filtered_out_outside_road": 0,
+        "filtered_out_upstream_far": 1
+      },
+      "ocr_plates": [],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\03_suv_clean.png"
+    },
+    {
+      "tag": "04_side_angle",
+      "filename": "0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg",
+      "size": [
+        1043,
+        591
+      ],
+      "image_assessment_status": "NEEDS_GEOMETRY_REVIEW",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": null,
+        "source": "none",
+        "confidence": 0.0,
+        "status": "UNKNOWN"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 4,
+        "in_road_roi": 0,
+        "in_monitoring_region": 0,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 0,
+        "display_output": 0,
+        "filtered_out_outside_road": 4,
+        "filtered_out_upstream_far": 0
+      },
+      "ocr_plates": [],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\04_side_angle_clean.png"
+    },
+    {
+      "tag": "05_4k_intersection",
+      "filename": "200261fa8322444990c123646862e9c7_sample.jpg",
+      "size": [
+        3840,
+        2160
+      ],
+      "image_assessment_status": "UNDETERMINED",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": [
+          2850,
+          2118,
+          3534,
+          2159
+        ],
+        "source": "yoloD",
+        "confidence": 0.1975,
+        "white_paint_ratio": 0.57,
+        "angle_deg": 3.43,
+        "status": "CANDIDATE"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 10,
+        "in_road_roi": 7,
+        "in_monitoring_region": 7,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 7,
+        "display_output": 7,
+        "filtered_out_outside_road": 3,
+        "filtered_out_upstream_far": 0
+      },
+      "ocr_plates": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\05_4k_intersection_clean.png"
+    },
+    {
+      "tag": "06_traffic_extra",
+      "filename": "24dd2d212dff4250a91ab905712048a1_1794534403986_213613169602811173_4786259612591525823_09178a53c53e2e73c43b77743d98a214.jpg",
+      "size": [
+        791,
+        492
+      ],
+      "image_assessment_status": "UNDETERMINED",
+      "temporal_evidence": false,
+      "signal_state": "unknown",
+      "stop_line": {
+        "endpoints": [
+          24,
+          472,
+          790,
+          472
+        ],
+        "source": "yoloD+opencv_hough",
+        "confidence": 0.56,
+        "white_paint_ratio": 0.907,
+        "status": "CANDIDATE"
+      },
+      "spatial_stage_counts": {
+        "yolo_a_raw": 9,
+        "in_road_roi": 2,
+        "in_monitoring_region": 2,
+        "in_monitored_lanes": 0,
+        "in_enforcement_corridor": 2,
+        "display_output": 2,
+        "filtered_out_outside_road": 7,
+        "filtered_out_upstream_far": 0
+      },
+      "ocr_plates": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images\\06_traffic_extra_clean.png"
+    }
+  ],
+  "videos_398_410_428": {
+    "videos": [
+      {
+        "video": "398",
+        "geometry_status": "AUTO_CONFIRMED",
+        "violation_count": 1,
+        "persisted_event_count": 1,
+        "crossing_candidates": [
+          {
+            "track_id": 5,
+            "corridor_id": "corridor_up_01",
+            "stop_line_id": "stopline_confirmed_01",
+            "direction": "up",
+            "crossing_frame_index": 70,
+            "crossing_timestamp": 2.50498478301866,
+            "previous_contact": [
+              476.6,
+              679.3
+            ],
+            "current_contact": [
+              484.4,
+              665.4
+            ],
+            "previous_signed_distance": -4.34,
+            "current_signed_distance": 9.65,
+            "pre_observations": 10,
+            "signal_state_at_crossing": "red",
+            "signal_window_states": [
+              "red",
+              "red",
+              "red"
+            ],
+            "classification": "crossing_red",
+            "segment_param": 0.391,
+            "before_frame_index": 69,
+            "after_frame_index": 71,
+            "after_timestamp": 2.5660502283105022,
+            "after_contact": [
+              484.4,
+              665.3
+            ],
+            "after_signed_distance": 9.7
+          }
+        ]
+      },
+      {
+        "video": "410",
+        "geometry_status": "AUTO_CONFIRMED",
+        "violation_count": 1,
+        "persisted_event_count": 1,
+        "crossing_candidates": [
+          {
+            "track_id": 2,
+            "corridor_id": "corridor_up_01",
+            "stop_line_id": "stopline_confirmed_01",
+            "direction": "up",
+            "crossing_frame_index": 70,
+            "crossing_timestamp": 2.436780587090336,
+            "previous_contact": [
+              756.2,
+              645.7
+            ],
+            "current_contact": [
+              754.2,
+              637.5
+            ],
+            "previous_signed_distance": -3.69,
+            "current_signed_distance": 4.54,
+            "pre_observations": 70,
+            "signal_state_at_crossing": "red",
+            "signal_window_states": [
+              "red",
+              "red",
+              "red"
+            ],
+            "classification": "crossing_red",
+            "segment_param": 0.291,
+            "before_frame_index": 69,
+            "after_frame_index": 71,
+            "after_timestamp": 2.491228070175439,
+            "after_contact": [
+              754.2,
+              637.5
+            ],
+            "after_signed_distance": 4.47
+          }
+        ]
+      },
+      {
+        "video": "428",
+        "geometry_status": "AUTO_CONFIRMED",
+        "violation_count": 1,
+        "persisted_event_count": 1,
+        "crossing_candidates": [
+          {
+            "track_id": 1,
+            "corridor_id": "corridor_up_01",
+            "stop_line_id": "stopline_confirmed_01",
+            "direction": "up",
+            "crossing_frame_index": 13,
+            "crossing_timestamp": 0.44647333642225107,
+            "previous_contact": [
+              793.8,
+              683.6
+            ],
+            "current_contact": [
+              797.3,
+              655.8
+            ],
+            "previous_signed_distance": -3.59,
+            "current_signed_distance": 24.25,
+            "pre_observations": 13,
+            "signal_state_at_crossing": "red",
+            "signal_window_states": [
+              "red",
+              "red",
+              "red"
+            ],
+            "classification": "crossing_red",
+            "segment_param": 0.517,
+            "before_frame_index": 12,
+            "after_frame_index": 14,
+            "after_timestamp": 0.5153525641025641,
+            "after_contact": [
+              797.3,
+              655.7
+            ],
+            "after_signed_distance": 24.26
+          }
+        ]
+      }
+    ],
+    "db_rows": [
+      {
+        "id": 1,
+        "track_id": 5,
+        "plate": "UNKNOWN",
+        "light_state": "red",
+        "crossing_frame_index": 70,
+        "confirmation_frame_index": 70,
+        "crossing_timestamp_seconds": 2.50498478301866,
+        "confirmation_timestamp_seconds": 2.5299086757990867,
+        "evidence_completeness": {
+          "original_frame": true,
+          "annotated_frame": true,
+          "vehicle_crop": true,
+          "plate_crop": true,
+          "plate_crop_reason": null
+        },
+        "stop_line_coords": [
+          273,
+          675,
+          813,
+          675
+        ]
+      },
+      {
+        "id": 2,
+        "track_id": 2,
+        "plate": "UNKNOWN",
+        "light_state": "red",
+        "crossing_frame_index": 70,
+        "confirmation_frame_index": 73,
+        "crossing_timestamp_seconds": 2.436780587090336,
+        "confirmation_timestamp_seconds": 2.56140350877193,
+        "evidence_completeness": {
+          "original_frame": true,
+          "annotated_frame": true,
+          "vehicle_crop": true,
+          "plate_crop": false,
+          "plate_crop_reason": "yolo_c_no_plate_detected_across_track_window"
+        },
+        "stop_line_coords": [
+          632,
+          642,
+          1052,
+          642
+        ]
+      },
+      {
+        "id": 3,
+        "track_id": 1,
+        "plate": "UNKNOWN",
+        "light_state": "red",
+        "crossing_frame_index": 13,
+        "confirmation_frame_index": 13,
+        "crossing_timestamp_seconds": 0.44647333642225107,
+        "confirmation_timestamp_seconds": 0.47854166666666664,
+        "evidence_completeness": {
+          "original_frame": true,
+          "annotated_frame": true,
+          "vehicle_crop": true,
+          "plate_crop": true,
+          "plate_crop_reason": null
+        },
+        "stop_line_coords": [
+          452,
+          680,
+          1120,
+          680
+        ]
+      }
+    ],
+    "db_duplicates": 0
+  }
+}

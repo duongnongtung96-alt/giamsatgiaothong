@@ -1,0 +1,9 @@
+case_id,scenario,expected_behavior,actual_result,db_consistent_with_fs,status
+E01,Valid evidence + vehicle + plate images staged atomically,Unique non-colliding filenames written via .tmp + os.replace and verified via cv2.imdecode,All 3 images readable via OpenCV with exact dimensions,True,PASS
+E02,Missing evidence file path passed to record_violation,Raise ValueError('thiếu ảnh chứng cứ'); 0 DB rows written,Raised ValueError; 0 DB rows,True,PASS
+E03,Corrupt / non-image bytes in evidence_path or optional plate_crop_path,Raise ValueError('không giải mã được'); 0 DB rows written,Raised ValueError for both required and optional corrupt files; 0 DB rows,True,PASS
+E04,DB write failure (OperationalError) after evidence files staged,Compensation deletes all newly staged files; 0 DB rows; retry succeeds cleanly,All staged files removed on failure; retry created 1 clean row,True,PASS
+E05,Duplicate event staged files compensation,Duplicate DB submission removes duplicate staged files without touching original record's files,Duplicate staged files deleted; original files intact,True,PASS
+E06,External loss of vehicle_crop_path after DB commit + Reconcile,Reconcile flags record as missing_evidence; cleans leftover .tmp; never deletes referenced evidence_path; blocks verifying record (400),Flagged missing_evidence; .tmp cleaned; referenced file preserved; verify returned 400,True,PASS
+E07,Safe delete on Admin DELETE /api/admin/violations/<id>,Deletes row and unreferenced files only (preserves any file shared with another row),Row and unreferenced evidence deleted cleanly,True,PASS
+E08,Real CCTV E2E reconcile check,1/1 healthy record; 0 flagged; 0 leftover .tmp files,checked=1; healthy=1; flagged=0; cleaned_tmp=0,True,PASS

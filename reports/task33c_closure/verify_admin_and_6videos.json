@@ -1,0 +1,110 @@
+{
+  "runtime_tmp_dir": "D:\\traffic_ai_tmp",
+  "official_6_videos_admin_api": [
+    {
+      "filename": "1795532625388_213613169602811173_4786259612591525823.mp4",
+      "upload_http_status": 200,
+      "job_status": "needs_confirmation",
+      "elapsed_s": 18.77,
+      "geometry_decision": null,
+      "violations": 0,
+      "events": [],
+      "output_url": null,
+      "error": null
+    },
+    {
+      "filename": "1795532625398_213613169602811173_4786259612591525823.mp4",
+      "upload_http_status": 200,
+      "job_status": "done",
+      "elapsed_s": 120.79,
+      "geometry_decision": null,
+      "violations": 1,
+      "events": [
+        {
+          "track_id": 5,
+          "vehicle_type": "car",
+          "plate": "UNKNOWN",
+          "raw_ocr": "3328",
+          "ocr_reason": "invalid_vn_plate_format",
+          "crossing_timestamp_seconds": 2.50498478301866,
+          "has_original": true,
+          "has_annotated": true,
+          "has_vehicle_crop": true,
+          "has_plate_crop": true
+        }
+      ],
+      "output_url": null,
+      "error": null
+    },
+    {
+      "filename": "1795532625410_213613169602811173_4786259612591525823.mp4",
+      "upload_http_status": 200,
+      "job_status": "done",
+      "elapsed_s": 120.88,
+      "geometry_decision": null,
+      "violations": 1,
+      "events": [
+        {
+          "track_id": 2,
+          "vehicle_type": "car",
+          "plate": "UNKNOWN",
+          "raw_ocr": "UNKNOWN",
+          "ocr_reason": "no_plate_detected_on_best_crops",
+          "crossing_timestamp_seconds": 2.436780587090336,
+          "has_original": true,
+          "has_annotated": true,
+          "has_vehicle_crop": true,
+          "has_plate_crop": false
+        }
+      ],
+      "output_url": null,
+      "error": null
+    },
+    {
+      "filename": "1795532625420_213613169602811173_4786259612591525823.mp4",
+      "upload_http_status": 200,
+      "job_status": "needs_confirmation",
+      "elapsed_s": 15.64,
+      "geometry_decision": null,
+      "violations": 0,
+      "events": [],
+      "output_url": null,
+      "error": null
+    },
+    {
+      "filename": "1795532625428_213613169602811173_4786259612591525823 - Copy.mp4",
+      "upload_http_status": 200,
+      "job_status": "done",
+      "elapsed_s": 120.74,
+      "geometry_decision": null,
+      "violations": 1,
+      "events": [
+        {
+          "track_id": 1,
+          "vehicle_type": "car",
+          "plate": "UNKNOWN",
+          "raw_ocr": "AL",
+          "ocr_reason": "invalid_vn_plate_format",
+          "crossing_timestamp_seconds": 0.44647333642225107,
+          "has_original": true,
+          "has_annotated": true,
+          "has_vehicle_crop": true,
+          "has_plate_crop": true
+        }
+      ],
+      "output_url": null,
+      "error": null
+    },
+    {
+      "filename": "Download.mp4",
+      "upload_http_status": 200,
+      "job_status": "needs_confirmation",
+      "elapsed_s": 17.11,
+      "geometry_decision": null,
+      "violations": 0,
+      "events": [],
+      "output_url": null,
+      "error": null
+    }
+  ]
+}

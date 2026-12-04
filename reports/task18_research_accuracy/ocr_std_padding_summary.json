@@ -1,0 +1,42 @@
+{
+  "pad_0pct": {
+    "pad_ratio": 0.0,
+    "readable_count": 5,
+    "unreadable_count": 4,
+    "plate_exact_match": "4/5 (80.0%)",
+    "char_accuracy_raw": "42/43 (97.7%)",
+    "read_coverage": "4/5 (80.0%)",
+    "false_acceptance_readable": "0/5",
+    "false_acceptance_unreadable": "0/4"
+  },
+  "pad_3pct": {
+    "pad_ratio": 0.03,
+    "readable_count": 5,
+    "unreadable_count": 4,
+    "plate_exact_match": "2/5 (40.0%)",
+    "char_accuracy_raw": "41/43 (95.3%)",
+    "read_coverage": "2/5 (40.0%)",
+    "false_acceptance_readable": "0/5",
+    "false_acceptance_unreadable": "0/4"
+  },
+  "pad_5pct": {
+    "pad_ratio": 0.05,
+    "readable_count": 5,
+    "unreadable_count": 4,
+    "plate_exact_match": "2/5 (40.0%)",
+    "char_accuracy_raw": "41/43 (95.3%)",
+    "read_coverage": "3/5 (60.0%)",
+    "false_acceptance_readable": "1/5",
+    "false_acceptance_unreadable": "0/4"
+  },
+  "pad_8pct": {
+    "pad_ratio": 0.08,
+    "readable_count": 5,
+    "unreadable_count": 4,
+    "plate_exact_match": "2/5 (40.0%)",
+    "char_accuracy_raw": "43/43 (100.0%)",
+    "read_coverage": "2/5 (40.0%)",
+    "false_acceptance_readable": "0/5",
+    "false_acceptance_unreadable": "0/4"
+  }
+}

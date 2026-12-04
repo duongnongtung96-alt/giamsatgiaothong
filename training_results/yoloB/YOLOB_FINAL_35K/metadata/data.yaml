@@ -1,0 +1,9 @@
+path: /content/YOLOB_FINAL_35K
+train: train/images
+val: valid/images
+test: test/images
+nc: 3
+names:
+- green
+- red
+- yellow

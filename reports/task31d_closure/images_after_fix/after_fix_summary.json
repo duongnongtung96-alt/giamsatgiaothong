@@ -1,0 +1,179 @@
+[
+  {
+    "tag": "01_diag_61K10275",
+    "scene_type": "INTERSECTION_SCENE",
+    "image_assessment_status": "UNDETERMINED",
+    "stop_line": {
+      "endpoints": [
+        146,
+        569,
+        725,
+        569
+      ],
+      "source": "yoloD+opencv_hough",
+      "confidence": 0.534,
+      "white_paint_ratio": 0.946,
+      "status": "CANDIDATE"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 8,
+      "in_road_roi": 4,
+      "in_monitoring_region": 2,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 2,
+      "display_output": 2,
+      "filtered_out_outside_road": 4,
+      "filtered_out_upstream_far": 2
+    },
+    "ocr_plates": [
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\01_diag_61K10275_after.png"
+  },
+  {
+    "tag": "02_moto_20B1",
+    "scene_type": "CLOSEUP_VEHICLE_PHOTO",
+    "image_assessment_status": "NEEDS_GEOMETRY_REVIEW",
+    "stop_line": {
+      "endpoints": null,
+      "source": "none",
+      "confidence": 0.0,
+      "status": "NOT_APPLICABLE"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 1,
+      "in_road_roi": 1,
+      "in_monitoring_region": 1,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 0,
+      "display_output": 1,
+      "filtered_out_outside_road": 0,
+      "filtered_out_upstream_far": 0
+    },
+    "ocr_plates": [
+      "UNKNOWN"
+    ],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\02_moto_20B1_after.png"
+  },
+  {
+    "tag": "03_moto_20AK",
+    "scene_type": "CLOSEUP_VEHICLE_PHOTO",
+    "image_assessment_status": "NEEDS_GEOMETRY_REVIEW",
+    "stop_line": {
+      "endpoints": null,
+      "source": "none",
+      "confidence": 0.0,
+      "status": "NOT_APPLICABLE"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 1,
+      "in_road_roi": 1,
+      "in_monitoring_region": 1,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 0,
+      "display_output": 1,
+      "filtered_out_outside_road": 0,
+      "filtered_out_upstream_far": 0
+    },
+    "ocr_plates": [
+      "20AK-025.57"
+    ],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\03_moto_20AK_after.png"
+  },
+  {
+    "tag": "04_side_angle",
+    "scene_type": "INTERSECTION_SCENE",
+    "image_assessment_status": "NEEDS_GEOMETRY_REVIEW",
+    "stop_line": {
+      "endpoints": null,
+      "source": "none",
+      "confidence": 0.0,
+      "status": "UNKNOWN"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 4,
+      "in_road_roi": 0,
+      "in_monitoring_region": 0,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 0,
+      "display_output": 0,
+      "filtered_out_outside_road": 4,
+      "filtered_out_upstream_far": 0
+    },
+    "ocr_plates": [],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\04_side_angle_after.png"
+  },
+  {
+    "tag": "05_4k_intersection",
+    "scene_type": "INTERSECTION_SCENE",
+    "image_assessment_status": "UNDETERMINED",
+    "stop_line": {
+      "endpoints": [
+        2850,
+        2118,
+        3534,
+        2159
+      ],
+      "source": "yoloD",
+      "confidence": 0.1975,
+      "white_paint_ratio": 0.57,
+      "angle_deg": 3.43,
+      "status": "CANDIDATE"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 10,
+      "in_road_roi": 7,
+      "in_monitoring_region": 7,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 7,
+      "display_output": 7,
+      "filtered_out_outside_road": 3,
+      "filtered_out_upstream_far": 0
+    },
+    "ocr_plates": [
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\05_4k_intersection_after.png"
+  },
+  {
+    "tag": "06_traffic_extra",
+    "scene_type": "INTERSECTION_SCENE",
+    "image_assessment_status": "UNDETERMINED",
+    "stop_line": {
+      "endpoints": [
+        24,
+        472,
+        790,
+        472
+      ],
+      "source": "yoloD+opencv_hough",
+      "confidence": 0.56,
+      "white_paint_ratio": 0.907,
+      "status": "CANDIDATE"
+    },
+    "spatial_stage_counts": {
+      "yolo_a_raw": 9,
+      "in_road_roi": 2,
+      "in_monitoring_region": 2,
+      "in_monitored_lanes": 0,
+      "in_enforcement_corridor": 2,
+      "display_output": 2,
+      "filtered_out_outside_road": 7,
+      "filtered_out_upstream_far": 0
+    },
+    "ocr_plates": [
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "output_image": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task31d_closure\\images_after_fix\\06_traffic_extra_after.png"
+  }
+]

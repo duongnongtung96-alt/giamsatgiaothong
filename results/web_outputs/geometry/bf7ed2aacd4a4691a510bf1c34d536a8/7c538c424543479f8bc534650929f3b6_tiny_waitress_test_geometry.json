@@ -1,0 +1,216 @@
+{
+  "source_path": "7c538c424543479f8bc534650929f3b6_tiny_waitress_test.mp4",
+  "width": 320,
+  "height": 240,
+  "fps": 10.0,
+  "frame_count": 8,
+  "vehicle_detection_roi": null,
+  "lane_roi": null,
+  "signal_roi": null,
+  "stop_line": null,
+  "stop_line_geometry": null,
+  "stop_line_mask_count": 0,
+  "allowed_direction": null,
+  "status": "incomplete",
+  "limitations": [
+    "Không đủ detection ổn định để ước lượng vehicle detection ROI; dùng toàn khung hình.",
+    "Không đủ quỹ đạo phương tiện độc lập, liên tục để tạo lane candidate.",
+    "Hướng chuyển động chưa đủ nhất quán hoặc có nhiều cách giải thích.",
+    "Không có stop-line candidate đủ hỗ trợ hình học trên mặt đường.",
+    "Không có signal ROI đủ bằng chứng thời gian và liên hệ không gian với vùng xe.",
+    "Confidence là điểm heuristic có breakdown, chưa được hiệu chuẩn trên tập dữ liệu gán nhãn.",
+    "Chưa đủ quỹ đạo độc lập để tách approach; geometry upload vẫn cần xác nhận."
+  ],
+  "sampled_frames": 8,
+  "vehicle_samples": 0,
+  "signal_samples": 0,
+  "geometry_confidence": {
+    "vehicle_detection_roi": 0.0,
+    "signal_roi": 0.0,
+    "lane_roi": 0.0,
+    "allowed_direction": 0.0,
+    "stop_line": 0.0
+  },
+  "geometry_status": {
+    "vehicle_detection_roi": "unknown",
+    "signal_roi": "unknown",
+    "lane_roi": "unknown",
+    "allowed_direction": "unknown",
+    "stop_line": "unknown"
+  },
+  "stop_line_candidates": [],
+  "signal_candidates": [],
+  "direction_vector": null,
+  "geometry_candidates": {
+    "lane_roi": [],
+    "allowed_direction": [],
+    "stop_line": [],
+    "signal_roi": []
+  },
+  "confidence_breakdown": {
+    "vehicle_detection_roi": {
+      "temporal_support": 0.0,
+      "detection_density": 0.0,
+      "roi_coverage_plausibility": 0.0,
+      "road_y_min_ratio": 0.25,
+      "road_surface_fallback_used": false
+    },
+    "signal_roi": {
+      "valid_cluster_count": 0,
+      "rejected_cluster_count": 0
+    },
+    "lane_roi": {},
+    "allowed_direction": {},
+    "stop_line": {
+      "active_source": "none",
+      "hough_fallback_used": true,
+      "yolo_d_enabled": true,
+      "yolo_d_confidence": 0.0,
+      "yolo_d_status": "not_detected",
+      "yolo_d_rejection_reasons": []
+    }
+  },
+  "evidence_frames": [],
+  "geometry_methods": {
+    "vehicle_detection_roi": "YOLO-A temporal detection envelope; not a road polygon",
+    "signal_roi": "YOLO-B per-frame deduplicated temporal spatial clustering with independent validation & corridor association",
+    "lane_roi": "YOLO-A trajectories plus OpenCV line support",
+    "allowed_direction": "YOLO-A multi-frame bottom-center trajectories",
+    "stop_line": "OpenCV Canny/Hough fallback (after YOLO-D unavailable or rejected) with double-edge merge and multi-feature crosswalk rejection",
+    "approaches": "trajectory clustering by observed direction and spatial corridor; no permitted-direction inference",
+    "pedestrian_crossing": "multi-feature transverse-marking cluster, periodic zebra texture, and solid paint distinction"
+  },
+  "vehicle_trajectories": [],
+  "approaches": [],
+  "pedestrian_crossing_clusters": [],
+  "target_corridors": [],
+  "corridor_directions": [],
+  "signal_clusters": [],
+  "road_y_min_ratio": 0.25,
+  "road_topology": "unknown",
+  "active_content_bbox": [
+    0,
+    0,
+    320,
+    240
+  ],
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "geometry_source": "auto_geometry",
+  "road_roi": null,
+  "road_roi_status": "unknown",
+  "roi_definitions": {
+    "road_roi": "coarse vehicle-activity bounding envelope (candidate only; not a lane polygon)",
+    "lane_roi": "perspective road-surface polygon derived from continuous multi-frame trajectory footpoints",
+    "vehicle_detection_roi": "detection filter region enforced ONLY when decision_state is AUTO_CONFIRMED or ADMIN_CONFIRMED"
+  },
+  "decision_state": "INSUFFICIENT_DATA",
+  "is_violation_ready": false,
+  "geometry_decision": {
+    "decision_state": "INSUFFICIENT_DATA",
+    "geometry_confirmed": false,
+    "confirmation_source": "unconfirmed",
+    "is_violation_ready": false,
+    "signal_roi_confirmed": false,
+    "detection_roi_enforced": false,
+    "lane_roi_enforced": false,
+    "stop_line_ready": false,
+    "direction_ready": false,
+    "component_statuses": {
+      "vehicle_detection_roi": "unknown",
+      "signal_roi": "unknown",
+      "lane_roi": "unknown",
+      "allowed_direction": "unknown",
+      "stop_line": "unknown"
+    },
+    "blocking_reasons": [
+      "geometry_not_confirmed",
+      "missing_or_unvalidated_vehicle_detection_roi",
+      "missing_or_unvalidated_signal_roi",
+      "missing_or_unvalidated_lane_roi",
+      "missing_or_unvalidated_stop_line",
+      "missing_or_unvalidated_direction"
+    ]
+  },
+  "spatial_model": {
+    "applicable_source_id": "7c538c424543479f8bc534650929f3b6_tiny_waitress_test.mp4",
+    "frame_width": 320,
+    "frame_height": 240,
+    "decision_state": "INSUFFICIENT_DATA",
+    "geometry_confirmed": false,
+    "has_enforcement_ready_corridor": false,
+    "road_roi": {
+      "region_type": "road_roi",
+      "region_id": "road_roi_01",
+      "geometry": [
+        0,
+        60,
+        320,
+        60,
+        320,
+        240,
+        0,
+        240
+      ],
+      "source": "auto_geometry",
+      "status": "candidate",
+      "confidence": 0.0,
+      "confirmation_state": "INSUFFICIENT_DATA",
+      "applicable_source_id": "7c538c424543479f8bc534650929f3b6_tiny_waitress_test.mp4",
+      "associated_corridor_id": null,
+      "timestamp": "2026-12-04T16:28:13.786952+00:00",
+      "config_version": 1
+    },
+    "enforcement_corridors": [],
+    "detection_support_region": null,
+    "confirmed_enforcement_region": null,
+    "corridor_bindings": [],
+    "road_topology": "unknown",
+    "candidate_stop_line": null,
+    "candidate_post_line_region": null,
+    "timestamp": "2026-12-04T16:28:13.786952+00:00",
+    "config_version": 1
+  },
+  "confirmation_metadata": {
+    "decision_state": "INSUFFICIENT_DATA",
+    "geometry_source": "auto_geometry",
+    "confirmed_by": null,
+    "confirmed_at": null
+  },
+  "source_video": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\task43_waitress_x0sh4usy\\uploads\\7c538c424543479f8bc534650929f3b6_tiny_waitress_test.mp4",
+  "artifact_kind": "upload_geometry",
+  "component_summary": {
+    "vehicle_detection_roi": {
+      "status": "unknown",
+      "confidence": 0.0
+    },
+    "signal_roi": {
+      "status": "unknown",
+      "confidence": 0.0
+    },
+    "lane_roi": {
+      "status": "unknown",
+      "confidence": 0.0
+    },
+    "allowed_direction": {
+      "status": "unknown",
+      "confidence": 0.0
+    },
+    "stop_line": {
+      "status": "unknown",
+      "confidence": 0.0
+    }
+  },
+  "decision_summary": {
+    "decision_state": "INSUFFICIENT_DATA",
+    "is_violation_ready": false,
+    "blocking_reasons": [
+      "geometry_not_confirmed",
+      "missing_or_unvalidated_vehicle_detection_roi",
+      "missing_or_unvalidated_signal_roi",
+      "missing_or_unvalidated_lane_roi",
+      "missing_or_unvalidated_stop_line",
+      "missing_or_unvalidated_direction"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+video,corridor_id,signal_at_crossing,signal_window,signal_state_counts,crossing_ts_s
+1795532625388_213613169602811173_4786259612591525823.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 17, ""red"": 102}",0.555
+1795532625398_213613169602811173_4786259612591525823.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 1, ""red"": 145}",2.728
+1795532625410_213613169602811173_4786259612591525823.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 1, ""red"": 132}",2.424
+1795532625420_213613169602811173_4786259612591525823.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 5, ""red"": 126}",1.203
+1795532625428_213613169602811173_4786259612591525823.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 1, ""red"": 103}",0.453
+cctv_6s_h264.mp4,corridor_up_01,red,"[""red"", ""red"", ""red""]","{""unknown"": 1, ""red"": 95}",2.019
+Download.mp4,unconfirmed,N/A,[],"{""unconf_display_signal"": ""unknown""}",N/A

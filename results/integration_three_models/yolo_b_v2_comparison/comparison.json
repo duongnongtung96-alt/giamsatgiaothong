@@ -1,0 +1,1294 @@
+{
+  "environment": {
+    "python": "3.11.9",
+    "python_executable": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.208",
+    "device": "cpu",
+    "imgsz": 640,
+    "confidence_threshold": 0.25
+  },
+  "data": {
+    "manifest": "results\\integration_three_models\\yolo_b_phase3\\cctv_extraction_manifest.json",
+    "sample_count": 24,
+    "all_have_ground_truth": false,
+    "annotation_statuses": {
+      "NEEDS_HUMAN_LABEL": 24
+    }
+  },
+  "checkpoints": {
+    "V1": {
+      "path": "models\\yoloB\\best.pt",
+      "exists": true,
+      "sha256": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+      "load_status": "success",
+      "class_names": {
+        "0": "do",
+        "1": "unknown",
+        "2": "vang",
+        "3": "xanh"
+      },
+      "architecture": {
+        "yaml_scale": "n",
+        "layer_count": 25,
+        "cbam_layer_indices": [
+          17
+        ],
+        "detect_head": "Detect",
+        "detect_head_nc": 4,
+        "detect_head_stride": [
+          8.0,
+          16.0,
+          32.0
+        ],
+        "model_stride": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "input": {
+        "requested_imgsz": 640,
+        "stride": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "images": [
+        {
+          "sample_id": "b10861283b_01",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_01_frame_000000_t_0000.000.jpg",
+          "elapsed_wall_s": 2.8521529999998165,
+          "ultralytics_speed_ms": {
+            "preprocess": 10.736400001405855,
+            "inference": 230.22619999937888,
+            "postprocess": 7.1874000004754635
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_01_frame_000000_t_0000.000.jpg"
+        },
+        {
+          "sample_id": "b10861283b_02",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 45,
+          "timestamp_s": 0.75075,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_02_frame_000045_t_0000.751.jpg",
+          "elapsed_wall_s": 0.1452140999990661,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.231999999115942,
+            "inference": 73.2640000005631,
+            "postprocess": 0.6726999999955297
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_02_frame_000045_t_0000.751.jpg"
+        },
+        {
+          "sample_id": "b10861283b_03",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 90,
+          "timestamp_s": 1.5015,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_03_frame_000090_t_0001.502.jpg",
+          "elapsed_wall_s": 0.14356079999924987,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.820799998517032,
+            "inference": 73.76519999888842,
+            "postprocess": 0.6756999991921475
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_03_frame_000090_t_0001.502.jpg"
+        },
+        {
+          "sample_id": "b10861283b_04",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 135,
+          "timestamp_s": 2.25225,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_04_frame_000135_t_0002.252.jpg",
+          "elapsed_wall_s": 0.17645099999936065,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.5405999988142867,
+            "inference": 113.16140000053565,
+            "postprocess": 0.6718999993609032
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_04_frame_000135_t_0002.252.jpg"
+        },
+        {
+          "sample_id": "b10861283b_05",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 180,
+          "timestamp_s": 3.003,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_05_frame_000180_t_0003.003.jpg",
+          "elapsed_wall_s": 0.12996930000008433,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.6914999998552958,
+            "inference": 70.51500000125088,
+            "postprocess": 0.6257999993977137
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_05_frame_000180_t_0003.003.jpg"
+        },
+        {
+          "sample_id": "b10861283b_06",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 225,
+          "timestamp_s": 3.75375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_06_frame_000225_t_0003.754.jpg",
+          "elapsed_wall_s": 0.16196660000059637,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.4600999988469994,
+            "inference": 100.04170000138402,
+            "postprocess": 0.807399999757763
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_06_frame_000225_t_0003.754.jpg"
+        },
+        {
+          "sample_id": "b10861283b_07",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 271,
+          "timestamp_s": 4.521183,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_07_frame_000271_t_0004.521.jpg",
+          "elapsed_wall_s": 0.14050770000176271,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.7656000002025394,
+            "inference": 72.60459999997693,
+            "postprocess": 0.6198999999469379
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_07_frame_000271_t_0004.521.jpg"
+        },
+        {
+          "sample_id": "b10861283b_08",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 316,
+          "timestamp_s": 5.271933,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_08_frame_000316_t_0005.272.jpg",
+          "elapsed_wall_s": 0.1305398000004061,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.1115000001591397,
+            "inference": 67.10949999978766,
+            "postprocess": 0.7523999993281905
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_08_frame_000316_t_0005.272.jpg"
+        },
+        {
+          "sample_id": "b10861283b_09",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 361,
+          "timestamp_s": 6.022683,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_09_frame_000361_t_0006.023.jpg",
+          "elapsed_wall_s": 0.12340519999997923,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.0411999996431405,
+            "inference": 57.72409999917727,
+            "postprocess": 0.776400000177091
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_09_frame_000361_t_0006.023.jpg"
+        },
+        {
+          "sample_id": "b10861283b_10",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 406,
+          "timestamp_s": 6.773433,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_10_frame_000406_t_0006.773.jpg",
+          "elapsed_wall_s": 0.12286520000088785,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.622500000143191,
+            "inference": 60.850800000480376,
+            "postprocess": 0.7124000003386755
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_10_frame_000406_t_0006.773.jpg"
+        },
+        {
+          "sample_id": "b10861283b_11",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 451,
+          "timestamp_s": 7.524183,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_11_frame_000451_t_0007.524.jpg",
+          "elapsed_wall_s": 0.11959759999990638,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.5331999988557072,
+            "inference": 59.81489999976475,
+            "postprocess": 0.8471999990433687
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_11_frame_000451_t_0007.524.jpg"
+        },
+        {
+          "sample_id": "b10861283b_12",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 496,
+          "timestamp_s": 8.274933,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_12_frame_000496_t_0008.275.jpg",
+          "elapsed_wall_s": 0.13097540000126173,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.43649999902118,
+            "inference": 73.16119999995863,
+            "postprocess": 0.676499999826774
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\b10861283b_12_frame_000496_t_0008.275.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_01",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_01_frame_000000_t_0000.000.jpg",
+          "elapsed_wall_s": 0.1374312000007194,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.846599998723832,
+            "inference": 123.69159999980184,
+            "postprocess": 0.7657000005565351
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_01_frame_000000_t_0000.000.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_02",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 25,
+          "timestamp_s": 1.5625,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_02_frame_000025_t_0001.562.jpg",
+          "elapsed_wall_s": 0.08450989999982994,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.142400000797352,
+            "inference": 74.53730000088399,
+            "postprocess": 0.5952999999863096
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_02_frame_000025_t_0001.562.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_03",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 51,
+          "timestamp_s": 3.1875,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_03_frame_000051_t_0003.188.jpg",
+          "elapsed_wall_s": 0.07926430000043183,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.738600000157021,
+            "inference": 69.33099999878323,
+            "postprocess": 0.6448999993153848
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_03_frame_000051_t_0003.188.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_04",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 76,
+          "timestamp_s": 4.75,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_04_frame_000076_t_0004.750.jpg",
+          "elapsed_wall_s": 0.08028270000068005,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5359999999636784,
+            "inference": 71.14580000052229,
+            "postprocess": 0.7390000009763753
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_04_frame_000076_t_0004.750.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_05",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 102,
+          "timestamp_s": 6.375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_05_frame_000102_t_0006.375.jpg",
+          "elapsed_wall_s": 0.07197530000121333,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5321999983134447,
+            "inference": 62.42919999931473,
+            "postprocess": 0.6883999994897749
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_05_frame_000102_t_0006.375.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_06",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 127,
+          "timestamp_s": 7.9375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_06_frame_000127_t_0007.938.jpg",
+          "elapsed_wall_s": 0.0755490000010468,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.776799999992363,
+            "inference": 65.90879999930621,
+            "postprocess": 0.6529999991471414
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_06_frame_000127_t_0007.938.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_07",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 153,
+          "timestamp_s": 9.5625,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_07_frame_000153_t_0009.562.jpg",
+          "elapsed_wall_s": 0.07242980000046373,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.816500000335509,
+            "inference": 62.878599999748985,
+            "postprocess": 0.6322000008367468
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_07_frame_000153_t_0009.562.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_08",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 178,
+          "timestamp_s": 11.125,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_08_frame_000178_t_0011.125.jpg",
+          "elapsed_wall_s": 0.08314569999856758,
+          "ultralytics_speed_ms": {
+            "preprocess": 4.144600001382059,
+            "inference": 72.42559999940568,
+            "postprocess": 0.6744000002072426
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_08_frame_000178_t_0011.125.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_09",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 204,
+          "timestamp_s": 12.75,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_09_frame_000204_t_0012.750.jpg",
+          "elapsed_wall_s": 0.08153730000049109,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.8251000003365334,
+            "inference": 71.55930000044464,
+            "postprocess": 0.8273000003100606
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_09_frame_000204_t_0012.750.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_10",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 229,
+          "timestamp_s": 14.3125,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_10_frame_000229_t_0014.312.jpg",
+          "elapsed_wall_s": 0.07282699999996112,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5585000003047753,
+            "inference": 63.628899999457644,
+            "postprocess": 0.8022000001801644
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_10_frame_000229_t_0014.312.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_11",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 255,
+          "timestamp_s": 15.9375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_11_frame_000255_t_0015.938.jpg",
+          "elapsed_wall_s": 0.08361230000082287,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.494299998943461,
+            "inference": 73.62459999967541,
+            "postprocess": 0.6326999991870252
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_11_frame_000255_t_0015.938.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_12",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 280,
+          "timestamp_s": 17.5,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_12_frame_000280_t_0017.500.jpg",
+          "elapsed_wall_s": 0.08440370000062103,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.794099998936872,
+            "inference": 74.99789999928907,
+            "postprocess": 0.5865999992238358
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V1\\annotated\\27cc634e03_12_frame_000280_t_0017.500.jpg"
+        }
+      ],
+      "aggregate": {
+        "image_count": 24,
+        "detected_images": 0,
+        "no_detection_images": 24,
+        "inference_failures": 0,
+        "detection_count_by_class": {},
+        "mean_wall_s_per_image": 0.22434057916696779
+      }
+    },
+    "V2": {
+      "path": "models\\yoloB\\yoloB_finetuned_v2.pt",
+      "exists": true,
+      "sha256": "e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0",
+      "load_status": "success",
+      "class_names": {
+        "0": "green",
+        "1": "red",
+        "2": "yellow"
+      },
+      "architecture": {
+        "yaml_scale": "n",
+        "layer_count": 25,
+        "cbam_layer_indices": [
+          17
+        ],
+        "detect_head": "Detect",
+        "detect_head_nc": 3,
+        "detect_head_stride": [
+          8.0,
+          16.0,
+          32.0
+        ],
+        "model_stride": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "input": {
+        "requested_imgsz": 640,
+        "stride": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "images": [
+        {
+          "sample_id": "b10861283b_01",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_01_frame_000000_t_0000.000.jpg",
+          "elapsed_wall_s": 0.2622793999998976,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.4255000009579817,
+            "inference": 86.21760000096401,
+            "postprocess": 0.7240000013553072
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_01_frame_000000_t_0000.000.jpg"
+        },
+        {
+          "sample_id": "b10861283b_02",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 45,
+          "timestamp_s": 0.75075,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_02_frame_000045_t_0000.751.jpg",
+          "elapsed_wall_s": 0.13505679999980202,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.7498000001505716,
+            "inference": 64.27310000071884,
+            "postprocess": 5.6929000002128305
+          },
+          "detections": [
+            {
+              "class_id": 0,
+              "class_name": "green",
+              "confidence": 0.38072,
+              "bbox_xyxy": [
+                3061.43,
+                4.79,
+                3483.72,
+                206.09
+              ]
+            }
+          ],
+          "count_by_class": {
+            "green": 1
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_02_frame_000045_t_0000.751.jpg"
+        },
+        {
+          "sample_id": "b10861283b_03",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 90,
+          "timestamp_s": 1.5015,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_03_frame_000090_t_0001.502.jpg",
+          "elapsed_wall_s": 0.11296629999924335,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.7425000007497147,
+            "inference": 53.03890000141109,
+            "postprocess": 0.5981000012980076
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_03_frame_000090_t_0001.502.jpg"
+        },
+        {
+          "sample_id": "b10861283b_04",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 135,
+          "timestamp_s": 2.25225,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_04_frame_000135_t_0002.252.jpg",
+          "elapsed_wall_s": 0.13095780000003288,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.780700000585057,
+            "inference": 75.37589999992633,
+            "postprocess": 0.8075000005192123
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_04_frame_000135_t_0002.252.jpg"
+        },
+        {
+          "sample_id": "b10861283b_05",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 180,
+          "timestamp_s": 3.003,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_05_frame_000180_t_0003.003.jpg",
+          "elapsed_wall_s": 0.19811550000122224,
+          "ultralytics_speed_ms": {
+            "preprocess": 24.372199999561417,
+            "inference": 80.335800001194,
+            "postprocess": 0.7146000007196562
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_05_frame_000180_t_0003.003.jpg"
+        },
+        {
+          "sample_id": "b10861283b_06",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 225,
+          "timestamp_s": 3.75375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_06_frame_000225_t_0003.754.jpg",
+          "elapsed_wall_s": 0.15021390000038082,
+          "ultralytics_speed_ms": {
+            "preprocess": 6.203900000400608,
+            "inference": 83.8925999996718,
+            "postprocess": 0.9093999997276114
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_06_frame_000225_t_0003.754.jpg"
+        },
+        {
+          "sample_id": "b10861283b_07",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 271,
+          "timestamp_s": 4.521183,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_07_frame_000271_t_0004.521.jpg",
+          "elapsed_wall_s": 0.1489813000007416,
+          "ultralytics_speed_ms": {
+            "preprocess": 5.683800000042538,
+            "inference": 79.09999999901629,
+            "postprocess": 2.739300000030198
+          },
+          "detections": [
+            {
+              "class_id": 0,
+              "class_name": "green",
+              "confidence": 0.295396,
+              "bbox_xyxy": [
+                1674.19,
+                1759.33,
+                1788.21,
+                1986.22
+              ]
+            }
+          ],
+          "count_by_class": {
+            "green": 1
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_07_frame_000271_t_0004.521.jpg"
+        },
+        {
+          "sample_id": "b10861283b_08",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 316,
+          "timestamp_s": 5.271933,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_08_frame_000316_t_0005.272.jpg",
+          "elapsed_wall_s": 0.11807589999989432,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.593999999589869,
+            "inference": 55.961300000490155,
+            "postprocess": 0.6124999999883585
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_08_frame_000316_t_0005.272.jpg"
+        },
+        {
+          "sample_id": "b10861283b_09",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 361,
+          "timestamp_s": 6.022683,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_09_frame_000361_t_0006.023.jpg",
+          "elapsed_wall_s": 0.11746110000058252,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5468000003456837,
+            "inference": 57.8456000002916,
+            "postprocess": 1.2692000000242842
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.38781,
+              "bbox_xyxy": [
+                3133.67,
+                1614.69,
+                3186.41,
+                1753.36
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 1
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_09_frame_000361_t_0006.023.jpg"
+        },
+        {
+          "sample_id": "b10861283b_10",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 406,
+          "timestamp_s": 6.773433,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_10_frame_000406_t_0006.773.jpg",
+          "elapsed_wall_s": 0.12510819999988598,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.4651999992784113,
+            "inference": 68.03539999964414,
+            "postprocess": 1.2800000004062895
+          },
+          "detections": [
+            {
+              "class_id": 0,
+              "class_name": "green",
+              "confidence": 0.442848,
+              "bbox_xyxy": [
+                3499.83,
+                1682.99,
+                3569.48,
+                1812.71
+              ]
+            }
+          ],
+          "count_by_class": {
+            "green": 1
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_10_frame_000406_t_0006.773.jpg"
+        },
+        {
+          "sample_id": "b10861283b_11",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 451,
+          "timestamp_s": 7.524183,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_11_frame_000451_t_0007.524.jpg",
+          "elapsed_wall_s": 0.12462260000029346,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.675099998668884,
+            "inference": 66.5277000007336,
+            "postprocess": 0.5810999991808785
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_11_frame_000451_t_0007.524.jpg"
+        },
+        {
+          "sample_id": "b10861283b_12",
+          "source": "datasets\\test_videos\\test_traffic.mp4",
+          "frame_index": 496,
+          "timestamp_s": 8.274933,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\b10861283b_12_frame_000496_t_0008.275.jpg",
+          "elapsed_wall_s": 0.11400159999902826,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5385999997524777,
+            "inference": 58.8437000005797,
+            "postprocess": 0.6025999991834396
+          },
+          "detections": [],
+          "count_by_class": {},
+          "detection_status": "no_detection_at_conf_0.25",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\b10861283b_12_frame_000496_t_0008.275.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_01",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 0,
+          "timestamp_s": 0.0,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_01_frame_000000_t_0000.000.jpg",
+          "elapsed_wall_s": 0.09472810000079335,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.178499999194173,
+            "inference": 80.8139000000665,
+            "postprocess": 2.1030999996582977
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.525696,
+              "bbox_xyxy": [
+                677.61,
+                133.93,
+                695.36,
+                189.0
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.422682,
+              "bbox_xyxy": [
+                678.66,
+                102.42,
+                694.95,
+                162.1
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_01_frame_000000_t_0000.000.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_02",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 25,
+          "timestamp_s": 1.5625,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_02_frame_000025_t_0001.562.jpg",
+          "elapsed_wall_s": 0.08076530000107596,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.1036000000312924,
+            "inference": 70.5656000009185,
+            "postprocess": 1.323200000115321
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.537913,
+              "bbox_xyxy": [
+                677.37,
+                133.99,
+                695.56,
+                189.23
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.43263,
+              "bbox_xyxy": [
+                678.48,
+                102.86,
+                695.03,
+                165.08
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_02_frame_000025_t_0001.562.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_03",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 51,
+          "timestamp_s": 3.1875,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_03_frame_000051_t_0003.188.jpg",
+          "elapsed_wall_s": 0.071960899998885,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.524599998650956,
+            "inference": 63.156700000035926,
+            "postprocess": 0.9884000010060845
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.490299,
+              "bbox_xyxy": [
+                677.99,
+                133.5,
+                695.24,
+                188.12
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.450679,
+              "bbox_xyxy": [
+                678.37,
+                102.65,
+                695.03,
+                161.69
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_03_frame_000051_t_0003.188.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_04",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 76,
+          "timestamp_s": 4.75,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_04_frame_000076_t_0004.750.jpg",
+          "elapsed_wall_s": 0.07232459999977436,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.508499999748892,
+            "inference": 62.76409999918542,
+            "postprocess": 1.2672999982896727
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.482657,
+              "bbox_xyxy": [
+                677.77,
+                132.73,
+                695.29,
+                188.11
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.462754,
+              "bbox_xyxy": [
+                678.2,
+                102.61,
+                694.92,
+                162.07
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_04_frame_000076_t_0004.750.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_05",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 102,
+          "timestamp_s": 6.375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_05_frame_000102_t_0006.375.jpg",
+          "elapsed_wall_s": 0.08497910000005504,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.0536000012943987,
+            "inference": 75.32489999903191,
+            "postprocess": 1.0094999997818377
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.526923,
+              "bbox_xyxy": [
+                678.0,
+                133.62,
+                695.31,
+                188.1
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.463665,
+              "bbox_xyxy": [
+                678.2,
+                103.25,
+                695.14,
+                162.93
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_05_frame_000102_t_0006.375.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_06",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 127,
+          "timestamp_s": 7.9375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_06_frame_000127_t_0007.938.jpg",
+          "elapsed_wall_s": 0.07197880000057921,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.62759999895934,
+            "inference": 63.10760000087612,
+            "postprocess": 1.0380999992776196
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.48508,
+              "bbox_xyxy": [
+                677.52,
+                134.06,
+                695.43,
+                189.11
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.460932,
+              "bbox_xyxy": [
+                678.45,
+                102.7,
+                695.14,
+                162.32
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_06_frame_000127_t_0007.938.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_07",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 153,
+          "timestamp_s": 9.5625,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_07_frame_000153_t_0009.562.jpg",
+          "elapsed_wall_s": 0.09205970000039088,
+          "ultralytics_speed_ms": {
+            "preprocess": 4.021700000521378,
+            "inference": 80.73439999861876,
+            "postprocess": 1.392100000884966
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.444161,
+              "bbox_xyxy": [
+                678.04,
+                104.21,
+                695.01,
+                160.2
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.431765,
+              "bbox_xyxy": [
+                677.82,
+                133.84,
+                695.22,
+                188.38
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_07_frame_000153_t_0009.562.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_08",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 178,
+          "timestamp_s": 11.125,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_08_frame_000178_t_0011.125.jpg",
+          "elapsed_wall_s": 0.13012139999955252,
+          "ultralytics_speed_ms": {
+            "preprocess": 4.446700000698911,
+            "inference": 118.82820000028005,
+            "postprocess": 1.106799998524366
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.524077,
+              "bbox_xyxy": [
+                677.36,
+                133.95,
+                695.54,
+                189.37
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.354272,
+              "bbox_xyxy": [
+                678.77,
+                105.78,
+                695.1,
+                164.9
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_08_frame_000178_t_0011.125.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_09",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 204,
+          "timestamp_s": 12.75,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_09_frame_000204_t_0012.750.jpg",
+          "elapsed_wall_s": 0.11009699999885925,
+          "ultralytics_speed_ms": {
+            "preprocess": 5.457100000057835,
+            "inference": 97.68280000025698,
+            "postprocess": 1.1561999999685213
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.499588,
+              "bbox_xyxy": [
+                677.49,
+                134.03,
+                695.41,
+                189.11
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.359431,
+              "bbox_xyxy": [
+                679.03,
+                104.61,
+                695.12,
+                162.69
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_09_frame_000204_t_0012.750.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_10",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 229,
+          "timestamp_s": 14.3125,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_10_frame_000229_t_0014.312.jpg",
+          "elapsed_wall_s": 0.11627749999934167,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.3504999992146622,
+            "inference": 106.27810000005411,
+            "postprocess": 1.0660999996616738
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.512504,
+              "bbox_xyxy": [
+                678.06,
+                133.48,
+                695.32,
+                187.99
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.438128,
+              "bbox_xyxy": [
+                678.64,
+                103.23,
+                695.26,
+                168.33
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_10_frame_000229_t_0014.312.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_11",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 255,
+          "timestamp_s": 15.9375,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_11_frame_000255_t_0015.938.jpg",
+          "elapsed_wall_s": 0.07117699999980687,
+          "ultralytics_speed_ms": {
+            "preprocess": 3.5891999996238155,
+            "inference": 60.96600000091712,
+            "postprocess": 1.0603000009723473
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.404351,
+              "bbox_xyxy": [
+                677.62,
+                134.21,
+                695.22,
+                188.44
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.38421,
+              "bbox_xyxy": [
+                678.96,
+                104.23,
+                694.83,
+                159.11
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_11_frame_000255_t_0015.938.jpg"
+        },
+        {
+          "sample_id": "27cc634e03_12",
+          "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+          "frame_index": 280,
+          "timestamp_s": 17.5,
+          "image": "results\\integration_three_models\\yolo_b_phase3\\cctv_samples\\27cc634e03_12_frame_000280_t_0017.500.jpg",
+          "elapsed_wall_s": 0.0722048999996332,
+          "ultralytics_speed_ms": {
+            "preprocess": 2.5003999999171356,
+            "inference": 63.3269999998447,
+            "postprocess": 1.0451999987708405
+          },
+          "detections": [
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.384094,
+              "bbox_xyxy": [
+                678.14,
+                133.7,
+                695.19,
+                188.16
+              ]
+            },
+            {
+              "class_id": 1,
+              "class_name": "red",
+              "confidence": 0.359884,
+              "bbox_xyxy": [
+                679.82,
+                105.28,
+                694.98,
+                150.91
+              ]
+            }
+          ],
+          "count_by_class": {
+            "red": 2
+          },
+          "detection_status": "detected",
+          "annotated_output": "results\\integration_three_models\\yolo_b_v2_comparison\\V2\\annotated\\27cc634e03_12_frame_000280_t_0017.500.jpg"
+        }
+      ],
+      "aggregate": {
+        "image_count": 24,
+        "detected_images": 16,
+        "no_detection_images": 8,
+        "inference_failures": 0,
+        "detection_count_by_class": {
+          "green": 3,
+          "red": 25
+        },
+        "mean_wall_s_per_image": 0.11693811249998969
+      }
+    }
+  }
+}

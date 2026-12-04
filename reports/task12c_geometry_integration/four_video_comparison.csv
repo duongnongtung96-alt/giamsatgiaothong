@@ -1,0 +1,5 @@
+video,frames_evaluated,decision_state,signal_status_conf,signal_roi_confirmed,lane_status_conf,direction_active_status,stop_line_status_conf,is_violation_ready,raw_detections,before_kept_detections,after_kept_detections,before_unconfirmed_drops,after_unconfirmed_drops,violations_emitted,temp_db_rows,elapsed_s
+cctv_6s_h264.mp4,96,NEEDS_CONFIRMATION,validated (0.968),False,unknown (0.0),None / candidate (0.0),candidate (0.662),False,314,26,314,288,0,0,0,35.948
+giao_thong_nga_tu.mp4,52,NEEDS_CONFIRMATION,validated (0.989),False,unknown (0.0),None / candidate (0.0),candidate (0.68),False,611,112,594,499,0,0,0,29.335
+Download.mp4,60,NEEDS_CONFIRMATION,unknown (0.0),False,validated (0.981),up / validated (0.955),candidate (0.385),False,980,620,979,360,0,0,0,49.914
+test_traffic.mp4,30,NEEDS_CONFIRMATION,unknown (0.0),False,unknown (0.0),None / candidate (0.0),unknown (0.0),False,374,371,373,2,0,0,0,94.689

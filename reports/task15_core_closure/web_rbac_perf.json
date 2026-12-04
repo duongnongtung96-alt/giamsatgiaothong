@@ -1,0 +1,17 @@
+{
+  "rbac": {
+    "public_admin_overview_status": 403,
+    "public_camera_zone_post_status": 403,
+    "public_pdf_export_status": 403
+  },
+  "jpg_upload_done": true,
+  "perf_398": {
+    "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "frames": 146,
+    "wall_seconds": 55.98,
+    "effective_fps": 2.61,
+    "avg_ms_per_frame": 383.4,
+    "timings": {},
+    "confirmed_violations": 1
+  }
+}

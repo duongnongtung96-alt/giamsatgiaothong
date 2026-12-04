@@ -1,0 +1,38 @@
+TASK 14E - SHA-256 INTEGRITY VERIFICATION
+============================================================
+MODIFIED_EXPECTED      | app.py | before=08c727ee06f7 after=4c162c75ab41
+PROTECTED_MATCH        | data/traffic_evidence.db | before=556a2dcc55e1 after=556a2dcc55e1
+PROTECTED_MATCH        | models\yolo-A\best.pt | before=d3bf314ba064 after=d3bf314ba064
+PROTECTED_MATCH        | models\yoloA\best.pt | before=576cabaf4dcc after=576cabaf4dcc
+PROTECTED_MATCH        | models\yoloA\last.pt | before=60eb7cdc51e2 after=60eb7cdc51e2
+PROTECTED_MATCH        | models\yoloB\best.pt | before=e1a3490112b7 after=e1a3490112b7
+PROTECTED_MATCH        | models\yoloB\yoloB_finetuned_v2.pt | before=e1a3490112b7 after=e1a3490112b7
+PROTECTED_MATCH        | models\yoloC\best.pt | before=41652fc8a0c8 after=41652fc8a0c8
+PROTECTED_MATCH        | models\yoloC\last.pt | before=fa1e68a7386e after=fa1e68a7386e
+PROTECTED_MATCH        | models\yoloD\best.pt | before=68575df006a5 after=68575df006a5
+PROTECTED_MATCH        | models\yoloD\epoch0.pt | before=81b21c1ee23a after=81b21c1ee23a
+PROTECTED_MATCH        | models\yoloD\epoch10.pt | before=93e6ea1548ad after=93e6ea1548ad
+PROTECTED_MATCH        | models\yoloD\epoch20.pt | before=112f25dc6f9f after=112f25dc6f9f
+PROTECTED_MATCH        | models\yoloD\epoch30.pt | before=a5cd653882eb after=a5cd653882eb
+PROTECTED_MATCH        | models\yoloD\last.pt | before=974d5c58e731 after=974d5c58e731
+PROTECTED_MATCH        | source/camera_config_service.py | before=d23088bf4a97 after=d23088bf4a97
+PROTECTED_MATCH        | source/detection_types.py | before=4b4dda4d6d1f after=4b4dda4d6d1f
+PROTECTED_MATCH        | source/live_camera.py | before=a96c5f259a65 after=a96c5f259a65
+MODIFIED_EXPECTED      | source/media_analysis.py | before=c59412a8537c after=e413a75bcb17
+PROTECTED_MATCH        | source/model_config.py | before=c936be48400c after=c936be48400c
+PROTECTED_MATCH        | source/plate_validator.py | before=01d073a5584e after=01d073a5584e
+MODIFIED_EXPECTED      | source/spatial_intelligence.py | before=7c43038c7ce9 after=89d20c04a32a
+PROTECTED_MATCH        | source/stop_line_geometry.py | before=6eceafb24221 after=6eceafb24221
+PROTECTED_MATCH        | source/track_ledger.py | before=75dbea1afd91 after=75dbea1afd91
+PROTECTED_MATCH        | source/vehicle_zones.py | before=7afc9c326a44 after=7afc9c326a44
+PROTECTED_MATCH        | source/violation_engine.py | before=c76a5d161a13 after=c76a5d161a13
+PROTECTED_MATCH        | source/violation_record_service.py | before=ffb3602f7bbd after=ffb3602f7bbd
+MODIFIED_EXPECTED      | templates/index.html | before=85aef892398c after=b017eb3a3250
+
+BACKUP VERIFICATION (.codex_backups/task14e_before/):
+BACKUP_MATCH           | app.py -> app.py (08c727ee06f7)
+BACKUP_MATCH           | media_analysis.py -> source/media_analysis.py (c59412a8537c)
+BACKUP_MATCH           | spatial_intelligence.py -> source/spatial_intelligence.py (7c43038c7ce9)
+BACKUP_MATCH           | index.html -> templates/index.html (85aef892398c)
+
+SUMMARY: protected_matched=24, unexpected_changes=0, expected_modified=4, backups_verified=4/4

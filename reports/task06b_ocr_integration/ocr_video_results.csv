@@ -1,0 +1,5 @@
+﻿video,mode,total_frames,vehicle_tracks_unique,estimated_unique_vehicles,yolo_c_calls,plate_crops,ocr_invocations,tiny_gate_blocked,tesseract_calls,ocr_has_raw_output,validator_accepted,ocr_unknown,mean_ocr_ms,violation_events,temp_db_records
+cctv_6s_h264.mp4,production_process_video,96,3,1,4,1,1,1,0,0,0,1,0.0,1,1
+giao_thong_nga_tu.mp4,production_process_video,52,2,2,0,0,0,0,0,0,0,0,0.0,0,0
+Download.mp4,production_process_video,150,46,39,0,0,0,0,0,0,0,0,0.0,0,0
+test_traffic.mp4,production_process_video,30,13,11,0,0,0,0,0,0,0,0,0.0,0,0

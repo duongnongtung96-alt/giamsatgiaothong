@@ -1,0 +1,5 @@
+video,frames_evaluated,raw_yolo_detections,after_detection_filter,spatially_eligible,tracking_eligible_to_ledger,enforcement_eligible,violation_engine_inputs,violations_emitted,ocr_calls,temp_db_rows
+cctv_6s_h264.mp4,48,167,167,4,4,0,0,0,0,0
+giao_thong_nga_tu.mp4,51,599,566,101,101,0,0,0,0,0
+Download.mp4,60,868,868,855,820,0,0,0,0,0
+test_traffic.mp4,25,290,290,274,274,0,0,0,0,0

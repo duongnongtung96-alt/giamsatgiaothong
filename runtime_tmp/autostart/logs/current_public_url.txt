@@ -1,0 +1,1 @@
+﻿FAILED: Cloudflare Quick Tunnel provisioning unavailable (check quick_tunnel.log)

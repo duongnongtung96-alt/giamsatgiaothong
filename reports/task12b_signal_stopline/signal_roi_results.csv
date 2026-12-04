@@ -1,0 +1,14 @@
+video,signal_cluster_id,roi_px,support_frames,detection_count,presence_ratio,confidence,signal_quality_score,position_stability,detector_confidence,size_position_plausibility,observed_states,observed_classes,corridor_association_status,associated_corridor_ids,geometry_status,rejection_reasons
+cctv_6s_h264.mp4,signal_01,"[666, 73, 707, 218]",24,48,1.0,0.968,0.968,0.982,0.487,1.0,red,"{""red"": 48}",unlinked_no_corridor,none,validated,none
+giao_thong_nga_tu.mp4,signal_01,"[488, 0, 551, 146]",24,24,1.0,0.989,0.989,0.947,0.882,1.0,red,"{""red"": 24}",unlinked_no_corridor,none,validated,none
+giao_thong_nga_tu.mp4,signal_02,"[239, 144, 398, 466]",4,4,0.167,0.235,0.235,0.99,0.292,0.075,red,"{""red"": 4}",unlinked_no_corridor,none,rejected,implausible_size_or_position;low_detector_confidence
+Download.mp4,signal_01,"[237, 404, 277, 459]",2,2,0.083,0.35,0.392,0.972,0.548,0.3,green,"{""green"": 2}",unlinked_no_corridor,none,rejected,implausible_size_or_position
+Download.mp4,signal_02,"[304, 196, 346, 264]",1,1,0.042,0.35,0.665,1.0,0.593,1.0,green,"{""green"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support
+test_traffic.mp4,signal_01,"[2891, 0, 3651, 335]",1,1,0.042,0.35,0.665,1.0,0.555,1.0,green,"{""green"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support
+test_traffic.mp4,signal_02,"[1612, 474, 2255, 774]",1,1,0.042,0.35,0.648,1.0,0.513,1.0,green,"{""green"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support
+test_traffic.mp4,signal_03,"[1383, 359, 2079, 695]",1,1,0.042,0.35,0.61,1.0,0.431,1.0,green,"{""green"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support
+test_traffic.mp4,signal_04,"[2352, 1071, 2624, 1324]",3,3,0.125,0.332,0.332,0.538,0.278,0.7,red,"{""red"": 3}",unlinked_no_corridor,none,rejected,low_detector_confidence
+test_traffic.mp4,signal_05,"[597, 1189, 802, 1715]",1,2,0.042,0.327,0.327,1.0,0.404,0.3,"green,red","{""green"": 1, ""red"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support;implausible_size_or_position
+test_traffic.mp4,signal_06,"[1146, 1528, 1383, 1774]",1,1,0.042,0.283,0.283,1.0,0.36,0.3,green,"{""green"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support;implausible_size_or_position
+test_traffic.mp4,signal_07,"[2425, 1992, 2620, 2160]",1,1,0.042,0.274,0.274,1.0,0.305,0.3,red,"{""red"": 1}",unlinked_no_corridor,none,rejected,insufficient_temporal_support;implausible_size_or_position;low_detector_confidence
+test_traffic.mp4,signal_08,"[3402, 1601, 3800, 1918]",3,3,0.125,0.245,0.245,0.127,0.389,0.3,green,"{""green"": 3}",unlinked_no_corridor,none,rejected,implausible_size_or_position;unstable_position

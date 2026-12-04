@@ -1,0 +1,221 @@
+{
+  "id": 1,
+  "plate": "UNKNOWN",
+  "raw_ocr": "UNKNOWN",
+  "plate_classification": "UNVERIFIED",
+  "plate_reason_code": "plate_crop_too_small",
+  "vehicle_type": "motorcycle",
+  "camera_id": "CAM-cctv_6s_",
+  "location": "Ngã ba Lê Lợi - Võ Thị Sáu",
+  "violation_time": "2026-11-24T15:41:57.390109+00:00",
+  "created_at": "2026-11-24T15:41:57.393110Z",
+  "updated_at": "2026-11-24T15:41:57.393110Z",
+  "reason": "Vượt đèn đỏ",
+  "light_state": "red",
+  "signal_state_at_crossing": "red",
+  "confidence": 0.3845975399017334,
+  "source_path": "cctv_6s_h264.mp4",
+  "result_path": "cctv_6s_h264_confirmed_out.mp4",
+  "status": "pending",
+  "session_id": "t14b_cctv_6s_h264",
+  "frame_index": 45,
+  "source_timestamp_seconds": 2.8125,
+  "crossing_timestamp_seconds": 2.018668059129559,
+  "confirmation_timestamp_seconds": 2.8125,
+  "crossing_frame_index": 45,
+  "confirmation_frame_index": 45,
+  "track_id": 5,
+  "evidence_path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c.jpg",
+  "original_frame_path": "evidence/t14b_cctv_6s_h264/original_frame_000045_track_5.jpg",
+  "vehicle_crop_path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_vehicle.jpg",
+  "plate_crop_path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_plate.jpg",
+  "violation_video_path": "cctv_6s_h264_confirmed_out.mp4",
+  "corridor_id": "corridor_up_01",
+  "stop_line_id": "stopline_confirmed_01",
+  "signal_cluster_id": "signal_confirmed_01",
+  "ocr_confidence": 0.0,
+  "ocr_validation_status": "unverified",
+  "verification_status": "pending",
+  "evidence_integrity_status": "verified",
+  "event_dedup_key": "53bad33ff53d48a3277e57cd78083da8",
+  "stop_line_coords": [
+    270,
+    475,
+    635,
+    475
+  ],
+  "geometry_source": "admin_upload_confirmation",
+  "geometry_confirmation_state": "ADMIN_CONFIRMED",
+  "test_only": false,
+  "demo_event_code": null,
+  "metadata": {
+    "track_id": 5,
+    "vehicle_journey_id": 1,
+    "frame_index": 45,
+    "stop_line_coords": [
+      270,
+      475,
+      635,
+      475
+    ],
+    "post_line_violation_region": [
+      270,
+      475,
+      635,
+      475,
+      635,
+      416,
+      270,
+      416
+    ],
+    "original_frame_path": "evidence/t14b_cctv_6s_h264/original_frame_000045_track_5.jpg",
+    "plate_bbox": null,
+    "source_timestamp_seconds": 2.8125,
+    "crossing_timestamp": 2.018668059129559,
+    "crossing_timestamp_seconds": 2.018668059129559,
+    "crossing_interpolated": true,
+    "crossing_gap_frames": 13,
+    "crossing_timestamp_basis": "interpolated_across_gap",
+    "confirmation_timestamp_seconds": 2.8125,
+    "crossing_frame_index": 45,
+    "confirmation_frame_index": 45,
+    "signal_state_at_crossing": "red",
+    "crossing_signal_state": "red",
+    "signal_state": "red",
+    "plate_confidence": 0.2678443491458893,
+    "ocr_confidence": 0.0,
+    "raw_ocr": "UNKNOWN",
+    "ocr_validation_status": "unverified",
+    "ocr_reason": "plate_crop_too_small",
+    "ocr_details": {
+      "raw_ocr": "UNKNOWN",
+      "normalized_ocr": "UNKNOWN",
+      "ocr_confidence": 0.0,
+      "validation_status": "unverified",
+      "ocr_reason": "plate_crop_too_small",
+      "plate_classification": "UNVERIFIED",
+      "plate_reason_code": "plate_crop_too_small",
+      "tesseract_calls": 0,
+      "early_exit": false,
+      "deskew_angle": 0.0,
+      "input_dimensions": [
+        10,
+        9
+      ],
+      "ocr_elapsed_ms": 0.01
+    },
+    "corridor_id": "corridor_up_01",
+    "stop_line_id": "stopline_confirmed_01",
+    "signal_cluster_id": "signal_confirmed_01",
+    "geometry_source": "admin_upload_confirmation",
+    "geometry_confirmed_by": "task14b_qa",
+    "geometry_confirmed_at": "2026-11-24T15:41:51.530793+00:00",
+    "geometry_confirmation_state": "ADMIN_CONFIRMED",
+    "best_crop_frame_index": 24,
+    "best_crop_score": 2.2052,
+    "bbox": [
+      488,
+      262,
+      528,
+      355
+    ],
+    "time_basis": "relative_video_timestamp",
+    "capture_datetime": null,
+    "recorded_at": "2026-11-24T15:41:57.390109+00:00",
+    "plate_classification": "UNVERIFIED",
+    "plate_reason_code": "plate_crop_too_small",
+    "event_dedup_key": "53bad33ff53d48a3277e57cd78083da8",
+    "created_at": "2026-11-24T15:41:57.393110Z",
+    "updated_at": "2026-11-24T15:41:57.393110Z",
+    "evidence_integrity_status": "verified",
+    "evidence_files": {
+      "evidence_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 147913,
+        "dimensions": [
+          768,
+          576
+        ]
+      },
+      "vehicle_crop_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_vehicle.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 5358,
+        "dimensions": [
+          68,
+          142
+        ]
+      },
+      "plate_crop_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_plate.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 717,
+        "dimensions": [
+          10,
+          9
+        ]
+      }
+    }
+  },
+  "demo_illustration_url": null,
+  "evidence_check": {
+    "violation_id": 1,
+    "test_only": false,
+    "files": {
+      "evidence_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 147913,
+        "dimensions": [
+          768,
+          576
+        ],
+        "reason": null
+      },
+      "vehicle_crop_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_vehicle.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 5358,
+        "dimensions": [
+          68,
+          142
+        ],
+        "reason": null
+      },
+      "plate_crop_path": {
+        "path": "evidence/t14b_cctv_6s_h264/CAM-cctv_6s__journey_1_frame_45_edb2d30c_plate.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 717,
+        "dimensions": [
+          10,
+          9
+        ],
+        "reason": null
+      },
+      "original_frame_path": {
+        "path": "evidence/t14b_cctv_6s_h264/original_frame_000045_track_5.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 135339,
+        "dimensions": [
+          768,
+          576
+        ],
+        "reason": null
+      }
+    },
+    "missing_required": [],
+    "corrupt_required": [],
+    "missing_optional": [],
+    "corrupt_optional": [],
+    "integrity_status": "verified",
+    "healthy": true
+  }
+}

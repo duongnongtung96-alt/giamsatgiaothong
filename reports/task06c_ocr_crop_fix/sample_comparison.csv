@@ -1,0 +1,8 @@
+﻿sample_id,expected,before_resolver_dims,before_resolver_final,before_resolver_raw,before_resolver_conf,before_resolver_calls,after_resolver_dims,after_resolver_final,after_resolver_raw,after_resolver_conf,after_resolver_reason,after_resolver_calls,after_resolver_ms,api_plate_ocr_test,api_ocr_conf
+S035,20A-155.46,772x268,20A-159.46,20A-159.46,0.7,7,822x322,UNKNOWN,20A-155.46,,below_confidence_threshold,15,1841.5,HTTP200:20A-155.46,0.79
+S034,20B1-267.35,313x248,20B1-267.39,20-B1 267.39,0.745,15,339x296,20B1-267.35,20-B 1267.3 5,0.597,ok,15,1929.57,,
+S014,59X3-080.50,83x57,UNKNOWN,59-X3 080.50,0.29,15,89x65,UNKNOWN,59-X3 08050,0.465,below_confidence_threshold,15,1873.64,,
+S037,51A-175.56,170x61,51A-175.56,51A-175.56,0.89,14,182x71,51A-175.56,51A-175.56,0.71,ok,1,177.27,HTTP200:51A-175.56,0.91
+S036,UNKNOWN (2-letter validator unchanged),323x265,UNKNOWN,20-4 25.5,0.825,15,351x317,UNKNOWN,0-AK J 25.57,0.603,invalid_vn_plate_format,15,1872.34,,
+S001,UNKNOWN (tiny gate),10x9,UNKNOWN,UNKNOWN,0.0,0,10x9,UNKNOWN,UNKNOWN,0.0,plate_crop_too_small,0,0.0,,
+S002,59K2-894.26,N/A,N/A,N/A,N/A,N/A,53x48,59K2-894.26,59-K2 894.26,0.815,ok,6,764.22,,

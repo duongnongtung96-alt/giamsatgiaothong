@@ -1,0 +1,66 @@
+{
+  "input": "results\\video_repair\\inputs\\real_sky_5s.mp4",
+  "width": 640,
+  "height": 240,
+  "debug_width": 640,
+  "debug_height": 240,
+  "fps": 59.94005994005994,
+  "frame_count": 300,
+  "processed_frames": 300,
+  "runtime_seconds": 26.02,
+  "debug_video": "results\\auto_geometry_debug\\real_sky_5s_debug.mp4",
+  "contact_sheet": "results\\auto_geometry_debug\\real_sky_5s_contact_sheet.jpg",
+  "context": {
+    "source_path": "real_sky_5s.mp4",
+    "width": 640,
+    "height": 240,
+    "fps": 59.94,
+    "frame_count": 300,
+    "vehicle_detection_roi": null,
+    "lane_roi": null,
+    "signal_roi": null,
+    "stop_line": null,
+    "allowed_direction": null,
+    "status": "incomplete",
+    "limitations": [
+      "Không đủ detection ổn định để ước lượng vehicle detection ROI; dùng toàn khung hình.",
+      "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+      "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+      "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+      "Không đủ detection đèn qua frame mẫu để ước lượng signal ROI; signal state là UNKNOWN."
+    ],
+    "sampled_frames": 24,
+    "vehicle_samples": 1,
+    "signal_samples": 3,
+    "geometry_confidence": {
+      "vehicle_detection_roi": 0.0,
+      "signal_roi": 0.0,
+      "lane_roi": 0.0,
+      "allowed_direction": 0.0,
+      "stop_line": 0.0
+    },
+    "geometry_status": {
+      "vehicle_detection_roi": "unknown",
+      "signal_roi": "unknown",
+      "lane_roi": "unknown",
+      "allowed_direction": "unknown",
+      "stop_line": "unknown"
+    },
+    "stop_line_candidates": []
+  },
+  "signal_state_frames": {
+    "red": 0,
+    "green": 0,
+    "yellow": 0,
+    "unknown": 300
+  },
+  "track_ids": 1,
+  "track_directions": {
+    "3": "left"
+  },
+  "track_observation_counts": {
+    "3": 5
+  },
+  "hough_horizontal_candidates": [],
+  "violation_events": "not evaluated or persisted by diagnostic harness"
+}

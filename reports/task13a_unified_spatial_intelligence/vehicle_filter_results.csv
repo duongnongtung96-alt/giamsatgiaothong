@@ -1,0 +1,5 @@
+video,frames_evaluated,segments_covered,raw_detections,after_detection_filter,unique_tracks_created,corridor_tracks,opposing_tracks,cross_traffic_tracks,off_road_tracks,noise_box_detections,valid_vehicles_dropped_by_unconfirmed_roi,out_of_corridor_entered_violation_engine,violation_eligible_detections,ground_truth_classification_accuracy
+cctv_6s_h264.mp4,48,begin+middle+end,167,167,5,0,0,0,4,0,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT
+giao_thong_nga_tu.mp4,51,begin+middle+end,599,566,19,2,0,0,16,8,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT
+Download.mp4,60,begin+middle+end,868,868,22,21,0,1,0,0,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT
+test_traffic.mp4,25,begin+middle+end,290,290,18,18,0,0,0,0,0,0,0,NOT_VERIFIED_NO_PER_VEHICLE_GT

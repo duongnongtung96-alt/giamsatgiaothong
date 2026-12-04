@@ -1,0 +1,602 @@
+{
+  "generated_at": "2026-11-15T13:05:31Z",
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.208"
+  },
+  "checkpoint_inventory": [
+    {
+      "path": "models\\yolo-A\\best.pt",
+      "exists": true,
+      "bytes": 5486603,
+      "sha256": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+      "role": "legacy_or_unassigned"
+    },
+    {
+      "path": "models\\yolo-A\\last.pt",
+      "exists": true,
+      "bytes": 5486603,
+      "sha256": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+      "role": "legacy_or_unassigned"
+    },
+    {
+      "path": "models\\yoloA\\best.pt",
+      "exists": true,
+      "bytes": 5482315,
+      "sha256": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+      "role": "YOLO-A"
+    },
+    {
+      "path": "models\\yoloA\\last.pt",
+      "exists": true,
+      "bytes": 5482315,
+      "sha256": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+      "role": "legacy_or_unassigned"
+    },
+    {
+      "path": "models\\yoloB\\best.pt",
+      "exists": true,
+      "bytes": 5483659,
+      "sha256": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+      "role": "YOLO-B"
+    },
+    {
+      "path": "models\\yoloB\\last.pt",
+      "exists": true,
+      "bytes": 5483659,
+      "sha256": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+      "role": "legacy_or_unassigned"
+    },
+    {
+      "path": "models\\yoloC\\best.pt",
+      "exists": true,
+      "bytes": 5481035,
+      "sha256": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+      "role": "YOLO-C"
+    },
+    {
+      "path": "models\\yoloC\\last.pt",
+      "exists": true,
+      "bytes": 5481035,
+      "sha256": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7",
+      "role": "legacy_or_unassigned"
+    }
+  ],
+  "model_paths": {
+    "YOLO-A": "models\\yoloA\\best.pt",
+    "YOLO-B": "models\\yoloB\\best.pt",
+    "YOLO-C": "models\\yoloC\\best.pt"
+  },
+  "experiment_config": "tests\\integration_three_models\\configs\\sample_traffic_roi.json",
+  "model_checks": {
+    "YOLO-A": {
+      "role": "YOLO-A",
+      "architecture": "YOLO11n + CBAM",
+      "classes": {
+        "0": "bus",
+        "1": "car",
+        "2": "motorbike",
+        "3": "truck"
+      },
+      "cbam": {
+        "layer": 17,
+        "type": "CBAM",
+        "children": [
+          "channel_attention",
+          "spatial_attention"
+        ]
+      },
+      "detect_inputs": [
+        17,
+        20,
+        23
+      ],
+      "nc": 4,
+      "checks": {
+        "architecture_yolo11n": true,
+        "cbam_layer_17": true,
+        "channel_attention": true,
+        "spatial_attention": true,
+        "detect_inputs": true,
+        "class_mapping": true,
+        "nc": true
+      },
+      "pass": true
+    },
+    "YOLO-B": {
+      "role": "YOLO-B",
+      "architecture": "YOLO11n + CBAM",
+      "classes": {
+        "0": "do",
+        "1": "unknown",
+        "2": "vang",
+        "3": "xanh"
+      },
+      "cbam": {
+        "layer": 17,
+        "type": "CBAM",
+        "children": [
+          "channel_attention",
+          "spatial_attention"
+        ]
+      },
+      "detect_inputs": [
+        17,
+        20,
+        23
+      ],
+      "nc": 4,
+      "checks": {
+        "architecture_yolo11n": true,
+        "cbam_layer_17": true,
+        "channel_attention": true,
+        "spatial_attention": true,
+        "detect_inputs": true,
+        "class_mapping": true,
+        "nc": true
+      },
+      "pass": true
+    },
+    "YOLO-C": {
+      "role": "YOLO-C",
+      "architecture": "YOLO11n + CBAM",
+      "classes": {
+        "0": "license_plate"
+      },
+      "cbam": {
+        "layer": 17,
+        "type": "CBAM",
+        "children": [
+          "channel_attention",
+          "spatial_attention"
+        ]
+      },
+      "detect_inputs": [
+        17,
+        20,
+        23
+      ],
+      "nc": 1,
+      "checks": {
+        "architecture_yolo11n": true,
+        "cbam_layer_17": true,
+        "channel_attention": true,
+        "spatial_attention": true,
+        "detect_inputs": true,
+        "class_mapping": true,
+        "nc": true
+      },
+      "pass": true
+    }
+  },
+  "load_errors": {},
+  "independent_models": {
+    "YOLO-A": {
+      "status": "pass",
+      "sample": "uploads\\3a3853806a2744fc8859b42bfb0e50b2_sample.jpg",
+      "elapsed_seconds": 2.012,
+      "cpu_fps_single_call": 0.497,
+      "tensor_finite": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.8807652592658997,
+          "bbox": [
+            3201.876708984375,
+            1499.5733642578125,
+            3453.090087890625,
+            1970.91064453125
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.8714801073074341,
+          "bbox": [
+            3436.611572265625,
+            1478.5404052734375,
+            3827.899169921875,
+            2160.0
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.7127574682235718,
+          "bbox": [
+            2885.846923828125,
+            1514.27978515625,
+            3058.52587890625,
+            1867.3895263671875
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.6743381023406982,
+          "bbox": [
+            910.1994018554688,
+            1556.1761474609375,
+            1227.0225830078125,
+            2011.74365234375
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.48294344544410706,
+          "bbox": [
+            3058.951904296875,
+            1493.2042236328125,
+            3117.718505859375,
+            1615.0675048828125
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 1,
+          "class_name": "car",
+          "confidence": 0.44875961542129517,
+          "bbox": [
+            2553.832763671875,
+            1493.6011962890625,
+            2765.3681640625,
+            1631.8135986328125
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.4379461407661438,
+          "bbox": [
+            1657.6776123046875,
+            1577.6480712890625,
+            1886.0994873046875,
+            2160.0
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.4367755949497223,
+          "bbox": [
+            2084.830810546875,
+            1544.463134765625,
+            2304.722900390625,
+            1983.181640625
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.3538820743560791,
+          "bbox": [
+            2706.558837890625,
+            1536.1351318359375,
+            2898.440185546875,
+            1897.4805908203125
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.35069647431373596,
+          "bbox": [
+            300.2875061035156,
+            1597.0916748046875,
+            726.0178833007812,
+            2057.888916015625
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.33112937211990356,
+          "bbox": [
+            2310.453125,
+            1531.556396484375,
+            2406.746826171875,
+            1759.1685791015625
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        },
+        {
+          "class_id": 2,
+          "class_name": "motorbike",
+          "confidence": 0.2949884831905365,
+          "bbox": [
+            3386.38916015625,
+            1506.8961181640625,
+            3504.51123046875,
+            1680.6170654296875
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        }
+      ],
+      "annotated_output": "results\\integration_three_models\\yolo_a_independent.jpg"
+    },
+    "YOLO-B": {
+      "status": "pass",
+      "sample": "uploads\\3a3853806a2744fc8859b42bfb0e50b2_sample.jpg",
+      "elapsed_seconds": 0.2402,
+      "cpu_fps_single_call": 4.163,
+      "tensor_finite": true,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_independent.jpg"
+    },
+    "YOLO-C": {
+      "status": "pass",
+      "sample": "uploads\\20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg",
+      "elapsed_seconds": 0.2716,
+      "cpu_fps_single_call": 3.681,
+      "tensor_finite": true,
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "license_plate",
+          "confidence": 0.9079076051712036,
+          "bbox": [
+            289.2273254394531,
+            503.0679626464844,
+            582.6029663085938,
+            731.7254028320312
+          ],
+          "frame_index": null,
+          "source_id": null,
+          "track_id": null,
+          "timestamp": null,
+          "model_type": null
+        }
+      ],
+      "annotated_output": "results\\integration_three_models\\yolo_c_independent.jpg",
+      "ocr": {
+        "raw_ocr": "20-B1 26735",
+        "normalized_ocr": "20B1-267.35",
+        "ocr_confidence": 0.17,
+        "validation_status": "format_valid",
+        "agreement_count": 2
+      },
+      "ocr_crop": "results\\integration_three_models\\yolo_c_independent_plate_crop.jpg"
+    }
+  },
+  "logic_components": {
+    "status": "pass",
+    "checks": {
+      "first_frame_not_event": true,
+      "red_crossing_event": true,
+      "deduplicated": true,
+      "green_fail_safe": true,
+      "unknown_fail_safe": true,
+      "disabled_stopline_fail_safe": true,
+      "missing_track_fail_safe": true,
+      "smoother_unknown_red_red_unknown": true,
+      "directional_crossing": true,
+      "yolo_c_gate_requires_valid_red_event": true
+    },
+    "smoother_values": [
+      "unknown",
+      "unknown",
+      "red",
+      "unknown"
+    ]
+  },
+  "pipeline": {
+    "status": "pass",
+    "video": "datasets\\test_videos\\test_traffic.mp4",
+    "video_fps": 59.94,
+    "size": [
+      3840,
+      2160
+    ],
+    "frames_processed": 60,
+    "frame_cap": 60,
+    "frames_a_and_b_same_frame": true,
+    "tensor_outputs_finite": true,
+    "track_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      18,
+      22,
+      23,
+      25,
+      28,
+      32,
+      34,
+      35,
+      41,
+      44,
+      45,
+      50,
+      51,
+      57,
+      58,
+      60
+    ],
+    "track_longest_consecutive_frames": {
+      "1": 60,
+      "2": 60,
+      "3": 30,
+      "4": 25,
+      "5": 1,
+      "6": 4,
+      "7": 18,
+      "8": 29,
+      "9": 1,
+      "10": 48,
+      "11": 3,
+      "12": 1,
+      "18": 8,
+      "22": 2,
+      "23": 49,
+      "25": 9,
+      "28": 3,
+      "32": 1,
+      "34": 7,
+      "35": 2,
+      "41": 25,
+      "44": 23,
+      "45": 2,
+      "50": 4,
+      "51": 3,
+      "57": 5,
+      "58": 2,
+      "60": 2
+    },
+    "bytetrack_continuity_pass": true,
+    "signal_class_counts": {
+      "YOLO-A": {
+        "motorbike": 467,
+        "car": 65
+      },
+      "YOLO-B": {},
+      "YOLO-C": {}
+    },
+    "zone": {
+      "source": "json:tests\\integration_three_models\\configs\\sample_traffic_roi.json",
+      "configured": false,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "stop_line": {
+        "stop_line_ratio": 0.74,
+        "stop_line_x1": 140,
+        "stop_line_x2": 3200,
+        "stop_line_y1": null,
+        "stop_line_y2": null,
+        "direction": "down",
+        "hysteresis_px": 8,
+        "enabled": false
+      },
+      "raw": {
+        "id": 1,
+        "camera_id": "CAM-01",
+        "stop_line_ratio": 0.74,
+        "stop_line_x1": 140,
+        "stop_line_x2": 3200,
+        "direction": "down",
+        "location": "Ngã ba Lê Lợi - Võ Thị Sáu",
+        "established_at": "2026-11-12T15:37:40.842Z",
+        "signal_roi_json": "[2000, 700, 2380, 950]",
+        "lane_roi_json": null,
+        "reference_width": 3840,
+        "reference_height": 2160,
+        "stop_line_configured": 0,
+        "stop_line_y1": null,
+        "stop_line_y2": null,
+        "hysteresis_px": 8
+      }
+    },
+    "violation_events": [],
+    "violation_event_count": 0,
+    "yolo_c_calls": 0,
+    "yolo_c_gate_rule": "only ViolationEngine event with valid track + configured stopline + red signal",
+    "e2e_three_model_decision_pass": false,
+    "video_e2e_status": "NOT_RUN",
+    "video_e2e_reason": "No verified red-light violation ground truth was supplied; synthetic component tests cover the decision gate.",
+    "cpu_seconds_by_model": {
+      "YOLO-A": 6.8003,
+      "YOLO-B": 7.0402,
+      "YOLO-C": 0.0
+    },
+    "average_model_ms_per_processed_frame": {
+      "YOLO-A": 113.34,
+      "YOLO-B": 117.34,
+      "YOLO-C": 0.0
+    },
+    "pipeline_model_fps": 4.335,
+    "preview": "results\\integration_three_models\\pipeline_preview.jpg",
+    "limitations": [
+      "No violation is concluded when the database has no configured stop line or signal ROI.",
+      "OCR is evaluated only if a real gated YOLO-C event occurs; UNKNOWN is retained otherwise.",
+      "This is a smoke/integration run without labeled ground truth and is not an accuracy benchmark."
+    ]
+  },
+  "safety": {
+    "model_files_unchanged_during_run": true,
+    "database_sha256_before": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "database_sha256_after": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "production_database_unchanged": true,
+    "production_runtime_modified": false,
+    "official_violation_records_written": false
+  },
+  "gates": {
+    "all_three_load": true,
+    "all_architecture_and_mapping_checks": true,
+    "all_independent_tensor_checks": true,
+    "logic_fail_safe": true,
+    "pipeline_smoke": true,
+    "end_to_end_with_configured_roi": false
+  }
+}

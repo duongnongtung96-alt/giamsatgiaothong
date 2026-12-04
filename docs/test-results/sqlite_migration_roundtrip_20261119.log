@@ -1,0 +1,6 @@
+Test: isolated SQLite migration round-trip using the CREATE TABLE, _ensure_column migration declarations, seed INSERT, index creation, and INSERT INTO violations SQL extracted from the current app.py.
+Database: temporary SQLite file only; no user/project database opened or changed.
+Scenario: start with older violations and camera_zones schemas; apply current additive migrations; insert a record containing crossing/confirmation timestamps and frame indices; read those values back; confirm CAM-01 seed is idempotently present.
+Result: PASS
+Read-back: crossing_timestamp_seconds=1.1; confirmation_timestamp_seconds=1.3; crossing_frame_index=11; confirmation_frame_index=13.
+Limit: this isolates SQL/schema behavior and does not execute initialize_evidence_db() through Flask because Flask is unavailable in the container.

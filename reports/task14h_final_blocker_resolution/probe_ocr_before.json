@@ -1,0 +1,139 @@
+[
+  {
+    "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+    "vehicle_type": "car",
+    "plate_w": 63,
+    "plate_h": 23,
+    "sharpness": 834.9,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "TST",
+    "before_conf": 0.44,
+    "before_val": "unverified",
+    "best_crop_meta": {
+      "best_crop_frame_index": 6,
+      "best_crop_score": 6.1775,
+      "best_plate_score": 59.5797,
+      "plate_bbox_in_vehicle_crop": [
+        52,
+        120,
+        107,
+        139
+      ],
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 6
+    }
+  },
+  {
+    "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "vehicle_type": "car",
+    "plate_w": 76,
+    "plate_h": 38,
+    "sharpness": 552.6,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "TE",
+    "before_conf": 0.37,
+    "before_val": "unverified",
+    "best_crop_meta": {
+      "best_crop_frame_index": 64,
+      "best_crop_score": 7.6371,
+      "best_plate_score": 50.574,
+      "plate_bbox_in_vehicle_crop": [
+        40,
+        128,
+        106,
+        158
+      ],
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 6
+    }
+  },
+  {
+    "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+    "vehicle_type": "car",
+    "plate_w": 0,
+    "plate_h": 0,
+    "sharpness": 0.0,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "UNKNOWN",
+    "before_conf": 0.0,
+    "before_val": "no_plate",
+    "best_crop_meta": {
+      "best_crop_frame_index": 55,
+      "best_crop_score": 5.7593,
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 0
+    }
+  },
+  {
+    "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+    "vehicle_type": "car",
+    "plate_w": 67,
+    "plate_h": 28,
+    "sharpness": 744.9,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "3",
+    "before_conf": 0.02,
+    "before_val": "unverified",
+    "best_crop_meta": {
+      "best_crop_frame_index": 25,
+      "best_crop_score": 5.4982,
+      "best_plate_score": 73.2149,
+      "plate_bbox_in_vehicle_crop": [
+        61,
+        138,
+        120,
+        160
+      ],
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 6
+    }
+  },
+  {
+    "video": "1795532625428_213613169602811173_4786259612591525823.mp4",
+    "vehicle_type": "car",
+    "plate_w": 49,
+    "plate_h": 36,
+    "sharpness": 877.8,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "AL",
+    "before_conf": 0.13,
+    "before_val": "unverified",
+    "best_crop_meta": {
+      "best_crop_frame_index": 8,
+      "best_crop_score": 5.7654,
+      "best_plate_score": 77.9457,
+      "plate_bbox_in_vehicle_crop": [
+        74,
+        127,
+        117,
+        155
+      ],
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 6
+    }
+  },
+  {
+    "video": "cctv_6s_h264.mp4",
+    "vehicle_type": "motorcycle",
+    "plate_w": 10,
+    "plate_h": 9,
+    "sharpness": 1589.5,
+    "before_plate": "UNKNOWN",
+    "before_raw_ocr": "UNKNOWN",
+    "before_conf": 0.0,
+    "before_val": "unverified",
+    "best_crop_meta": {
+      "best_crop_frame_index": 24,
+      "best_crop_score": 2.2052,
+      "best_plate_score": 6.2656,
+      "plate_bbox_in_vehicle_crop": [
+        52,
+        109,
+        58,
+        114
+      ],
+      "evaluated_vehicle_crops": 6,
+      "detected_plate_crops": 1
+    }
+  }
+]

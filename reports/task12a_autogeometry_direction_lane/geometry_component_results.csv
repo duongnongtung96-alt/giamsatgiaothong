@@ -1,0 +1,25 @@
+video,component,before_status,before_confidence,after_status,after_confidence,delta_note,assessment
+cctv_6s_h264.mp4,vehicle_detection_roi,validated,1.0,validated,1.0,unchanged,PASS
+cctv_6s_h264.mp4,signal_roi,estimated,0.922,estimated,0.922,unchanged (out of Task 12A scope),PASS
+cctv_6s_h264.mp4,lane_roi,unknown,0.0,unknown,0.0,honest fail-closed on sparse stopped scene,PASS
+cctv_6s_h264.mp4,allowed_direction,candidate,0.0,candidate,0.0,honest fail-closed (max 2 tracks/corridor),PASS
+cctv_6s_h264.mp4,direction_vector,none,0.0,none,0.0,correctly None (no fabricated vector),PASS
+cctv_6s_h264.mp4,stop_line,candidate,0.68,candidate,0.68,unchanged (out of Task 12A scope),PARTIAL
+giao_thong_nga_tu.mp4,vehicle_detection_roi,validated,0.996,validated,0.996,unchanged,PASS
+giao_thong_nga_tu.mp4,signal_roi,estimated,0.916,estimated,0.916,unchanged (out of Task 12A scope),PASS
+giao_thong_nga_tu.mp4,lane_roi,unknown,0.0,unknown,0.0,honest fail-closed on red-light stopped scene,PASS
+giao_thong_nga_tu.mp4,allowed_direction,candidate,0.0,candidate,0.0,honest fail-closed (max 2 tracks/corridor),PASS
+giao_thong_nga_tu.mp4,direction_vector,none,0.0,none,0.0,correctly None (no fabricated vector),PASS
+giao_thong_nga_tu.mp4,stop_line,candidate,0.68,candidate,0.68,unchanged (out of Task 12A scope),PARTIAL
+Download.mp4,vehicle_detection_roi,validated,1.0,validated,1.0,unchanged,PASS
+Download.mp4,signal_roi,candidate,0.563,candidate,0.563,unchanged (out of Task 12A scope),PARTIAL
+Download.mp4,lane_roi,validated,0.795,validated,0.981,consolidated from 6+5+5+2+1 to 15+1 perspective trapezoid [219 175 496 175 585 576 170 576],PASS
+Download.mp4,allowed_direction,candidate,0.841,validated,0.955,primary up corridor validated (n=15 ag=0.872); crossing left corridor preserved (n=8 role=crossing),PASS
+Download.mp4,direction_vector,candidate_vector,0.94,validated_vector,0.98,clean upward arrow [310 320 309 219] plus crossing arrow [281 183 172 165],PASS
+Download.mp4,stop_line,unknown,0.0,unknown,0.0,unchanged (zebra crossing correctly rejected; out of Task 12A scope),PARTIAL
+test_traffic.mp4,vehicle_detection_roi,validated,0.998,validated,0.998,unchanged,PASS
+test_traffic.mp4,signal_roi,unknown,0.0,unknown,0.0,unchanged (no traffic light visible),PASS
+test_traffic.mp4,lane_roi,unknown,0.0,unknown,0.0,honest fail-closed on chaotic opposing traffic,PASS
+test_traffic.mp4,allowed_direction,candidate,0.0,candidate,0.0,honest fail-closed (left=4 vs right=4 opp=4 ag=0.40),PASS
+test_traffic.mp4,direction_vector,none,0.0,none,0.0,correctly None (opposing conflict blocks vector),PASS
+test_traffic.mp4,stop_line,unknown,0.0,unknown,0.0,unchanged (out of Task 12A scope),PASS

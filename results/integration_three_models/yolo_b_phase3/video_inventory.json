@@ -1,0 +1,24 @@
+[
+  {
+    "path": "datasets\\test_videos\\test_traffic.mp4",
+    "opened": true,
+    "fps": 59.94005994005994,
+    "frames": 497,
+    "width": 3840,
+    "height": 2160,
+    "duration_s": 8.291616666666666,
+    "sha256": "f39e680d67f381fc8c094c1e3f4cbc30ad6406c4065705d24f8de6708aff852e",
+    "bytes": 36098665
+  },
+  {
+    "path": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+    "opened": true,
+    "fps": 16.0,
+    "frames": 281,
+    "width": 768,
+    "height": 576,
+    "duration_s": 17.5625,
+    "sha256": "05862fff9b5940b2b3f659f8850243a06603baa52dae6f030491797d5c1dacd8",
+    "bytes": 1213556
+  }
+]

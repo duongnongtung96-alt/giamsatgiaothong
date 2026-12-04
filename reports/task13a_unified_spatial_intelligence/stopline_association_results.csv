@@ -1,0 +1,9 @@
+video,stop_line_id,detection_method,line_classification,crosswalk_likelihood,position_relative_to_corridor,frame_support,geometry_status,stop_line_ready_gate
+cctv_6s_h264.mp4,stopline_01,opencv_hough,stop_line,0.0,unlinked_no_corridor,10,candidate,False
+cctv_6s_h264.mp4,stopline_02,yoloD,shadow_or_texture_noise,0.0,unlinked_no_corridor,3,rejected,False
+giao_thong_nga_tu.mp4,stopline_01,opencv_hough,stop_line,0.0,unlinked_no_corridor,24,candidate,False
+giao_thong_nga_tu.mp4,stopline_02,yoloD,shadow_or_texture_noise,0.0,unlinked_no_corridor,4,rejected,False
+Download.mp4,stopline_01,opencv_hough,stop_line,0.0,partial_corridor_overlap,14,candidate,False
+Download.mp4,stopline_02,opencv_hough,road_edge,0.0,outside_corridor,13,rejected,False
+Download.mp4,stopline_03,yoloD,road_edge,0.0,outside_corridor,12,rejected,False
+test_traffic.mp4,stopline_01,yoloD,road_edge,0.0,unlinked_no_corridor,3,rejected,False

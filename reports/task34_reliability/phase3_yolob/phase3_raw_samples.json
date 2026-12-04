@@ -1,0 +1,497 @@
+{
+  "1795532625388_213613169602811173_4786259612591525823.mp4": {
+    "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+    "width": 1280,
+    "height": 720,
+    "frames": 119,
+    "fps": 27.4,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.365,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.319,
+            "bbox": [
+              1085,
+              211,
+              1105,
+              277
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 59,
+        "timestamp": 2.153,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.383,
+            "bbox": [
+              1083,
+              212,
+              1105,
+              276
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 104,
+        "timestamp": 3.796,
+        "raw_yolob": [
+          {
+            "class_id": 2,
+            "class_name": "yellow",
+            "conf": 0.361,
+            "bbox": [
+              642,
+              527,
+              721,
+              669
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.333,
+            "bbox": [
+              1084,
+              212,
+              1105,
+              277
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1795532625398_213613169602811173_4786259612591525823.mp4": {
+    "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "width": 1280,
+    "height": 720,
+    "frames": 146,
+    "fps": 27.67,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.361,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.364,
+            "bbox": [
+              1057,
+              223,
+              1083,
+              285
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.257,
+            "bbox": [
+              605,
+              46,
+              632,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 73,
+        "timestamp": 2.638,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.358,
+            "bbox": [
+              1054,
+              223,
+              1082,
+              286
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.271,
+            "bbox": [
+              1053,
+              236,
+              1086,
+              332
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 131,
+        "timestamp": 4.735,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.371,
+            "bbox": [
+              1056,
+              221,
+              1082,
+              286
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1795532625410_213613169602811173_4786259612591525823.mp4": {
+    "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+    "width": 1280,
+    "height": 720,
+    "frames": 133,
+    "fps": 28.5,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.351,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.358,
+            "bbox": [
+              932,
+              197,
+              962,
+              268
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 66,
+        "timestamp": 2.316,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.32,
+            "bbox": [
+              710,
+              16,
+              740,
+              47
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.318,
+            "bbox": [
+              931,
+              196,
+              963,
+              270
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 118,
+        "timestamp": 4.14,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.275,
+            "bbox": [
+              710,
+              16,
+              740,
+              46
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1795532625420_213613169602811173_4786259612591525823.mp4": {
+    "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+    "width": 1280,
+    "height": 720,
+    "frames": 131,
+    "fps": 26.94,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.371,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.344,
+            "bbox": [
+              615,
+              50,
+              641,
+              114
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.326,
+            "bbox": [
+              1048,
+              240,
+              1084,
+              334
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 65,
+        "timestamp": 2.413,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.364,
+            "bbox": [
+              1054,
+              225,
+              1079,
+              281
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.359,
+            "bbox": [
+              1049,
+              228,
+              1083,
+              333
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.279,
+            "bbox": [
+              615,
+              54,
+              639,
+              97
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 116,
+        "timestamp": 4.306,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.367,
+            "bbox": [
+              1053,
+              224,
+              1078,
+              280
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1795532625428_213613169602811173_4786259612591525823 - Copy.mp4": {
+    "video": "1795532625428_213613169602811173_4786259612591525823 - Copy.mp4",
+    "width": 1280,
+    "height": 720,
+    "frames": 104,
+    "fps": 27.17,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.368,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.612,
+            "bbox": [
+              579,
+              0,
+              611,
+              89
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 52,
+        "timestamp": 1.914,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.599,
+            "bbox": [
+              579,
+              0,
+              612,
+              86
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 89,
+        "timestamp": 3.276,
+        "raw_yolob": [
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.613,
+            "bbox": [
+              579,
+              0,
+              611,
+              79
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Clip-12H-019.21-Vuot.mp4": {
+    "video": "Clip-12H-019.21-Vuot.mp4",
+    "width": 1572,
+    "height": 1080,
+    "frames": 358,
+    "fps": 29.88,
+    "samples": [
+      {
+        "frame_index": 10,
+        "timestamp": 0.335,
+        "raw_yolob": [
+          {
+            "class_id": 2,
+            "class_name": "yellow",
+            "conf": 0.728,
+            "bbox": [
+              1020,
+              0,
+              1054,
+              52
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "yellow",
+            "conf": 0.566,
+            "bbox": [
+              1218,
+              248,
+              1265,
+              338
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "red",
+            "conf": 0.337,
+            "bbox": [
+              980,
+              141,
+              1001,
+              216
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 140,
+        "timestamp": 4.685,
+        "raw_yolob": [
+          {
+            "class_id": 0,
+            "class_name": "green",
+            "conf": 0.472,
+            "bbox": [
+              1197,
+              243,
+              1275,
+              405
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 185,
+        "timestamp": 6.191,
+        "raw_yolob": []
+      }
+    ]
+  },
+  "Download.mp4": {
+    "video": "Download.mp4",
+    "width": 768,
+    "height": 576,
+    "frames": 452,
+    "fps": 29.93,
+    "samples": [
+      {
+        "frame_index": 20,
+        "timestamp": 0.668,
+        "raw_yolob": [
+          {
+            "class_id": 0,
+            "class_name": "green",
+            "conf": 0.593,
+            "bbox": [
+              316,
+              210,
+              335,
+              249
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 180,
+        "timestamp": 6.013,
+        "raw_yolob": []
+      },
+      {
+        "frame_index": 360,
+        "timestamp": 12.027,
+        "raw_yolob": [
+          {
+            "class_id": 0,
+            "class_name": "green",
+            "conf": 0.338,
+            "bbox": [
+              248,
+              419,
+              265,
+              443
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+endpoint,method,caller_role,query_or_payload,http_status,security_and_data_check,status
+/api/admin/violations,GET,Guest / Customer,none,403,Blocked at backend; 0 internal records exposed,PASS
+/api/admin/violations/<id>,GET,Guest / Customer,none,403,Blocked at backend,PASS
+/api/admin/violations/<id>/evidence,GET,Guest / Customer,none,403,Blocked at backend,PASS
+/api/admin/violations/reconcile,POST,Guest / Customer,cleanup_tmp_files=true,403,Blocked at backend,PASS
+/api/admin/violations/<id>/review,POST,Guest / Customer,status=verified,403,Blocked at backend,PASS
+/api/admin/violations/<id>,DELETE,Guest / Customer,none,403,Blocked at backend,PASS
+/api/violations,GET,Guest / Customer,public list,200,Pending & ai_detected hidden; internal paths redacted (None),PASS
+/api/violations/search,GET,Guest / Customer,plate=51A-175.56 (after verified),200,Verified record visible; evidence_path & source_path remain None,PASS
+/api/admin/violations,GET,Admin,camera_id=CAM-A&include_demo=0,200,Returns only CAM-A records; no OS absolute paths leaked,PASS
+/api/admin/violations,GET,Admin,plate=UNKNOWN&include_demo=0,200,Returns only UNKNOWN plate records cleanly,PASS
+/api/admin/violations,GET,Admin,start_time=...&end_time=...,200,Exact ISO time-range filtering verified,PASS
+/api/admin/violations,GET,Admin,status=ai_detected&include_demo=0,200,Exact status filtering verified,PASS
+/api/admin/violations/<id>,GET,Admin,detail by ID,200,Full metadata + live OpenCV evidence_check; no OS paths/secrets,PASS
+/api/admin/violations/<id>/evidence,GET,Admin,evidence metadata & check,200,Live OpenCV readability + dimensions + byte size returned,PASS
+/api/admin/violations/reconcile,POST,Admin,cleanup_tmp_files=true,200,Flags missing_evidence & cleans stale .tmp files safely,PASS
+/api/admin/violations/<id>/review,POST,Admin,verified / processed / missing-evidence block,200 / 400,Allows valid transitions; blocks verifying missing evidence (400),PASS

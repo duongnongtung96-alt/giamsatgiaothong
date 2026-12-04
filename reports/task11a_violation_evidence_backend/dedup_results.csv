@@ -1,0 +1,8 @@
+case_id,scenario,plate,dedup_mechanism,submissions,db_rows_created,status
+D01,Same event resent in same session,UNKNOWN,vehicle_journey_id,2,1,PASS
+D02,Camera reconnect (new session_id) resending same event,UNKNOWN,event_dedup_key (cross-session),2,1,PASS
+D03,Retry after transient DB failure (OperationalError -> retry),UNKNOWN,compensation + event_dedup_key,2 (1 fail + 1 ok),1,PASS
+D04,4 concurrent threads submitting identical event simultaneously,UNKNOWN,RLock + BEGIN IMMEDIATE + dedup,4,1 (3 duplicates),PASS
+D05,Two different cameras (CAM-A vs CAM-B) with same track_id & timestamp,UNKNOWN,camera_id scoped dedup key,2 (1 per camera),2 (1 CAM-A + 1 CAM-B),PASS
+D06,Real video cctv_6s_h264.mp4 re-run twice with different session_ids,UNKNOWN,event_dedup_key (cross-session re-run),2 full runs,1 (run1=1; run2=0 new),PASS
+D07,ViolationEngine crossing across 4 consecutive frames of same track,UNKNOWN,ViolationEngine single trigger + service dedup,4 frames,1,PASS

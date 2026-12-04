@@ -1,0 +1,256 @@
+{
+  "elapsed_s": 90.6,
+  "multi_aspect_f160": {
+    "multi_aspect": true,
+    "circular": "red",
+    "right_arrow": "green",
+    "left_arrow": "off",
+    "arrow_direction": "right",
+    "movement_signals": {
+      "straight": "red",
+      "right_turn": "green"
+    },
+    "red_zone_lit": true,
+    "yellow_zone_lit": false,
+    "green_zone_lit": true
+  },
+  "output_video_exists": true,
+  "output_video_mb": 2.82,
+  "violation_count": 1,
+  "stats_keys": [
+    "crossing_gate",
+    "decoded_frame_count",
+    "detection_counts",
+    "detection_filter",
+    "fps",
+    "geometry_decision",
+    "geometry_review",
+    "height",
+    "inference_frame_count",
+    "lane_direction_filter",
+    "last_frame_metadata",
+    "media_analysis_context",
+    "models",
+    "ocr_results",
+    "output_frame_count",
+    "output_video",
+    "persisted_event_count",
+    "persisted_events",
+    "processing_fps",
+    "recognition_results",
+    "session_id",
+    "signal_intervals",
+    "signal_roi",
+    "signal_state_counts",
+    "source_duration_seconds",
+    "source_frame_count",
+    "source_mode",
+    "spatial_model",
+    "stop_line_configured",
+    "timings",
+    "total_frames",
+    "total_seconds",
+    "tracking_counts",
+    "tracking_frame_count",
+    "transcode_seconds",
+    "vehicle_detection_roi",
+    "violation_events",
+    "width"
+  ],
+  "violation_summary": null,
+  "signal_state_counts": {
+    "unknown": 2,
+    "yellow": 28,
+    "red": 328
+  },
+  "crossing_gate": {
+    "gates": [
+      {
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "direction": "up",
+        "stop_line": [
+          610,
+          588,
+          1025,
+          588
+        ],
+        "pre_depth_px": 302,
+        "post_depth_px": 238,
+        "rejections": []
+      }
+    ],
+    "candidates": [
+      {
+        "track_id": 2,
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "direction": "up",
+        "crossing_frame_index": 8,
+        "crossing_timestamp": 0.26605060581308054,
+        "previous_contact": [
+          805.2,
+          590.1
+        ],
+        "current_contact": [
+          805.1,
+          587.9
+        ],
+        "previous_signed_distance": -2.14,
+        "current_signed_distance": 0.11,
+        "pre_observations": 8,
+        "signal_state_at_crossing": "yellow",
+        "signal_window_states": [
+          "yellow",
+          "yellow",
+          "yellow"
+        ],
+        "classification": "crossing_yellow",
+        "segment_param": 0.47,
+        "before_frame_index": 7,
+        "after_frame_index": 9,
+        "after_timestamp": 0.3011674776536313,
+        "after_contact": [
+          805.5,
+          587.9
+        ],
+        "after_signed_distance": 0.15
+      },
+      {
+        "track_id": 5,
+        "corridor_id": "corridor_up_01",
+        "stop_line_id": "stopline_confirmed_01",
+        "direction": "up",
+        "crossing_frame_index": 179,
+        "crossing_timestamp": 5.9648756462969965,
+        "previous_contact": [
+          841.8,
+          589.1
+        ],
+        "current_contact": [
+          841.4,
+          584.7
+        ],
+        "previous_signed_distance": -1.11,
+        "current_signed_distance": 3.29,
+        "pre_observations": 42,
+        "signal_state_at_crossing": "red",
+        "signal_window_states": [
+          "red",
+          "red",
+          "red"
+        ],
+        "classification": "crossing_red",
+        "segment_param": 0.557,
+        "before_frame_index": 178,
+        "after_frame_index": 180,
+        "after_timestamp": 6.0233495530726255,
+        "after_contact": [
+          841.3,
+          578.4
+        ],
+        "after_signed_distance": 9.56
+      }
+    ],
+    "suppressed_by_gate": [],
+    "excluded_non_motor": []
+  },
+  "tracking_counts": {
+    "vehicle_detections_total": 242,
+    "unique_track_ids": 2,
+    "candidate_track_entities": 2,
+    "estimated_unique_vehicles": 2,
+    "unconfirmed_short_track_entities": 0,
+    "max_active_track_ids": 1,
+    "reappeared_track_ids": 1,
+    "possible_id_reuse_after_gap": 0,
+    "id_switch_merges": 0,
+    "track_lifetimes": {
+      "2": {
+        "first_frame": 0,
+        "last_frame": 95,
+        "detections": 96,
+        "class_name": "car"
+      },
+      "5": {
+        "first_frame": 137,
+        "last_frame": 284,
+        "detections": 146,
+        "class_name": "car"
+      }
+    }
+  },
+  "stop_line_configured": true,
+  "geometry_decision": {
+    "decision_state": "ADMIN_CONFIRMED",
+    "geometry_confirmed": true,
+    "confirmation_source": "admin_upload_confirmation",
+    "is_violation_ready": true,
+    "signal_roi_confirmed": true,
+    "detection_roi_enforced": true,
+    "lane_roi_enforced": true,
+    "stop_line_ready": true,
+    "direction_ready": true,
+    "component_statuses": {
+      "vehicle_detection_roi": "confirmed",
+      "signal_roi": "confirmed",
+      "lane_roi": "confirmed",
+      "allowed_direction": "confirmed",
+      "stop_line": "confirmed"
+    },
+    "blocking_reasons": []
+  },
+  "events": [
+    {
+      "track_id": 5,
+      "vehicle_type": "car",
+      "plate": "12H-019.21",
+      "crossing_timestamp_seconds": 5.9648756462969965,
+      "signal_state": "red",
+      "ocr_details": {
+        "raw_ocr": "12H-019 21",
+        "normalized_ocr": "12H-019.21",
+        "ocr_confidence": 0.72,
+        "validation_status": "format_valid",
+        "agreement_count": 1,
+        "ocr_reason": "multiframe_temporal_median_ocr",
+        "plate_classification": "CURRENT_STANDARD",
+        "plate_reason_code": "valid_current_car_5digit",
+        "plate_format_family": "car_5digit",
+        "province_code": "12",
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 1,
+        "early_exit": false,
+        "deskew_angle": 3.58,
+        "input_dimensions": [
+          87,
+          40
+        ],
+        "ocr_elapsed_ms": 4288.9,
+        "multi_frame_agreement": 4,
+        "evaluated_plate_crops": 8
+      },
+      "has_original": true,
+      "has_annotated": true,
+      "has_vehicle_crop": true,
+      "has_plate_crop": true,
+      "plate_crop_path": "evidence\\a2422d39ca8f4fcb9aaf0220af6db5ca\\CAM-DEMO-12H01921_journey_2_frame_180_c501931b_plate.jpg"
+    }
+  ],
+  "sqlite_rows": [
+    {
+      "id": 1,
+      "plate": "12H-019.21",
+      "vehicle_type": "car",
+      "camera_id": "CAM-DEMO-12H01921",
+      "status": "pending",
+      "evidence_path": "evidence\\a2422d39ca8f4fcb9aaf0220af6db5ca\\CAM-DEMO-12H01921_journey_2_frame_180_c501931b.jpg",
+      "vehicle_crop_path": "evidence\\a2422d39ca8f4fcb9aaf0220af6db5ca\\CAM-DEMO-12H01921_journey_2_frame_180_c501931b_vehicle.jpg",
+      "plate_crop_path": "evidence\\a2422d39ca8f4fcb9aaf0220af6db5ca\\CAM-DEMO-12H01921_journey_2_frame_180_c501931b_plate.jpg"
+    }
+  ]
+}

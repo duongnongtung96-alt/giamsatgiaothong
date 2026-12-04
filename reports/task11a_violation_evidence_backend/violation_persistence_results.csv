@@ -1,0 +1,8 @@
+case_id,scenario,camera_id,plate_input,stored_plate,status_stored,db_rows_created,evidence_opencv_verified,status
+P01,Create valid violation record with full evidence,CAM-A,51A-175.56,51A-175.56,pending,1,True (320x240 / 120x90 / 80x32),PASS
+P02,Create violation record with unreadable/UNKNOWN OCR,CAM-A,???garbage???,UNKNOWN,pending,1,True (evidence + vehicle; plate=None),PASS
+P03,Create ai_detected status & transition pending->verified->processed,CAM-A/CAM-B,51A-175.56 / UNKNOWN,51A-175.56 / UNKNOWN,verified -> processed,2,True,PASS
+P04,Retrieve persisted records after simulated restart (fresh DB read),CAM-A,51A-175.56,51A-175.56,pending,1 (persisted on disk),True,PASS
+P05,Real ViolationEngine crossing -> ViolationRecordService -> SQLite -> API,CAM-INTEG,UNKNOWN,UNKNOWN,pending,1,True,PASS
+P06,Real video cctv_6s_h264.mp4 Admin-confirmed E2E on temp DB,CAM-CCTV,OCR(tiny crop),UNKNOWN,pending,1,True (evidence+vehicle+plate all OpenCV ok),PASS
+P07,Real video cctv_6s_h264.mp4 & giao_thong_nga_tu.mp4 unconfirmed,CAM-CCTV/CAM-GT,N/A,N/A,N/A,0 (no false positives),N/A,PASS

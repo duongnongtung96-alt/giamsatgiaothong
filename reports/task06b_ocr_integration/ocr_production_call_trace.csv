@@ -1,0 +1,17 @@
+﻿call_seq,phase,source_media,caller_fn,track_id,journey_id,crop_w,crop_h,tiny_gated,tesseract_calls,whitelist_seen,raw_ocr,ocr_confidence,normalized_ocr,validation_status,ocr_reason,early_exit,elapsed_ms
+1,video_e2e,cctv_6s_h264.mp4,resolve_violation_plate_from_crops,5,1,10,9,True,0,N/A_TINY_GATED,UNKNOWN,0.0,UNKNOWN,unverified,plate_crop_too_small,False,0.0
+2,analysis_mode_check,test_traffic_f12,"process_traffic_frame(analysis_mode=True,run_ocr=True)",,,138,95,False,18,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,11-E1 ZBL5L,0.12,UNKNOWN,unverified,invalid_vn_plate_format,False,2337.44
+3,analysis_mode_check,nga_tu_f10,"process_traffic_frame(analysis_mode=True,run_ocr=True)",,,48,42,False,2,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,59-K2 894.26,0.805,59K2-894.26,format_valid,ok,True,323.26
+4,analysis_mode_check,nga_tu_f10,"process_traffic_frame(analysis_mode=True,run_ocr=True)",,,18,19,True,0,N/A_TINY_GATED,UNKNOWN,0.0,UNKNOWN,unverified,plate_crop_too_small,False,0.0
+5,production_resolve_violation,S035,resolve_violation_plate_from_crops,101,201,772,268,False,7,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20A-159.46,0.7,20A-159.46,format_valid,ok,True,1051.3
+6,production_ocr_plate_details,S035,ocr_plate_details,101,201,822,322,False,6,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20A-155.46,0.73,20A-155.46,format_valid,ok,True,853.6
+7,production_resolve_violation,S037,resolve_violation_plate_from_crops,102,202,170,61,False,14,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,51A-175.56,0.89,51A-175.56,format_valid,ok,True,2144.58
+8,production_ocr_plate_details,S037,ocr_plate_details,102,202,183,71,False,9,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,51A-175.56,0.75,51A-175.56,format_valid,ok,True,1277.08
+9,production_resolve_violation,S014,resolve_violation_plate_from_crops,103,203,83,57,False,15,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,59-X3 080.50,0.29,UNKNOWN,unverified,below_confidence_threshold,False,1870.97
+10,production_ocr_plate_details,S014,ocr_plate_details,103,203,88,65,False,4,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,59-X3 08050,0.805,59X3-080.50,format_valid,ok,True,509.04
+11,production_resolve_violation,S034,resolve_violation_plate_from_crops,104,204,313,248,False,15,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20-B1 267.39,0.745,20B1-267.39,format_valid,ok,True,1959.06
+12,production_ocr_plate_details,S034,ocr_plate_details,104,204,340,297,False,15,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20-B1. 267.35,0.65,20B1-267.35,format_valid,ok,False,2576.68
+13,production_resolve_violation,S036,resolve_violation_plate_from_crops,105,205,323,265,False,15,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20-4 25.5,0.825,UNKNOWN,unverified,invalid_vn_plate_format,False,2550.18
+14,production_ocr_plate_details,S036,ocr_plate_details,105,205,351,317,False,15,ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,20-4 25.5,0.885,UNKNOWN,unverified,invalid_vn_plate_format,False,1881.55
+15,production_resolve_violation,S001,resolve_violation_plate_from_crops,106,206,10,9,True,0,N/A_TINY_GATED,UNKNOWN,0.0,UNKNOWN,unverified,plate_crop_too_small,False,0.0
+16,production_ocr_plate_details,S001,ocr_plate_details,106,206,11,9,True,0,N/A_TINY_GATED,UNKNOWN,0.0,UNKNOWN,unverified,plate_crop_too_small,False,0.0

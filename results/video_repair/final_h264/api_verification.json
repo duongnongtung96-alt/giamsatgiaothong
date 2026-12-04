@@ -1,0 +1,1597 @@
+{
+  "source": "results\\video_repair\\inputs\\cctv_6s_h264.mp4",
+  "source_sha256": "bcc1991e22542f2b15a1875ae364ba149ec2e4b93544d5da72bc194952ef39f1",
+  "upload_status": 200,
+  "upload_response": {
+    "job_id": "fce04be93e6f48a1b17629ae3cca9587",
+    "mode": "analysis",
+    "status": "queued"
+  },
+  "job": {
+    "download_url": "/results/47d7b1eaca1a4f22b5b52b94528a6744_real_traffic_8s_result.mp4?download=1",
+    "message": "Xử lý video hoàn tất.",
+    "mode": "analysis",
+    "progress": 100,
+    "result_url": "/results/47d7b1eaca1a4f22b5b52b94528a6744_real_traffic_8s_result.mp4",
+    "source_url": "/uploads/47d7b1eaca1a4f22b5b52b94528a6744_real_traffic_8s.mp4",
+    "stats": {
+      "detection_counts": {
+        "plate": 223,
+        "signal": 0,
+        "vehicle": 304
+      },
+      "fps": 16.0,
+      "height": 576,
+      "last_frame_metadata": {
+        "detections": [
+          {
+            "bbox": [
+              324.91412353515625,
+              49.72698211669922,
+              349.9213562011719,
+              74.53551483154297
+            ],
+            "class_id": 1,
+            "class_name": "car",
+            "confidence": 0.8661583662033081,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 95,
+            "model_type": "vehicle_detector",
+            "raw_class_name": "car",
+            "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+            "timestamp": 5.9375,
+            "track_id": 1
+          },
+          {
+            "bbox": [
+              340.43304443359375,
+              35.43553161621094,
+              366.3676452636719,
+              66.93340301513672
+            ],
+            "class_id": 1,
+            "class_name": "car",
+            "confidence": 0.7746360301971436,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 95,
+            "model_type": "vehicle_detector",
+            "raw_class_name": "car",
+            "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+            "timestamp": 5.9375,
+            "track_id": 3
+          },
+          {
+            "bbox": [
+              483.9925842285156,
+              118.46696472167969,
+              502.0082092285156,
+              160.4454345703125
+            ],
+            "class_id": 2,
+            "class_name": "motorcycle",
+            "confidence": 0.7561636567115784,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 95,
+            "model_type": "vehicle_detector",
+            "raw_class_name": "motorbike",
+            "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+            "timestamp": 5.9375,
+            "track_id": 10
+          },
+          {
+            "bbox": [
+              135.37539672851562,
+              143.90023803710938,
+              163.92965698242188,
+              192.93048095703125
+            ],
+            "class_id": 2,
+            "class_name": "motorcycle",
+            "confidence": 0.9149121642112732,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 95,
+            "model_type": "vehicle_detector",
+            "raw_class_name": "motorbike",
+            "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+            "timestamp": 5.9375,
+            "track_id": 12
+          },
+          {
+            "bbox": [
+              677.4364624023438,
+              134.08389282226562,
+              696.1730346679688,
+              152.4054718017578
+            ],
+            "class_id": 0,
+            "class_name": "license_plate",
+            "confidence": 0.2803650200366974,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 95,
+            "model_type": "plate_detector",
+            "raw_class_name": "license_plate",
+            "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+            "timestamp": 5.9375,
+            "track_id": null
+          }
+        ],
+        "plate_detections": 1,
+        "raw_signal_state": "unknown",
+        "signal_detections": 0,
+        "signal_state": "unknown",
+        "vehicle_detections": 4
+      },
+      "models": {
+        "device": "cpu",
+        "mode": "three_models",
+        "ocr": "Tesseract",
+        "roles": {
+          "plate_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+            "classes": [
+              "license_plate"
+            ]
+          },
+          "traffic_light_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+            "classes": [
+              "do",
+              "unknown",
+              "vang",
+              "xanh"
+            ]
+          },
+          "vehicle_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+            "classes": [
+              "bus",
+              "car",
+              "motorbike",
+              "truck"
+            ]
+          }
+        }
+      },
+      "ocr_results": [
+        {
+          "agreement_count": 2,
+          "best_frame_index": 80,
+          "best_plate_crop_path": "recognition_debug\\fce04be93e6f48a1b17629ae3cca9587\\track_1_frame_80_plate.jpg",
+          "best_source_timestamp_seconds": 5.0,
+          "detection_status": "plate_detected_associated",
+          "frame_count": 96,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.107,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            323.83,
+            56.35,
+            348.58,
+            72.3
+          ],
+          "plate_detection_confidence": 0.346,
+          "raw_ocr": "4 7 S",
+          "raw_ocr_samples": [
+            "J",
+            "EP",
+            "4 7 S"
+          ],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 5.0,
+          "track_id": 1,
+          "tracking_status": "tracked",
+          "validation_status": "unverified",
+          "vehicle_bbox": [
+            324.58,
+            49.37,
+            350.34,
+            74.72
+          ],
+          "vehicle_detection_confidence": 0.868,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 0,
+          "best_source_timestamp_seconds": 0.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 32,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 0.0,
+          "track_id": 2,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            268.15,
+            60.27,
+            278.78,
+            93.41
+          ],
+          "vehicle_detection_confidence": 0.712,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 0,
+          "best_source_timestamp_seconds": 0.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 91,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 0.0,
+          "track_id": 3,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            368.03,
+            21.35,
+            387.78,
+            45.51
+          ],
+          "vehicle_detection_confidence": 0.443,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 19,
+          "best_source_timestamp_seconds": 1.1875,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 6,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 1.1875,
+          "track_id": 4,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            460.21,
+            484.89,
+            546.24,
+            575.87
+          ],
+          "vehicle_detection_confidence": 0.734,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 32,
+          "best_source_timestamp_seconds": 2.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 1,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.0,
+          "track_id": 5,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            479.45,
+            340.96,
+            524.7,
+            477.82
+          ],
+          "vehicle_detection_confidence": 0.68,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 40,
+          "best_source_timestamp_seconds": 2.5,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 18,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.5,
+          "track_id": 9,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            112.0,
+            98.56,
+            130.77,
+            131.03
+          ],
+          "vehicle_detection_confidence": 0.765,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 45,
+          "best_source_timestamp_seconds": 2.8125,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 40,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.8125,
+          "track_id": 10,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            488.9,
+            262.35,
+            527.99,
+            355.1
+          ],
+          "vehicle_detection_confidence": 0.385,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 77,
+          "best_source_timestamp_seconds": 4.8125,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 19,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 4.8125,
+          "track_id": 12,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            0.15,
+            179.29,
+            13.35,
+            231.35
+          ],
+          "vehicle_detection_confidence": 0.442,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 83,
+          "best_source_timestamp_seconds": 5.1875,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 1,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 5.1875,
+          "track_id": 13,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            334.98,
+            43.07,
+            355.8,
+            69.75
+          ],
+          "vehicle_detection_confidence": 0.386,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 2,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 0,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.32,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.35,
+            134.51,
+            696.21,
+            152.3
+          ],
+          "plate_detection_confidence": 0.295,
+          "raw_ocr": "2B",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 0.0,
+          "timestamp": 0.0,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "unverified",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 11,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            690.85,
+            266.52,
+            718.81,
+            284.25
+          ],
+          "plate_detection_confidence": 0.257,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 0.6875,
+          "timestamp": 0.6875,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 23,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            678.18,
+            514.05,
+            700.18,
+            532.56
+          ],
+          "plate_detection_confidence": 0.29,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.4375,
+          "timestamp": 1.4375,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 26,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            692.68,
+            499.15,
+            721.45,
+            527.28
+          ],
+          "plate_detection_confidence": 0.32,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.625,
+          "timestamp": 1.625,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 29,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.49,
+            104.84,
+            697.08,
+            124.12
+          ],
+          "plate_detection_confidence": 0.341,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.8125,
+          "timestamp": 1.8125,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 33,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            160.66,
+            107.87,
+            185.2,
+            125.25
+          ],
+          "plate_detection_confidence": 0.334,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 2.0625,
+          "timestamp": 2.0625,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 38,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            166.13,
+            108.82,
+            185.45,
+            126.08
+          ],
+          "plate_detection_confidence": 0.254,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 2.375,
+          "timestamp": 2.375,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 60,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.59,
+            105.01,
+            696.68,
+            124.35
+          ],
+          "plate_detection_confidence": 0.298,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 3.75,
+          "timestamp": 3.75,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        }
+      ],
+      "output_video": {
+        "codec": "h264",
+        "fps": 16.0,
+        "frames": 96,
+        "height": 576,
+        "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\final_h264\\outputs\\47d7b1eaca1a4f22b5b52b94528a6744_real_traffic_8s_result.mp4",
+        "readable": true,
+        "transcoded": true,
+        "web_ready": true,
+        "width": 768
+      },
+      "persisted_event_count": 0,
+      "persisted_events": false,
+      "processing_fps": 1.18,
+      "recognition_results": [
+        {
+          "agreement_count": 2,
+          "best_frame_index": 80,
+          "best_plate_crop_path": "recognition_debug\\fce04be93e6f48a1b17629ae3cca9587\\track_1_frame_80_plate.jpg",
+          "best_source_timestamp_seconds": 5.0,
+          "detection_status": "plate_detected_associated",
+          "frame_count": 96,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.107,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            323.83,
+            56.35,
+            348.58,
+            72.3
+          ],
+          "plate_detection_confidence": 0.346,
+          "raw_ocr": "4 7 S",
+          "raw_ocr_samples": [
+            "J",
+            "EP",
+            "4 7 S"
+          ],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 5.0,
+          "track_id": 1,
+          "tracking_status": "tracked",
+          "validation_status": "unverified",
+          "vehicle_bbox": [
+            324.58,
+            49.37,
+            350.34,
+            74.72
+          ],
+          "vehicle_detection_confidence": 0.868,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 0,
+          "best_source_timestamp_seconds": 0.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 32,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 0.0,
+          "track_id": 2,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            268.15,
+            60.27,
+            278.78,
+            93.41
+          ],
+          "vehicle_detection_confidence": 0.712,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 0,
+          "best_source_timestamp_seconds": 0.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 91,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 0.0,
+          "track_id": 3,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            368.03,
+            21.35,
+            387.78,
+            45.51
+          ],
+          "vehicle_detection_confidence": 0.443,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 19,
+          "best_source_timestamp_seconds": 1.1875,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 6,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 1.1875,
+          "track_id": 4,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            460.21,
+            484.89,
+            546.24,
+            575.87
+          ],
+          "vehicle_detection_confidence": 0.734,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 32,
+          "best_source_timestamp_seconds": 2.0,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 1,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.0,
+          "track_id": 5,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            479.45,
+            340.96,
+            524.7,
+            477.82
+          ],
+          "vehicle_detection_confidence": 0.68,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 40,
+          "best_source_timestamp_seconds": 2.5,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 18,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.5,
+          "track_id": 9,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            112.0,
+            98.56,
+            130.77,
+            131.03
+          ],
+          "vehicle_detection_confidence": 0.765,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 45,
+          "best_source_timestamp_seconds": 2.8125,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 40,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 2.8125,
+          "track_id": 10,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            488.9,
+            262.35,
+            527.99,
+            355.1
+          ],
+          "vehicle_detection_confidence": 0.385,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 77,
+          "best_source_timestamp_seconds": 4.8125,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 19,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 4.8125,
+          "track_id": 12,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            0.15,
+            179.29,
+            13.35,
+            231.35
+          ],
+          "vehicle_detection_confidence": 0.442,
+          "vehicle_type": "motorcycle"
+        },
+        {
+          "agreement_count": 0,
+          "best_frame_index": 83,
+          "best_source_timestamp_seconds": 5.1875,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 1,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "timestamp": 5.1875,
+          "track_id": 13,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            334.98,
+            43.07,
+            355.8,
+            69.75
+          ],
+          "vehicle_detection_confidence": 0.386,
+          "vehicle_type": "car"
+        },
+        {
+          "agreement_count": 2,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 0,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": 0.32,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.35,
+            134.51,
+            696.21,
+            152.3
+          ],
+          "plate_detection_confidence": 0.295,
+          "raw_ocr": "2B",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 0.0,
+          "timestamp": 0.0,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "unverified",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 11,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            690.85,
+            266.52,
+            718.81,
+            284.25
+          ],
+          "plate_detection_confidence": 0.257,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 0.6875,
+          "timestamp": 0.6875,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 23,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            678.18,
+            514.05,
+            700.18,
+            532.56
+          ],
+          "plate_detection_confidence": 0.29,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.4375,
+          "timestamp": 1.4375,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 26,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            692.68,
+            499.15,
+            721.45,
+            527.28
+          ],
+          "plate_detection_confidence": 0.32,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.625,
+          "timestamp": 1.625,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 29,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.49,
+            104.84,
+            697.08,
+            124.12
+          ],
+          "plate_detection_confidence": 0.341,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 1.8125,
+          "timestamp": 1.8125,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 33,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            160.66,
+            107.87,
+            185.2,
+            125.25
+          ],
+          "plate_detection_confidence": 0.334,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 2.0625,
+          "timestamp": 2.0625,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 38,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            166.13,
+            108.82,
+            185.45,
+            126.08
+          ],
+          "plate_detection_confidence": 0.254,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 2.375,
+          "timestamp": 2.375,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        },
+        {
+          "agreement_count": 0,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 60,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            677.59,
+            105.01,
+            696.68,
+            124.35
+          ],
+          "plate_detection_confidence": 0.298,
+          "raw_ocr": "UNKNOWN",
+          "recognition_status": "unverified",
+          "source_id": "fce04be93e6f48a1b17629ae3cca9587",
+          "source_timestamp_seconds": 3.75,
+          "timestamp": 3.75,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "not_read",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        }
+      ],
+      "session_id": "fce04be93e6f48a1b17629ae3cca9587",
+      "signal_roi": null,
+      "signal_state_counts": {
+        "unknown": 96
+      },
+      "stop_line_configured": false,
+      "timings": {
+        "decode_seconds": 0.1704,
+        "ocr_calls": 23,
+        "ocr_seconds": 55.3641,
+        "plate_analysis_calls": 96,
+        "plate_detection_seconds": 7.7383,
+        "signal_detection_seconds": 7.7198,
+        "vehicle_detection_tracking_seconds": 9.7235,
+        "vehicle_model_internal_seconds": 7.4488,
+        "video_write_seconds": 0.3451
+      },
+      "total_frames": 96,
+      "total_seconds": 81.579,
+      "transcode_seconds": 0.266,
+      "violation_events": [],
+      "width": 768
+    },
+    "status": "done",
+    "web_ready": true
+  },
+  "history": [
+    {
+      "elapsed_s": 0.075,
+      "stage": [
+        "processing",
+        5,
+        "Đang kiểm tra tệp và nạp mô hình..."
+      ]
+    },
+    {
+      "elapsed_s": 6.666,
+      "stage": [
+        "processing",
+        3,
+        "Đang xử lý video: 3/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 7.167,
+      "stage": [
+        "processing",
+        5,
+        "Đang xử lý video: 5/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 7.668,
+      "stage": [
+        "processing",
+        8,
+        "Đang xử lý video: 8/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 9.672,
+      "stage": [
+        "processing",
+        9,
+        "Đang xử lý video: 9/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 10.173,
+      "stage": [
+        "processing",
+        11,
+        "Đang xử lý video: 11/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 10.675,
+      "stage": [
+        "processing",
+        14,
+        "Đang xử lý video: 14/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 11.176,
+      "stage": [
+        "processing",
+        16,
+        "Đang xử lý video: 16/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 15.184,
+      "stage": [
+        "processing",
+        17,
+        "Đang xử lý video: 17/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 15.685,
+      "stage": [
+        "processing",
+        19,
+        "Đang xử lý video: 19/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 16.186,
+      "stage": [
+        "processing",
+        21,
+        "Đang xử lý video: 21/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 16.687,
+      "stage": [
+        "processing",
+        23,
+        "Đang xử lý video: 23/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 17.189,
+      "stage": [
+        "processing",
+        25,
+        "Đang xử lý video: 24/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 21.717,
+      "stage": [
+        "processing",
+        27,
+        "Đang xử lý video: 26/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 22.218,
+      "stage": [
+        "processing",
+        29,
+        "Đang xử lý video: 28/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 22.719,
+      "stage": [
+        "processing",
+        31,
+        "Đang xử lý video: 30/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 23.221,
+      "stage": [
+        "processing",
+        33,
+        "Đang xử lý video: 32/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 31.741,
+      "stage": [
+        "processing",
+        36,
+        "Đang xử lý video: 35/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 32.242,
+      "stage": [
+        "processing",
+        38,
+        "Đang xử lý video: 37/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 32.744,
+      "stage": [
+        "processing",
+        39,
+        "Đang xử lý video: 38/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 33.246,
+      "stage": [
+        "processing",
+        41,
+        "Đang xử lý video: 40/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 38.26,
+      "stage": [
+        "processing",
+        42,
+        "Đang xử lý video: 41/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 38.761,
+      "stage": [
+        "processing",
+        44,
+        "Đang xử lý video: 43/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 39.262,
+      "stage": [
+        "processing",
+        46,
+        "Đang xử lý video: 45/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 39.763,
+      "stage": [
+        "processing",
+        48,
+        "Đang xử lý video: 47/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 40.265,
+      "stage": [
+        "processing",
+        50,
+        "Đang xử lý video: 48/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 45.794,
+      "stage": [
+        "processing",
+        52,
+        "Đang xử lý video: 50/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 46.296,
+      "stage": [
+        "processing",
+        54,
+        "Đang xử lý video: 52/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 46.797,
+      "stage": [
+        "processing",
+        56,
+        "Đang xử lý video: 54/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 47.298,
+      "stage": [
+        "processing",
+        58,
+        "Đang xử lý video: 56/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 52.81,
+      "stage": [
+        "processing",
+        60,
+        "Đang xử lý video: 58/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 53.312,
+      "stage": [
+        "processing",
+        62,
+        "Đang xử lý video: 60/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 53.813,
+      "stage": [
+        "processing",
+        64,
+        "Đang xử lý video: 62/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 54.314,
+      "stage": [
+        "processing",
+        66,
+        "Đang xử lý video: 64/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 61.833,
+      "stage": [
+        "processing",
+        67,
+        "Đang xử lý video: 65/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 62.334,
+      "stage": [
+        "processing",
+        69,
+        "Đang xử lý video: 67/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 62.836,
+      "stage": [
+        "processing",
+        71,
+        "Đang xử lý video: 69/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 63.337,
+      "stage": [
+        "processing",
+        73,
+        "Đang xử lý video: 71/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 63.838,
+      "stage": [
+        "processing",
+        75,
+        "Đang xử lý video: 72/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 69.36,
+      "stage": [
+        "processing",
+        77,
+        "Đang xử lý video: 74/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 69.862,
+      "stage": [
+        "processing",
+        79,
+        "Đang xử lý video: 76/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 70.363,
+      "stage": [
+        "processing",
+        81,
+        "Đang xử lý video: 78/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 70.865,
+      "stage": [
+        "processing",
+        83,
+        "Đang xử lý video: 80/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 74.874,
+      "stage": [
+        "processing",
+        85,
+        "Đang xử lý video: 82/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 75.375,
+      "stage": [
+        "processing",
+        86,
+        "Đang xử lý video: 83/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 75.876,
+      "stage": [
+        "processing",
+        88,
+        "Đang xử lý video: 85/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 76.377,
+      "stage": [
+        "processing",
+        90,
+        "Đang xử lý video: 87/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 76.879,
+      "stage": [
+        "processing",
+        91,
+        "Đang xử lý video: 88/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 79.887,
+      "stage": [
+        "processing",
+        92,
+        "Đang xử lý video: 89/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 80.388,
+      "stage": [
+        "processing",
+        94,
+        "Đang xử lý video: 91/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 80.89,
+      "stage": [
+        "processing",
+        95,
+        "Đang xử lý video: 93/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 81.391,
+      "stage": [
+        "processing",
+        95,
+        "Đang xử lý video: 95/96 frame"
+      ]
+    },
+    {
+      "elapsed_s": 81.893,
+      "stage": [
+        "done",
+        100,
+        "Xử lý video hoàn tất."
+      ]
+    }
+  ],
+  "elapsed_s": 82.027,
+  "range_response": {
+    "status": 206,
+    "mimetype": "video/mp4",
+    "bytes": 1024,
+    "content_range": "bytes 0-1023/358757"
+  },
+  "production_schema": [
+    {
+      "name": "violations",
+      "sql": "CREATE TABLE violations (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                plate TEXT,\n                vehicle_type TEXT,\n                camera_id TEXT,\n                location TEXT,\n                violation_time TEXT,\n                reason TEXT,\n                light_state TEXT,\n                confidence REAL,\n                source_path TEXT,\n                result_path TEXT,\n                status TEXT DEFAULT 'pending',\n                raw_metadata TEXT,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , session_id TEXT, frame_index INTEGER, source_timestamp_seconds REAL, track_id INTEGER, evidence_path TEXT, vehicle_crop_path TEXT, plate_crop_path TEXT, test_only INTEGER NOT NULL DEFAULT 0, demo_event_code TEXT)"
+    },
+    {
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "name": "camera_zones",
+      "sql": "CREATE TABLE camera_zones (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                camera_id TEXT NOT NULL,\n                stop_line_ratio REAL NOT NULL DEFAULT 0.74,\n                stop_line_x1 INTEGER NOT NULL DEFAULT 0,\n                stop_line_x2 INTEGER NOT NULL DEFAULT 0,\n                direction TEXT DEFAULT 'straight',\n                location TEXT,\n                established_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , signal_roi_json TEXT, lane_roi_json TEXT, reference_width INTEGER, reference_height INTEGER, stop_line_configured INTEGER NOT NULL DEFAULT 0, stop_line_y1 INTEGER, stop_line_y2 INTEGER)"
+    },
+    {
+      "name": "admin_accounts",
+      "sql": "CREATE TABLE admin_accounts (\n                username TEXT PRIMARY KEY,\n                password_hash TEXT NOT NULL,\n                role TEXT NOT NULL DEFAULT 'admin',\n                is_active INTEGER NOT NULL DEFAULT 1,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),\n                last_login_at TEXT\n            )"
+    }
+  ],
+  "protected_before": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_after": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_unchanged": true
+}

@@ -1,0 +1,368 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36",
+  "status": "done",
+  "job_id": "f296c0c11d8e4aecb48f8fe7fd17c7bf",
+  "result_url": "/results/5759d009b5dd4eb0a5dd0a68ccfe3b22_cctv_6s_h264_result.mp4",
+  "download_url": "/results/5759d009b5dd4eb0a5dd0a68ccfe3b22_cctv_6s_h264_result.mp4?download=1",
+  "video": {
+    "width": 768,
+    "height": 576,
+    "duration": 6,
+    "currentTime": 2,
+    "readyState": 4,
+    "error": null,
+    "quality": {}
+  },
+  "progress": {
+    "startedAt": 1794759186293,
+    "progress": [
+      {
+        "at": 1794759186296,
+        "text": "Đang tải dữ liệu lên máy chủ…"
+      },
+      {
+        "at": 1794759186335,
+        "text": "Đang kiểm tra tệp và nạp mô hình..."
+      },
+      {
+        "at": 1794759187275,
+        "text": "Đang kiểm tra tệp và nạp mô hình..."
+      },
+      {
+        "at": 1794759188276,
+        "text": "Đang kiểm tra tệp và nạp mô hình..."
+      },
+      {
+        "at": 1794759189279,
+        "text": "Đang kiểm tra tệp và nạp mô hình..."
+      },
+      {
+        "at": 1794759190280,
+        "text": "Đang kiểm tra tệp và nạp mô hình..."
+      },
+      {
+        "at": 1794759191284,
+        "text": "Đang xử lý video: 5/96 frame"
+      },
+      {
+        "at": 1794759192284,
+        "text": "Đang xử lý video: 8/96 frame"
+      },
+      {
+        "at": 1794759193286,
+        "text": "Đang xử lý video: 8/96 frame"
+      },
+      {
+        "at": 1794759194285,
+        "text": "Đang xử lý video: 11/96 frame"
+      },
+      {
+        "at": 1794759195287,
+        "text": "Đang xử lý video: 16/96 frame"
+      },
+      {
+        "at": 1794759196280,
+        "text": "Đang xử lý video: 16/96 frame"
+      },
+      {
+        "at": 1794759197283,
+        "text": "Đang xử lý video: 16/96 frame"
+      },
+      {
+        "at": 1794759198281,
+        "text": "Đang xử lý video: 16/96 frame"
+      },
+      {
+        "at": 1794759199282,
+        "text": "Đang xử lý video: 18/96 frame"
+      },
+      {
+        "at": 1794759200282,
+        "text": "Đang xử lý video: 23/96 frame"
+      },
+      {
+        "at": 1794759201280,
+        "text": "Đang xử lý video: 24/96 frame"
+      },
+      {
+        "at": 1794759202282,
+        "text": "Đang xử lý video: 24/96 frame"
+      },
+      {
+        "at": 1794759203284,
+        "text": "Đang xử lý video: 24/96 frame"
+      },
+      {
+        "at": 1794759204290,
+        "text": "Đang xử lý video: 25/96 frame"
+      },
+      {
+        "at": 1794759205287,
+        "text": "Đang xử lý video: 30/96 frame"
+      },
+      {
+        "at": 1794759206301,
+        "text": "Đang xử lý video: 32/96 frame"
+      },
+      {
+        "at": 1794759207289,
+        "text": "Đang xử lý video: 32/96 frame"
+      },
+      {
+        "at": 1794759208289,
+        "text": "Đang xử lý video: 32/96 frame"
+      },
+      {
+        "at": 1794759209289,
+        "text": "Đang xử lý video: 32/96 frame"
+      },
+      {
+        "at": 1794759210288,
+        "text": "Đang xử lý video: 32/96 frame"
+      },
+      {
+        "at": 1794759211314,
+        "text": "Đang xử lý video: 33/96 frame"
+      },
+      {
+        "at": 1794759212288,
+        "text": "Đang xử lý video: 38/96 frame"
+      },
+      {
+        "at": 1794759213283,
+        "text": "Đang xử lý video: 40/96 frame"
+      },
+      {
+        "at": 1794759214286,
+        "text": "Đang xử lý video: 40/96 frame"
+      },
+      {
+        "at": 1794759215285,
+        "text": "Đang xử lý video: 40/96 frame"
+      },
+      {
+        "at": 1794759216284,
+        "text": "Đang xử lý video: 40/96 frame"
+      },
+      {
+        "at": 1794759217297,
+        "text": "Đang xử lý video: 43/96 frame"
+      },
+      {
+        "at": 1794759218608,
+        "text": "Đang xử lý video: 48/96 frame"
+      },
+      {
+        "at": 1794759220279,
+        "text": "Đang xử lý video: 48/96 frame"
+      },
+      {
+        "at": 1794759221289,
+        "text": "Đang xử lý video: 48/96 frame"
+      },
+      {
+        "at": 1794759222278,
+        "text": "Đang xử lý video: 48/96 frame"
+      },
+      {
+        "at": 1794759223278,
+        "text": "Đang xử lý video: 48/96 frame"
+      },
+      {
+        "at": 1794759224285,
+        "text": "Đang xử lý video: 52/96 frame"
+      },
+      {
+        "at": 1794759225280,
+        "text": "Đang xử lý video: 56/96 frame"
+      },
+      {
+        "at": 1794759226277,
+        "text": "Đang xử lý video: 56/96 frame"
+      },
+      {
+        "at": 1794759227275,
+        "text": "Đang xử lý video: 56/96 frame"
+      },
+      {
+        "at": 1794759228276,
+        "text": "Đang xử lý video: 56/96 frame"
+      },
+      {
+        "at": 1794759229275,
+        "text": "Đang xử lý video: 56/96 frame"
+      },
+      {
+        "at": 1794759232301,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759233287,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759234288,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759235300,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759236297,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759237294,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759238294,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759239297,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759240292,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759241291,
+        "text": "Đang xử lý video: 64/96 frame"
+      },
+      {
+        "at": 1794759244129,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759245297,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759246294,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759247292,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759248296,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759249339,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759250297,
+        "text": "Đang xử lý video: 72/96 frame"
+      },
+      {
+        "at": 1794759253434,
+        "text": "Đang xử lý video: 80/96 frame"
+      },
+      {
+        "at": 1794759255289,
+        "text": "Đang xử lý video: 80/96 frame"
+      },
+      {
+        "at": 1794759256292,
+        "text": "Đang xử lý video: 80/96 frame"
+      },
+      {
+        "at": 1794759259004,
+        "text": "Đang xử lý video: 88/96 frame"
+      },
+      {
+        "at": 1794759260320,
+        "text": "Đang xử lý video: 88/96 frame"
+      },
+      {
+        "at": 1794759261286,
+        "text": "Đang xử lý video: 88/96 frame"
+      },
+      {
+        "at": 1794759264493,
+        "text": "Đã xử lý frame; đang chuẩn bị codec để phát trên web..."
+      },
+      {
+        "at": 1794759266287,
+        "text": "Xử lý video hoàn tất."
+      }
+    ]
+  },
+  "stats": {
+    "models": {
+      "device": "cpu",
+      "mode": "three_models",
+      "ocr": "Tesseract",
+      "roles": {
+        "plate_detector": {
+          "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+          "classes": [
+            "license_plate"
+          ]
+        },
+        "traffic_light_detector": {
+          "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+          "classes": [
+            "do",
+            "unknown",
+            "vang",
+            "xanh"
+          ]
+        },
+        "vehicle_detector": {
+          "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+          "classes": [
+            "bus",
+            "car",
+            "motorbike",
+            "truck"
+          ]
+        }
+      }
+    },
+    "detection_counts": {
+      "plate": 223,
+      "signal": 0,
+      "vehicle": 304
+    },
+    "signal_state_counts": {
+      "unknown": 96
+    },
+    "total_frames": 96,
+    "recognition_rows": 17,
+    "total_seconds": 78.203,
+    "timings": {
+      "decode_seconds": 0.157,
+      "ocr_calls": 23,
+      "ocr_seconds": 54.4043,
+      "plate_analysis_calls": 96,
+      "plate_detection_seconds": 7.6289,
+      "signal_detection_seconds": 7.4289,
+      "vehicle_detection_tracking_seconds": 7.6252,
+      "vehicle_model_internal_seconds": 7.2975,
+      "video_write_seconds": 0.3621
+    },
+    "transcode_seconds": 0.324
+  },
+  "range": {
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-1023/358757",
+    "bytes": 1024
+  },
+  "playback_test": {
+    "start": 1,
+    "end": 3.475294,
+    "frames": 0,
+    "paused": false,
+    "visibility": "hidden",
+    "error": null
+  },
+  "note": "Actual UI MP4 upload, polling, H.264 media playback/seek in VS Code integrated Chromium. Background tab may pause media to save power; recorded Space-key playback advanced from 1 to 3.475294 seconds without media error."
+}

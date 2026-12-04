@@ -1,0 +1,330 @@
+{
+  "task": "TASK_06C_INVESTIGATE_AND_FIX_OCR_CROP_PADDING_REGRESSION",
+  "generated_at": "2026-11-23T15:02:05+07:00",
+  "verdict": "PASS",
+  "whitelists_observed": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-."
+  ],
+  "analysis_nga_tu_f10_plate": "59K2-894.26",
+  "temp_db_total_rows": 1,
+  "cctv_evidence_check": {
+    "track_id": 5,
+    "vehicle_journey_id": 1,
+    "plate": "UNKNOWN",
+    "ocr_reason": "plate_crop_too_small",
+    "evidence_img": {
+      "exists": true,
+      "readable": true,
+      "bytes": 143423,
+      "shape": [
+        576,
+        768,
+        3
+      ]
+    },
+    "vehicle_crop_img": {
+      "exists": true,
+      "readable": true,
+      "bytes": 5358,
+      "shape": [
+        142,
+        68,
+        3
+      ]
+    },
+    "plate_crop_img": {
+      "exists": true,
+      "readable": true,
+      "bytes": 717,
+      "shape": [
+        9,
+        10,
+        3
+      ]
+    },
+    "dedup_ok": true
+  },
+  "sample_comparison": [
+    {
+      "sample_id": "S035",
+      "expected": "20A-155.46",
+      "before_resolver_dims": "772x268",
+      "before_resolver_final": "20A-159.46",
+      "before_resolver_raw": "20A-159.46",
+      "before_resolver_conf": 0.7,
+      "before_resolver_calls": 7,
+      "after_resolver_dims": "822x322",
+      "after_resolver_final": "UNKNOWN",
+      "after_resolver_raw": "20A-155.46",
+      "after_resolver_conf": null,
+      "after_resolver_reason": "below_confidence_threshold",
+      "after_resolver_calls": 15,
+      "after_resolver_ms": 1841.5,
+      "api_plate_ocr_test": "HTTP200:20A-155.46",
+      "api_ocr_conf": "0.79"
+    },
+    {
+      "sample_id": "S034",
+      "expected": "20B1-267.35",
+      "before_resolver_dims": "313x248",
+      "before_resolver_final": "20B1-267.39",
+      "before_resolver_raw": "20-B1 267.39",
+      "before_resolver_conf": 0.745,
+      "before_resolver_calls": 15,
+      "after_resolver_dims": "339x296",
+      "after_resolver_final": "20B1-267.35",
+      "after_resolver_raw": "20-B 1267.3 5",
+      "after_resolver_conf": 0.597,
+      "after_resolver_reason": "ok",
+      "after_resolver_calls": 15,
+      "after_resolver_ms": 1929.57,
+      "api_plate_ocr_test": "",
+      "api_ocr_conf": ""
+    },
+    {
+      "sample_id": "S014",
+      "expected": "59X3-080.50",
+      "before_resolver_dims": "83x57",
+      "before_resolver_final": "UNKNOWN",
+      "before_resolver_raw": "59-X3 080.50",
+      "before_resolver_conf": 0.29,
+      "before_resolver_calls": 15,
+      "after_resolver_dims": "89x65",
+      "after_resolver_final": "UNKNOWN",
+      "after_resolver_raw": "59-X3 08050",
+      "after_resolver_conf": 0.465,
+      "after_resolver_reason": "below_confidence_threshold",
+      "after_resolver_calls": 15,
+      "after_resolver_ms": 1873.64,
+      "api_plate_ocr_test": "",
+      "api_ocr_conf": ""
+    },
+    {
+      "sample_id": "S037",
+      "expected": "51A-175.56",
+      "before_resolver_dims": "170x61",
+      "before_resolver_final": "51A-175.56",
+      "before_resolver_raw": "51A-175.56",
+      "before_resolver_conf": 0.89,
+      "before_resolver_calls": 14,
+      "after_resolver_dims": "182x71",
+      "after_resolver_final": "51A-175.56",
+      "after_resolver_raw": "51A-175.56",
+      "after_resolver_conf": 0.71,
+      "after_resolver_reason": "ok",
+      "after_resolver_calls": 1,
+      "after_resolver_ms": 177.27,
+      "api_plate_ocr_test": "HTTP200:51A-175.56",
+      "api_ocr_conf": "0.91"
+    },
+    {
+      "sample_id": "S036",
+      "expected": "UNKNOWN (2-letter validator unchanged)",
+      "before_resolver_dims": "323x265",
+      "before_resolver_final": "UNKNOWN",
+      "before_resolver_raw": "20-4 25.5",
+      "before_resolver_conf": 0.825,
+      "before_resolver_calls": 15,
+      "after_resolver_dims": "351x317",
+      "after_resolver_final": "UNKNOWN",
+      "after_resolver_raw": "0-AK J 25.57",
+      "after_resolver_conf": 0.603,
+      "after_resolver_reason": "invalid_vn_plate_format",
+      "after_resolver_calls": 15,
+      "after_resolver_ms": 1872.34,
+      "api_plate_ocr_test": "",
+      "api_ocr_conf": ""
+    },
+    {
+      "sample_id": "S001",
+      "expected": "UNKNOWN (tiny gate)",
+      "before_resolver_dims": "10x9",
+      "before_resolver_final": "UNKNOWN",
+      "before_resolver_raw": "UNKNOWN",
+      "before_resolver_conf": 0.0,
+      "before_resolver_calls": 0,
+      "after_resolver_dims": "10x9",
+      "after_resolver_final": "UNKNOWN",
+      "after_resolver_raw": "UNKNOWN",
+      "after_resolver_conf": 0.0,
+      "after_resolver_reason": "plate_crop_too_small",
+      "after_resolver_calls": 0,
+      "after_resolver_ms": 0.0,
+      "api_plate_ocr_test": "",
+      "api_ocr_conf": ""
+    },
+    {
+      "sample_id": "S002",
+      "expected": "59K2-894.26",
+      "before_resolver_dims": "N/A",
+      "before_resolver_final": "N/A",
+      "before_resolver_raw": "N/A",
+      "before_resolver_conf": "N/A",
+      "before_resolver_calls": "N/A",
+      "after_resolver_dims": "53x48",
+      "after_resolver_final": "59K2-894.26",
+      "after_resolver_raw": "59-K2 894.26",
+      "after_resolver_conf": 0.815,
+      "after_resolver_reason": "ok",
+      "after_resolver_calls": 6,
+      "after_resolver_ms": 764.22,
+      "api_plate_ocr_test": "",
+      "api_ocr_conf": ""
+    }
+  ],
+  "preprocessing_trace": [
+    {
+      "sample_id": "S035",
+      "stage": "AFTER_TASK06C",
+      "resolver_crop_dims": "822x322",
+      "trimmed_dims": "822x322",
+      "resized_dims": "286x112",
+      "var0_dims": "318x144",
+      "deskew_angle": 0.0,
+      "final_plate": "UNKNOWN",
+      "raw_ocr": "20A-155.46",
+      "ocr_conf": null,
+      "tesseract_calls": 15,
+      "elapsed_ms": 1841.5
+    },
+    {
+      "sample_id": "S034",
+      "stage": "AFTER_TASK06C",
+      "resolver_crop_dims": "339x296",
+      "trimmed_dims": "339x227",
+      "resized_dims": "339x227",
+      "var0_dims": "371x259",
+      "deskew_angle": 0.0,
+      "final_plate": "20B1-267.35",
+      "raw_ocr": "20-B 1267.3 5",
+      "ocr_conf": 0.597,
+      "tesseract_calls": 15,
+      "elapsed_ms": 1929.57
+    },
+    {
+      "sample_id": "S014",
+      "stage": "AFTER_TASK06C",
+      "resolver_crop_dims": "89x65",
+      "trimmed_dims": "77x49",
+      "resized_dims": "201x128",
+      "var0_dims": "233x160",
+      "deskew_angle": 0.0,
+      "final_plate": "UNKNOWN",
+      "raw_ocr": "59-X3 08050",
+      "ocr_conf": 0.465,
+      "tesseract_calls": 15,
+      "elapsed_ms": 1873.64
+    },
+    {
+      "sample_id": "S037",
+      "stage": "AFTER_TASK06C",
+      "resolver_crop_dims": "182x71",
+      "trimmed_dims": "156x62",
+      "resized_dims": "201x80",
+      "var0_dims": "233x112",
+      "deskew_angle": 0.0,
+      "final_plate": "51A-175.56",
+      "raw_ocr": "51A-175.56",
+      "ocr_conf": 0.71,
+      "tesseract_calls": 1,
+      "elapsed_ms": 177.27
+    }
+  ],
+  "production_e2e": [
+    {
+      "video": "cctv_6s_h264.mp4",
+      "frames": 96,
+      "unique_tracks": 3,
+      "yolo_c_calls": 4,
+      "plate_crops": 1,
+      "tiny_blocked": 1,
+      "tesseract_calls": 0,
+      "violation_events": 1,
+      "db_rows": 1,
+      "dedup_run2_persisted": 0,
+      "plate": "UNKNOWN",
+      "ocr_reason": "plate_crop_too_small"
+    },
+    {
+      "video": "giao_thong_nga_tu.mp4",
+      "frames": 52,
+      "unique_tracks": 2,
+      "yolo_c_calls": 0,
+      "plate_crops": 0,
+      "tiny_blocked": 0,
+      "tesseract_calls": 0,
+      "violation_events": 0,
+      "db_rows": 0,
+      "dedup_run2_persisted": 0,
+      "plate": "",
+      "ocr_reason": ""
+    },
+    {
+      "video": "Download.mp4",
+      "frames": 150,
+      "unique_tracks": 46,
+      "yolo_c_calls": 0,
+      "plate_crops": 0,
+      "tiny_blocked": 0,
+      "tesseract_calls": 0,
+      "violation_events": 0,
+      "db_rows": 0,
+      "dedup_run2_persisted": 0,
+      "plate": "",
+      "ocr_reason": ""
+    },
+    {
+      "video": "test_traffic.mp4",
+      "frames": 30,
+      "unique_tracks": 13,
+      "yolo_c_calls": 0,
+      "plate_crops": 0,
+      "tiny_blocked": 0,
+      "tesseract_calls": 0,
+      "violation_events": 0,
+      "db_rows": 0,
+      "dedup_run2_persisted": 0,
+      "plate": "",
+      "ocr_reason": ""
+    }
+  ],
+  "backup_dir": ".codex_backups/20261123_task06c_before",
+  "hashes": {
+    "targets_before": {
+      "app.py": "43F6A66BD466DC94D60FED1516806E00FD4286ECA28949BA9E83C18A9DA9B6FC",
+      "tests/test_phase4b_pipeline.py": "8201F1BFC3ABCEA85359057B9C068D6C2C30A6BF3366E9B969E2282A24DEB6BA"
+    },
+    "targets_after": {
+      "app.py": "CA8AD0DFCD0AB07E1E16A9EAEFB7BC0E52352544D4D47C5C86911A00035DAD93",
+      "tests/test_phase4b_pipeline.py": "A75A693936DDCA21B1B73405EA84E783E5769CF9395D4AC06E5851621517A3A1"
+    },
+    "backup_hashes": {
+      "app.py": "43F6A66BD466DC94D60FED1516806E00FD4286ECA28949BA9E83C18A9DA9B6FC",
+      "tests/test_phase4b_pipeline.py": "8201F1BFC3ABCEA85359057B9C068D6C2C30A6BF3366E9B969E2282A24DEB6BA"
+    },
+    "protected_before": {
+      "data/traffic_evidence.db": "FF6956BB55D5ED62B9E0C586E0020D0FE0792F66C13ABE989D7AF780D607CEF7",
+      "models/yoloA/best.pt": "576CABAF4DCC3DB58B2A675999BCE6552C31D5B14FE2ECC407186B03639E9CC7",
+      "models/yoloB/best.pt": "E1A3490112B73544AAAD8D0960C1C7D46185338B0A1FCAEED24D6CAA3A44C2F0",
+      "models/yoloC/best.pt": "41652FC8A0C83E675DF6F29F60E3F63746FB841C0BBA65F72BFCFD6045E9077D",
+      "models/yoloD/best.pt": "68575DF006A5D0A60693BD22418727D80735664545ECAFCFBA955F24E95AA066",
+      "source/track_ledger.py": "75DBEA1AFD9105B8EAF3F84677F1BE5F3908441D3CC262153D4B7ECF8367D35B",
+      "source/vehicle_zones.py": "AE57F0BA1D95D238C488FB561FB80DC037C7D39772793AA30CB511C84BDCC43A",
+      "source/violation_engine.py": "A3341FBA046DB034B74C61E583C17BBB3582D19E2C478933479AF12AB7B8327D",
+      "source/model_config.py": "C936BE48400C2E24EF260FAC51692AE60DE7C13C1FFCA2A52A65160ACA8638D1"
+    },
+    "protected_after": {
+      "data/traffic_evidence.db": "FF6956BB55D5ED62B9E0C586E0020D0FE0792F66C13ABE989D7AF780D607CEF7",
+      "models/yoloA/best.pt": "576CABAF4DCC3DB58B2A675999BCE6552C31D5B14FE2ECC407186B03639E9CC7",
+      "models/yoloB/best.pt": "E1A3490112B73544AAAD8D0960C1C7D46185338B0A1FCAEED24D6CAA3A44C2F0",
+      "models/yoloC/best.pt": "41652FC8A0C83E675DF6F29F60E3F63746FB841C0BBA65F72BFCFD6045E9077D",
+      "models/yoloD/best.pt": "68575DF006A5D0A60693BD22418727D80735664545ECAFCFBA955F24E95AA066",
+      "source/track_ledger.py": "75DBEA1AFD9105B8EAF3F84677F1BE5F3908441D3CC262153D4B7ECF8367D35B",
+      "source/vehicle_zones.py": "AE57F0BA1D95D238C488FB561FB80DC037C7D39772793AA30CB511C84BDCC43A",
+      "source/violation_engine.py": "A3341FBA046DB034B74C61E583C17BBB3582D19E2C478933479AF12AB7B8327D",
+      "source/model_config.py": "C936BE48400C2E24EF260FAC51692AE60DE7C13C1FFCA2A52A65160ACA8638D1"
+    },
+    "protected_unchanged": true
+  },
+  "elapsed_seconds": 160.35
+}

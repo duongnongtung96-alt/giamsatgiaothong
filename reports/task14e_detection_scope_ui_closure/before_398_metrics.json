@@ -1,0 +1,30 @@
+{
+  "raw_vehicle_detections_total": 922,
+  "kept_vehicle_detections_total": 753,
+  "unique_track_ids": 16,
+  "recognition_results_count": 16,
+  "violation_events_count": 0,
+  "stop_line_configured": false,
+  "road_roi": {
+    "region_type": "road_roi",
+    "region_id": "road_roi_01",
+    "geometry": [
+      64,
+      130,
+      1087,
+      130,
+      1087,
+      720,
+      64,
+      720
+    ],
+    "source": "auto_geometry",
+    "status": "candidate",
+    "confidence": 1.0,
+    "confirmation_state": "NEEDS_CONFIRMATION",
+    "applicable_source_id": "1795532625398_213613169602811173_4786259612591525823.mp4",
+    "associated_corridor_id": null,
+    "timestamp": "2026-11-25T16:14:02.115374+00:00",
+    "config_version": 1
+  }
+}

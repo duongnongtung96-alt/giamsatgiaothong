@@ -1,0 +1,5 @@
+video,decision_state,signal_roi_confirmed,stop_line_ready,direction_ready,is_violation_ready,stop_line_config_enabled,violations_emitted,temp_db_violation_rows
+cctv_6s_h264.mp4,NEEDS_CONFIRMATION,False,False,False,False,False,0,0
+giao_thong_nga_tu.mp4,NEEDS_CONFIRMATION,False,False,False,False,False,0,0
+Download.mp4,NEEDS_CONFIRMATION,False,False,False,False,False,0,0
+test_traffic.mp4,NEEDS_CONFIRMATION,False,False,False,False,False,0,0

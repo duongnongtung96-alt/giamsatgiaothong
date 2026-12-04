@@ -1,0 +1,236 @@
+{
+  "id": 1,
+  "plate": "UNKNOWN",
+  "raw_ocr": "3328",
+  "plate_classification": "INVALID",
+  "plate_reason_code": "invalid_length_or_garbage",
+  "vehicle_type": "car",
+  "camera_id": "CAM-17955326",
+  "location": "Ngã ba Lê Lợi - Võ Thị Sáu",
+  "violation_time": "2026-11-24T16:39:45.339031+00:00",
+  "created_at": "2026-11-24T16:39:45.342032Z",
+  "updated_at": "2026-11-24T16:39:45.342032Z",
+  "reason": "Vượt đèn đỏ",
+  "light_state": "red",
+  "signal_state_at_crossing": "red",
+  "confidence": 0.9227212071418762,
+  "source_path": "1795532625398_213613169602811173_4786259612591525823.mp4",
+  "result_path": "1795532625398_213613169602811173_4786259612591525823_14d_out.mp4",
+  "status": "pending",
+  "session_id": "t14d_1795532625398_21",
+  "frame_index": 82,
+  "source_timestamp_seconds": 2.963607305936073,
+  "crossing_timestamp_seconds": 2.7279433093374093,
+  "confirmation_timestamp_seconds": 2.963607305936073,
+  "crossing_frame_index": 76,
+  "confirmation_frame_index": 82,
+  "track_id": 2,
+  "evidence_path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b.jpg",
+  "original_frame_path": "evidence/t14d_1795532625398_21/original_frame_000082_track_2.jpg",
+  "vehicle_crop_path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_vehicle.jpg",
+  "plate_crop_path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_plate.jpg",
+  "violation_video_path": "1795532625398_213613169602811173_4786259612591525823_14d_out.mp4",
+  "corridor_id": "corridor_up_01",
+  "stop_line_id": "stopline_confirmed_01",
+  "signal_cluster_id": "signal_confirmed_01",
+  "ocr_confidence": 0.54,
+  "ocr_validation_status": "unverified",
+  "verification_status": "pending",
+  "evidence_integrity_status": "verified",
+  "event_dedup_key": "e53ba82ac681e16bec4c5d395a8deb2e",
+  "stop_line_coords": [
+    500,
+    660,
+    995,
+    660
+  ],
+  "geometry_source": "admin_upload_confirmation",
+  "geometry_confirmation_state": "ADMIN_CONFIRMED",
+  "test_only": false,
+  "demo_event_code": null,
+  "metadata": {
+    "track_id": 2,
+    "vehicle_journey_id": 2,
+    "frame_index": 82,
+    "stop_line_coords": [
+      500,
+      660,
+      995,
+      660
+    ],
+    "post_line_violation_region": [
+      500,
+      660,
+      995,
+      660,
+      994,
+      575,
+      500,
+      575
+    ],
+    "original_frame_path": "evidence/t14d_1795532625398_21/original_frame_000082_track_2.jpg",
+    "plate_bbox": [
+      41,
+      128,
+      106,
+      158
+    ],
+    "source_timestamp_seconds": 2.963607305936073,
+    "crossing_timestamp": 2.7279433093374093,
+    "crossing_timestamp_seconds": 2.7279433093374093,
+    "crossing_interpolated": false,
+    "crossing_gap_frames": 1,
+    "crossing_timestamp_basis": "interpolated_adjacent_frames",
+    "confirmation_timestamp_seconds": 2.963607305936073,
+    "crossing_frame_index": 76,
+    "confirmation_frame_index": 82,
+    "signal_state_at_crossing": "red",
+    "crossing_signal_state": "red",
+    "signal_state": "red",
+    "plate_confidence": 0.4675453007221222,
+    "ocr_confidence": 0.54,
+    "raw_ocr": "3328",
+    "ocr_validation_status": "unverified",
+    "ocr_reason": "invalid_vn_plate_format",
+    "ocr_details": {
+      "raw_ocr": "3328",
+      "normalized_ocr": "UNKNOWN",
+      "ocr_confidence": 0.54,
+      "validation_status": "unverified",
+      "agreement_count": 1,
+      "ocr_reason": "invalid_vn_plate_format",
+      "plate_classification": "INVALID",
+      "plate_reason_code": "invalid_length_or_garbage",
+      "plate_format_family": "invalid",
+      "province_code": null,
+      "context_warnings": [
+        "missing_plate_color",
+        "missing_registration_period"
+      ],
+      "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+      "tesseract_calls": 20,
+      "early_exit": false,
+      "deskew_angle": 0.0,
+      "input_dimensions": [
+        75,
+        38
+      ],
+      "ocr_elapsed_ms": 2430.76,
+      "multi_frame_agreement": 0,
+      "evaluated_plate_crops": 4
+    },
+    "corridor_id": "corridor_up_01",
+    "stop_line_id": "stopline_confirmed_01",
+    "signal_cluster_id": "signal_confirmed_01",
+    "geometry_source": "admin_upload_confirmation",
+    "geometry_confirmed_by": "task14d_qa",
+    "geometry_confirmed_at": "2026-11-24T16:39:20.908407+00:00",
+    "geometry_confirmation_state": "ADMIN_CONFIRMED",
+    "best_crop_frame_index": 60,
+    "best_crop_score": 7.6236,
+    "bbox": [
+      377,
+      448,
+      630,
+      644
+    ],
+    "time_basis": "relative_video_timestamp",
+    "capture_datetime": null,
+    "recorded_at": "2026-11-24T16:39:45.339031+00:00",
+    "plate_classification": "INVALID",
+    "plate_reason_code": "invalid_length_or_garbage",
+    "event_dedup_key": "e53ba82ac681e16bec4c5d395a8deb2e",
+    "created_at": "2026-11-24T16:39:45.342032Z",
+    "updated_at": "2026-11-24T16:39:45.342032Z",
+    "evidence_integrity_status": "verified",
+    "evidence_files": {
+      "evidence_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 211943,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "vehicle_crop_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_vehicle.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 19673,
+        "dimensions": [
+          285,
+          222
+        ]
+      },
+      "plate_crop_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_plate.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 1752,
+        "dimensions": [
+          75,
+          38
+        ]
+      }
+    }
+  },
+  "demo_illustration_url": null,
+  "evidence_check": {
+    "violation_id": 1,
+    "test_only": false,
+    "files": {
+      "evidence_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 211943,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "reason": null
+      },
+      "vehicle_crop_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_vehicle.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 19673,
+        "dimensions": [
+          285,
+          222
+        ],
+        "reason": null
+      },
+      "plate_crop_path": {
+        "path": "evidence/t14d_1795532625398_21/CAM-17955326_journey_2_frame_82_0440b25b_plate.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 1752,
+        "dimensions": [
+          75,
+          38
+        ],
+        "reason": null
+      },
+      "original_frame_path": {
+        "path": "evidence/t14d_1795532625398_21/original_frame_000082_track_2.jpg",
+        "exists": true,
+        "readable": true,
+        "size_bytes": 192397,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "reason": null
+      }
+    },
+    "missing_required": [],
+    "corrupt_required": [],
+    "missing_optional": [],
+    "corrupt_optional": [],
+    "integrity_status": "verified",
+    "healthy": true
+  }
+}

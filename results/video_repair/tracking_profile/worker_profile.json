@@ -1,0 +1,34 @@
+[
+  {
+    "file": "D:\\ADMIN\\Documents\\Nh\u1eadn d\u1ea1ng bi\u1ec3n s\u1ed1 xe vi ph\u1ea1m v\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf\\app.py",
+    "line": 1044,
+    "function": "process_traffic_frame",
+    "calls": 96,
+    "own_seconds": 0.016948500000000002,
+    "cumulative_seconds": 16.015459
+  },
+  {
+    "file": "D:\\ADMIN\\Documents\\Nh\u1eadn d\u1ea1ng bi\u1ec3n s\u1ed1 xe vi ph\u1ea1m v\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf\\app.py",
+    "line": 1469,
+    "function": "transcode_video_for_web",
+    "calls": 1,
+    "own_seconds": 0.0022074,
+    "cumulative_seconds": 0.25597780000000003
+  },
+  {
+    "file": "D:\\ADMIN\\Documents\\Nh\u1eadn d\u1ea1ng bi\u1ec3n s\u1ed1 xe vi ph\u1ea1m v\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf\\.venv\\Lib\\site-packages\\ultralytics\\trackers\\byte_tracker.py",
+    "line": 274,
+    "function": "update",
+    "calls": 96,
+    "own_seconds": 0.004107100000000001,
+    "cumulative_seconds": 0.1624525
+  },
+  {
+    "file": "D:\\ADMIN\\Documents\\Nh\u1eadn d\u1ea1ng bi\u1ec3n s\u1ed1 xe vi ph\u1ea1m v\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf\\.venv\\Lib\\site-packages\\ultralytics\\trackers\\byte_tracker.py",
+    "line": 133,
+    "function": "update",
+    "calls": 295,
+    "own_seconds": 0.0019201,
+    "cumulative_seconds": 0.041566200000000005
+  }
+]

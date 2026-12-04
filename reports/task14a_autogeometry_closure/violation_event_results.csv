@@ -1,0 +1,6 @@
+video,mode,decision_state,expected_events,actual_events,db_records_created,plate_detected,ocr_result,evidence_bundle_complete,status,notes
+cctv_6s_h264.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,0,0,0,N/A,N/A,N/A,PASS,Unconfirmed upload must emit 0 violations and never write to DB.
+giao_thong_nga_tu.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,0,0,0,N/A,N/A,N/A,PASS,Unconfirmed upload must emit 0 violations and never write to DB.
+Download.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,0,0,0,N/A,N/A,N/A,PASS,Unconfirmed upload must emit 0 violations and never write to DB.
+test_traffic.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,0,0,0,N/A,N/A,N/A,PASS,Unconfirmed upload must emit 0 violations and never write to DB.
+cctv_6s_h264.mp4,admin_confirmed_real_video_temp_db,ADMIN_CONFIRMED,1,0,0,no,UNKNOWN,False,PARTIAL,Real CCTV motorbike crossing stop-line under RED on temp SQLite DB with manual GT Admin confirmation.

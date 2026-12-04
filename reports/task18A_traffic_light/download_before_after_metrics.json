@@ -1,0 +1,152 @@
+{
+  "video": "Download.mp4",
+  "elapsed_sec": 34.02,
+  "before": {
+    "total_frames": 452,
+    "frame_accuracy_pct": 68.36,
+    "detection_recall_pct": 68.36,
+    "unknown_rate_pct": 31.64,
+    "flicker_count": 4,
+    "per_class": {
+      "red": {
+        "support": 303,
+        "tp": 162,
+        "fp": 0,
+        "fn": 141,
+        "precision": 1.0,
+        "recall": 0.5347,
+        "f1": 0.6968
+      },
+      "yellow": {
+        "support": 105,
+        "tp": 104,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9905,
+        "f1": 0.9952
+      },
+      "green": {
+        "support": 44,
+        "tp": 43,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9773,
+        "f1": 0.9885
+      }
+    },
+    "transitions": [
+      {
+        "transition": "green->yellow",
+        "gt_frame": 44,
+        "gt_timestamp": 1.47,
+        "detected_frame": 45,
+        "detected_timestamp": 1.503,
+        "latency_frames": 1,
+        "latency_ms": 33.4,
+        "detected": true
+      },
+      {
+        "transition": "yellow->red",
+        "gt_frame": 149,
+        "gt_timestamp": 4.978,
+        "detected_frame": 150,
+        "detected_timestamp": 5.011,
+        "latency_frames": 1,
+        "latency_ms": 33.4,
+        "detected": true
+      }
+    ]
+  },
+  "after": {
+    "total_frames": 452,
+    "frame_accuracy_pct": 99.34,
+    "detection_recall_pct": 99.34,
+    "unknown_rate_pct": 0.66,
+    "flicker_count": 0,
+    "per_class": {
+      "red": {
+        "support": 303,
+        "tp": 302,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9967,
+        "f1": 0.9983
+      },
+      "yellow": {
+        "support": 105,
+        "tp": 104,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9905,
+        "f1": 0.9952
+      },
+      "green": {
+        "support": 44,
+        "tp": 43,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9773,
+        "f1": 0.9885
+      }
+    },
+    "transitions": [
+      {
+        "transition": "green->yellow",
+        "gt_frame": 44,
+        "gt_timestamp": 1.47,
+        "detected_frame": 45,
+        "detected_timestamp": 1.503,
+        "latency_frames": 1,
+        "latency_ms": 33.4,
+        "detected": true
+      },
+      {
+        "transition": "yellow->red",
+        "gt_frame": 149,
+        "gt_timestamp": 4.978,
+        "detected_frame": 150,
+        "detected_timestamp": 5.011,
+        "latency_frames": 1,
+        "latency_ms": 33.4,
+        "detected": true
+      }
+    ]
+  },
+  "intervals_after": [
+    {
+      "state": "unknown",
+      "start": 0.0,
+      "end": 0.033407079646017704
+    },
+    {
+      "state": "green",
+      "start": 0.033407079646017704,
+      "end": 1.4699115044247788
+    },
+    {
+      "state": "unknown",
+      "start": 1.4699115044247788,
+      "end": 1.5033185840707965
+    },
+    {
+      "state": "yellow",
+      "start": 1.5033185840707965,
+      "end": 4.977654867256637
+    },
+    {
+      "state": "unknown",
+      "start": 4.977654867256637,
+      "end": 5.011061946902655
+    },
+    {
+      "state": "red",
+      "start": 5.011061946902655,
+      "end": 15.100000000000001
+    }
+  ]
+}

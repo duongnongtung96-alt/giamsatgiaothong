@@ -1,0 +1,5 @@
+video,violation_id,track_id,vehicle_type,plate_crop_detected,plate_crop_dims,raw_ocr,normalized_plate,ocr_confidence,ocr_validation_status,corridor_id
+1795532625410_213613169602811173_4786259612591525823.mp4,1,2,car,True,"[65, 40]",OO A,UNKNOWN,0.015,unverified,corridor_up_01
+1795532625420_213613169602811173_4786259612591525823.mp4,1,2,car,True,"[67, 28]",3,UNKNOWN,0.0,unverified,corridor_up_01
+1795532625428_213613169602811173_4786259612591525823.mp4,1,1,car,True,"[49, 36]",AL,UNKNOWN,0.13,unverified,corridor_up_01
+cctv_6s_h264.mp4,1,5,motorcycle,True,"[10, 9]",UNKNOWN,UNKNOWN,0.0,unverified,corridor_up_01

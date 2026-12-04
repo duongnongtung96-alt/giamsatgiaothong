@@ -1,0 +1,340 @@
+﻿sample_id,source_media,group,plate_raw_w,plate_raw_h,fair_psm,variant,raw_ocr,ocr_conf,normalized,format_valid,trusted,final_plate,reason,elapsed_ms
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.3
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,131.4
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,C_gray_clahe,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,148.65
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,141.54
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,E_sharpen,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,142.31
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,F_adaptive_thresh,S VV,0.0,SVV,False,False,UNKNOWN,invalid_vn_plate_format,201.48
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,190.29
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,285.47
+S001,cctv_6s_h264.mp4,F_insufficient_info,7,5,6,I_twoline_split_H,- 7,0.0,7,False,False,UNKNOWN,invalid_vn_plate_format,524.82
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,A_original,189426,0.0,189426,False,False,UNKNOWN,invalid_vn_plate_format,135.35
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,B_pad_resize,59-42 89426,0.0,5942-894.26,False,False,UNKNOWN,invalid_vn_plate_format,134.17
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,C_gray_clahe,59-K2 69426,0.0,59K2-694.26,True,False,UNKNOWN,below_confidence_threshold,131.9
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,D_bilateral_denoise,59-K2P 89426,0.05,59K2P89426,False,False,UNKNOWN,invalid_vn_plate_format,142.26
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,E_sharpen,E 39426,0.0,E39426,False,False,UNKNOWN,invalid_vn_plate_format,140.29
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,F_adaptive_thresh,H92 -189426-,0.0,H921-894.26,False,False,UNKNOWN,invalid_vn_plate_format,140.29
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,G_deskew_resize,59-K2 89426,0.525,59K2-894.26,True,False,UNKNOWN,below_confidence_threshold,128.18
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,H_combo_deskew_clahe_denoise_sharpen,59-K2 89426,0.21,59K2-894.26,True,False,UNKNOWN,below_confidence_threshold,120.92
+S002,giao_thong_nga_tu.mp4,C_tilted_perspective,48,38,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,269.07
+S003,Download.mp4,F_insufficient_info,17,16,6,A_original,4,0.0,4,False,False,UNKNOWN,invalid_vn_plate_format,116.13
+S003,Download.mp4,F_insufficient_info,17,16,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.59
+S003,Download.mp4,F_insufficient_info,17,16,6,C_gray_clahe,LA,0.21,LA,False,False,UNKNOWN,invalid_vn_plate_format,119.55
+S003,Download.mp4,F_insufficient_info,17,16,6,D_bilateral_denoise,LA,0.36,LA,False,False,UNKNOWN,invalid_vn_plate_format,119.56
+S003,Download.mp4,F_insufficient_info,17,16,6,E_sharpen,LA,0.23,LA,False,False,UNKNOWN,invalid_vn_plate_format,116.54
+S003,Download.mp4,F_insufficient_info,17,16,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.97
+S003,Download.mp4,F_insufficient_info,17,16,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.01
+S003,Download.mp4,F_insufficient_info,17,16,6,H_combo_deskew_clahe_denoise_sharpen,LA,0.39,LA,False,False,UNKNOWN,invalid_vn_plate_format,120.07
+S003,Download.mp4,F_insufficient_info,17,16,6,I_twoline_split_H,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,249.1
+S004,Download.mp4,F_insufficient_info,15,13,6,A_original,A,0.52,A,False,False,UNKNOWN,invalid_vn_plate_format,178.0
+S004,Download.mp4,F_insufficient_info,15,13,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.35
+S004,Download.mp4,F_insufficient_info,15,13,6,C_gray_clahe,A,0.0,A,False,False,UNKNOWN,invalid_vn_plate_format,118.35
+S004,Download.mp4,F_insufficient_info,15,13,6,D_bilateral_denoise,I -,0.0,I,False,False,UNKNOWN,invalid_vn_plate_format,118.94
+S004,Download.mp4,F_insufficient_info,15,13,6,E_sharpen,A,0.0,A,False,False,UNKNOWN,invalid_vn_plate_format,117.16
+S004,Download.mp4,F_insufficient_info,15,13,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.4
+S004,Download.mp4,F_insufficient_info,15,13,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,111.21
+S004,Download.mp4,F_insufficient_info,15,13,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.0
+S004,Download.mp4,F_insufficient_info,15,13,6,I_twoline_split_H,- -,0.37,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,255.21
+S005,Download.mp4,F_insufficient_info,3,2,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.57
+S005,Download.mp4,F_insufficient_info,3,2,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.86
+S005,Download.mp4,F_insufficient_info,3,2,6,C_gray_clahe,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.56
+S005,Download.mp4,F_insufficient_info,3,2,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.74
+S005,Download.mp4,F_insufficient_info,3,2,6,E_sharpen,7,0.0,7,False,False,UNKNOWN,invalid_vn_plate_format,117.74
+S005,Download.mp4,F_insufficient_info,3,2,6,F_adaptive_thresh,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.75
+S005,Download.mp4,F_insufficient_info,3,2,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.79
+S005,Download.mp4,F_insufficient_info,3,2,6,H_combo_deskew_clahe_denoise_sharpen,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.09
+S005,Download.mp4,F_insufficient_info,3,2,6,I_twoline_split_H,- TS,0.39,TS,False,False,UNKNOWN,invalid_vn_plate_format,254.73
+S006,Download.mp4,F_insufficient_info,18,14,6,A_original,F,0.0,F,False,False,UNKNOWN,invalid_vn_plate_format,118.97
+S006,Download.mp4,F_insufficient_info,18,14,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.0
+S006,Download.mp4,F_insufficient_info,18,14,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.41
+S006,Download.mp4,F_insufficient_info,18,14,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.48
+S006,Download.mp4,F_insufficient_info,18,14,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.95
+S006,Download.mp4,F_insufficient_info,18,14,6,F_adaptive_thresh,5,0.0,5,False,False,UNKNOWN,invalid_vn_plate_format,118.75
+S006,Download.mp4,F_insufficient_info,18,14,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.25
+S006,Download.mp4,F_insufficient_info,18,14,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.08
+S006,Download.mp4,F_insufficient_info,18,14,6,I_twoline_split_H,SS,0.05,SS,False,False,UNKNOWN,invalid_vn_plate_format,252.1
+S007,Download.mp4,F_insufficient_info,9,6,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.01
+S007,Download.mp4,F_insufficient_info,9,6,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.51
+S007,Download.mp4,F_insufficient_info,9,6,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.68
+S007,Download.mp4,F_insufficient_info,9,6,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.82
+S007,Download.mp4,F_insufficient_info,9,6,6,E_sharpen,Y,0.0,Y,False,False,UNKNOWN,invalid_vn_plate_format,116.22
+S007,Download.mp4,F_insufficient_info,9,6,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.67
+S007,Download.mp4,F_insufficient_info,9,6,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,111.65
+S007,Download.mp4,F_insufficient_info,9,6,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.47
+S007,Download.mp4,F_insufficient_info,9,6,6,I_twoline_split_H,J,0.46,J,False,False,UNKNOWN,invalid_vn_plate_format,242.22
+S008,Download.mp4,F_insufficient_info,17,14,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.42
+S008,Download.mp4,F_insufficient_info,17,14,6,B_pad_resize,A,0.33,A,False,False,UNKNOWN,invalid_vn_plate_format,124.32
+S008,Download.mp4,F_insufficient_info,17,14,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.61
+S008,Download.mp4,F_insufficient_info,17,14,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.64
+S008,Download.mp4,F_insufficient_info,17,14,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.88
+S008,Download.mp4,F_insufficient_info,17,14,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.12
+S008,Download.mp4,F_insufficient_info,17,14,6,G_deskew_resize,A,0.43,A,False,False,UNKNOWN,invalid_vn_plate_format,120.92
+S008,Download.mp4,F_insufficient_info,17,14,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.97
+S008,Download.mp4,F_insufficient_info,17,14,6,I_twoline_split_H,OO,0.0,OO,False,False,UNKNOWN,invalid_vn_plate_format,248.37
+S009,Download.mp4,F_insufficient_info,18,16,6,A_original,P,0.0,P,False,False,UNKNOWN,invalid_vn_plate_format,119.56
+S009,Download.mp4,F_insufficient_info,18,16,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.72
+S009,Download.mp4,F_insufficient_info,18,16,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,141.21
+S009,Download.mp4,F_insufficient_info,18,16,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,132.43
+S009,Download.mp4,F_insufficient_info,18,16,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.73
+S009,Download.mp4,F_insufficient_info,18,16,6,F_adaptive_thresh,0- 1,0.0,01,False,False,UNKNOWN,invalid_vn_plate_format,133.86
+S009,Download.mp4,F_insufficient_info,18,16,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.21
+S009,Download.mp4,F_insufficient_info,18,16,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,132.98
+S009,Download.mp4,F_insufficient_info,18,16,6,I_twoline_split_H,F,0.0,F,False,False,UNKNOWN,invalid_vn_plate_format,270.72
+S010,Download.mp4,F_insufficient_info,4,12,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,154.39
+S010,Download.mp4,F_insufficient_info,4,12,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,196.82
+S010,Download.mp4,F_insufficient_info,4,12,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,280.51
+S010,Download.mp4,F_insufficient_info,4,12,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,218.97
+S010,Download.mp4,F_insufficient_info,4,12,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,227.9
+S010,Download.mp4,F_insufficient_info,4,12,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,139.3
+S010,Download.mp4,F_insufficient_info,4,12,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,137.14
+S010,Download.mp4,F_insufficient_info,4,12,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,171.97
+S010,Download.mp4,F_insufficient_info,4,12,6,I_twoline_split_H,B 2,0.09,B2,False,False,UNKNOWN,invalid_vn_plate_format,276.48
+S011,Download.mp4,F_insufficient_info,20,18,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,128.56
+S011,Download.mp4,F_insufficient_info,20,18,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.29
+S011,Download.mp4,F_insufficient_info,20,18,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.71
+S011,Download.mp4,F_insufficient_info,20,18,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.28
+S011,Download.mp4,F_insufficient_info,20,18,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,125.08
+S011,Download.mp4,F_insufficient_info,20,18,6,F_adaptive_thresh,L T,0.0,LT,False,False,UNKNOWN,invalid_vn_plate_format,133.65
+S011,Download.mp4,F_insufficient_info,20,18,6,G_deskew_resize,I,0.21,I,False,False,UNKNOWN,invalid_vn_plate_format,134.42
+S011,Download.mp4,F_insufficient_info,20,18,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.05
+S011,Download.mp4,F_insufficient_info,20,18,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,282.49
+S012,Download.mp4,F_insufficient_info,16,15,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.17
+S012,Download.mp4,F_insufficient_info,16,15,6,B_pad_resize,P,0.0,P,False,False,UNKNOWN,invalid_vn_plate_format,133.17
+S012,Download.mp4,F_insufficient_info,16,15,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.79
+S012,Download.mp4,F_insufficient_info,16,15,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.58
+S012,Download.mp4,F_insufficient_info,16,15,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.16
+S012,Download.mp4,F_insufficient_info,16,15,6,F_adaptive_thresh,P EE 2T,0.0,PEE2T,False,False,UNKNOWN,invalid_vn_plate_format,136.13
+S012,Download.mp4,F_insufficient_info,16,15,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.75
+S012,Download.mp4,F_insufficient_info,16,15,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.3
+S012,Download.mp4,F_insufficient_info,16,15,6,I_twoline_split_H,P,0.0,P,False,False,UNKNOWN,invalid_vn_plate_format,264.58
+S013,Download.mp4,F_insufficient_info,16,5,7,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.77
+S013,Download.mp4,F_insufficient_info,16,5,7,B_pad_resize,87,0.0,87,False,False,UNKNOWN,invalid_vn_plate_format,118.45
+S013,Download.mp4,F_insufficient_info,16,5,7,C_gray_clahe,6O,0.0,6O,False,False,UNKNOWN,invalid_vn_plate_format,120.84
+S013,Download.mp4,F_insufficient_info,16,5,7,D_bilateral_denoise,TT,0.34,TT,False,False,UNKNOWN,invalid_vn_plate_format,119.45
+S013,Download.mp4,F_insufficient_info,16,5,7,E_sharpen,TT,0.27,TT,False,False,UNKNOWN,invalid_vn_plate_format,115.81
+S013,Download.mp4,F_insufficient_info,16,5,7,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.07
+S013,Download.mp4,F_insufficient_info,16,5,7,G_deskew_resize,2TTE,0.0,2TTE,False,False,UNKNOWN,invalid_vn_plate_format,118.53
+S013,Download.mp4,F_insufficient_info,16,5,7,H_combo_deskew_clahe_denoise_sharpen,TT,0.3,TT,False,False,UNKNOWN,invalid_vn_plate_format,119.29
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.47
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,B_pad_resize,X,0.0,X,False,False,UNKNOWN,invalid_vn_plate_format,120.13
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,C_gray_clahe,59-X3 08050,0.795,59X3-080.50,True,True,59X3-080.50,ok,141.82
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,D_bilateral_denoise,59-X3 08050,0.83,59X3-080.50,True,True,59X3-080.50,ok,129.76
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,E_sharpen,59-X3 08050,0.47,59X3-080.50,True,False,UNKNOWN,below_confidence_threshold,132.32
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,F_adaptive_thresh,J 153-3- 408050- N,0.0,J1533408050N,False,False,UNKNOWN,invalid_vn_plate_format,140.33
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,G_deskew_resize,- L G05,0.0733,LG05,False,False,UNKNOWN,invalid_vn_plate_format,127.13
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.35
+S014,test_traffic.mp4,C_tilted_perspective,76,51,6,I_twoline_split_H,- L MEUEL,0.47,LMEUEL,False,False,UNKNOWN,invalid_vn_plate_format,291.66
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,172.22
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.91
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.34
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.97
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.1
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,F_adaptive_thresh,ZBLSLE 7-,0.18,ZBLSLE7,False,False,UNKNOWN,invalid_vn_plate_format,135.92
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,G_deskew_resize,--,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.98
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.85
+S015,test_traffic.mp4,C_tilted_perspective,121,80,6,I_twoline_split_H,T1-EAY -,0.0,T1EAY,False,False,UNKNOWN,invalid_vn_plate_format,251.25
+S016,test_traffic.mp4,E_two_line,53,44,6,A_original,S,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,153.69
+S016,test_traffic.mp4,E_two_line,53,44,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.62
+S016,test_traffic.mp4,E_two_line,53,44,6,C_gray_clahe,5982 92006,0.055,5982-920.06,False,False,UNKNOWN,invalid_vn_plate_format,124.02
+S016,test_traffic.mp4,E_two_line,53,44,6,D_bilateral_denoise,59452,0.28,59452,False,False,UNKNOWN,invalid_vn_plate_format,116.0
+S016,test_traffic.mp4,E_two_line,53,44,6,E_sharpen,S982 992006,0.0,S982992006,False,False,UNKNOWN,invalid_vn_plate_format,127.78
+S016,test_traffic.mp4,E_two_line,53,44,6,F_adaptive_thresh,NL 9452 192006 P,0.1125,NL9452192006P,False,False,UNKNOWN,invalid_vn_plate_format,133.72
+S016,test_traffic.mp4,E_two_line,53,44,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,111.54
+S016,test_traffic.mp4,E_two_line,53,44,6,H_combo_deskew_clahe_denoise_sharpen,S982 92006,0.095,S982-920.06,False,False,UNKNOWN,invalid_vn_plate_format,125.03
+S016,test_traffic.mp4,E_two_line,53,44,6,I_twoline_split_H,5952 92006,0.0,5952-920.06,False,False,UNKNOWN,invalid_vn_plate_format,259.03
+S017,test_traffic.mp4,E_two_line,73,63,6,A_original,Y4,0.0,Y4,False,False,UNKNOWN,invalid_vn_plate_format,115.63
+S017,test_traffic.mp4,E_two_line,73,63,6,B_pad_resize,4,0.72,4,False,False,UNKNOWN,invalid_vn_plate_format,121.57
+S017,test_traffic.mp4,E_two_line,73,63,6,C_gray_clahe,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.3
+S017,test_traffic.mp4,E_two_line,73,63,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.91
+S017,test_traffic.mp4,E_two_line,73,63,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,150.97
+S017,test_traffic.mp4,E_two_line,73,63,6,F_adaptive_thresh,- S - WLI G 7,0.145,SWLIG7,False,False,UNKNOWN,invalid_vn_plate_format,150.58
+S017,test_traffic.mp4,E_two_line,73,63,6,G_deskew_resize,4,0.53,4,False,False,UNKNOWN,invalid_vn_plate_format,120.66
+S017,test_traffic.mp4,E_two_line,73,63,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.43
+S017,test_traffic.mp4,E_two_line,73,63,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,257.95
+S018,test_traffic.mp4,E_two_line,99,82,6,A_original,CE 280 JU,0.3633,CE280JU,False,False,UNKNOWN,invalid_vn_plate_format,132.95
+S018,test_traffic.mp4,E_two_line,99,82,6,B_pad_resize,AI 59-23 280,0.3367,AI59-232.80,False,False,UNKNOWN,invalid_vn_plate_format,199.09
+S018,test_traffic.mp4,E_two_line,99,82,6,C_gray_clahe,AJ 59-23 128030,0.1967,AJ5923128030,False,False,UNKNOWN,invalid_vn_plate_format,139.49
+S018,test_traffic.mp4,E_two_line,99,82,6,D_bilateral_denoise,AJ 59-9 280,0.6233,AJ5-992.80,False,False,UNKNOWN,invalid_vn_plate_format,127.12
+S018,test_traffic.mp4,E_two_line,99,82,6,E_sharpen,A 59-13 28030,0.2933,A591328030,False,False,UNKNOWN,invalid_vn_plate_format,125.15
+S018,test_traffic.mp4,E_two_line,99,82,6,F_adaptive_thresh,ST - 428030 I,0.095,ST42-803.0I,False,False,UNKNOWN,invalid_vn_plate_format,128.39
+S018,test_traffic.mp4,E_two_line,99,82,6,G_deskew_resize,J 59-23 280,0.3733,J59-232.80,False,False,UNKNOWN,invalid_vn_plate_format,130.61
+S018,test_traffic.mp4,E_two_line,99,82,6,H_combo_deskew_clahe_denoise_sharpen,AJ 59-03 28030,0.2033,AJ590328030,False,False,UNKNOWN,invalid_vn_plate_format,125.82
+S018,test_traffic.mp4,E_two_line,99,82,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,274.27
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,162.98
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.58
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.34
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.57
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.18
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,F_adaptive_thresh,P,0.0,P,False,False,UNKNOWN,invalid_vn_plate_format,121.18
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,G_deskew_resize,-,0.26,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.16
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.36
+S019,test_traffic.mp4,C_tilted_perspective,64,52,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,251.38
+S020,test_traffic.mp4,E_two_line,47,37,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.95
+S020,test_traffic.mp4,E_two_line,47,37,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.67
+S020,test_traffic.mp4,E_two_line,47,37,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.39
+S020,test_traffic.mp4,E_two_line,47,37,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.31
+S020,test_traffic.mp4,E_two_line,47,37,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.64
+S020,test_traffic.mp4,E_two_line,47,37,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.01
+S020,test_traffic.mp4,E_two_line,47,37,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.59
+S020,test_traffic.mp4,E_two_line,47,37,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.13
+S020,test_traffic.mp4,E_two_line,47,37,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,239.75
+S021,test_traffic.mp4,E_two_line,37,40,6,A_original,2,0.3,2,False,False,UNKNOWN,invalid_vn_plate_format,117.77
+S021,test_traffic.mp4,E_two_line,37,40,6,B_pad_resize,Q,0.0,Q,False,False,UNKNOWN,invalid_vn_plate_format,120.72
+S021,test_traffic.mp4,E_two_line,37,40,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.6
+S021,test_traffic.mp4,E_two_line,37,40,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.14
+S021,test_traffic.mp4,E_two_line,37,40,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.79
+S021,test_traffic.mp4,E_two_line,37,40,6,F_adaptive_thresh,-- L,0.0,L,False,False,UNKNOWN,invalid_vn_plate_format,122.26
+S021,test_traffic.mp4,E_two_line,37,40,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.03
+S021,test_traffic.mp4,E_two_line,37,40,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.75
+S021,test_traffic.mp4,E_two_line,37,40,6,I_twoline_split_H,YY,0.0,YY,False,False,UNKNOWN,invalid_vn_plate_format,250.21
+S022,test_traffic.mp4,E_two_line,56,42,6,A_original,R,0.0,R,False,False,UNKNOWN,invalid_vn_plate_format,155.01
+S022,test_traffic.mp4,E_two_line,56,42,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.62
+S022,test_traffic.mp4,E_two_line,56,42,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.42
+S022,test_traffic.mp4,E_two_line,56,42,6,D_bilateral_denoise,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.61
+S022,test_traffic.mp4,E_two_line,56,42,6,E_sharpen,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.13
+S022,test_traffic.mp4,E_two_line,56,42,6,F_adaptive_thresh,P 8 5,0.0,P85,False,False,UNKNOWN,invalid_vn_plate_format,135.98
+S022,test_traffic.mp4,E_two_line,56,42,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.63
+S022,test_traffic.mp4,E_two_line,56,42,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.76
+S022,test_traffic.mp4,E_two_line,56,42,6,I_twoline_split_H,23A9,0.0,23A9,False,False,UNKNOWN,invalid_vn_plate_format,266.5
+S023,test_traffic.mp4,E_two_line,56,45,6,A_original,V7,0.41,V7,False,False,UNKNOWN,invalid_vn_plate_format,116.59
+S023,test_traffic.mp4,E_two_line,56,45,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.36
+S023,test_traffic.mp4,E_two_line,56,45,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.33
+S023,test_traffic.mp4,E_two_line,56,45,6,D_bilateral_denoise,L,0.0,L,False,False,UNKNOWN,invalid_vn_plate_format,118.85
+S023,test_traffic.mp4,E_two_line,56,45,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,117.32
+S023,test_traffic.mp4,E_two_line,56,45,6,F_adaptive_thresh,SF PLL L PO,0.23,SFP-LLL.PO,False,False,UNKNOWN,invalid_vn_plate_format,134.62
+S023,test_traffic.mp4,E_two_line,56,45,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.65
+S023,test_traffic.mp4,E_two_line,56,45,6,H_combo_deskew_clahe_denoise_sharpen,L,0.0,L,False,False,UNKNOWN,invalid_vn_plate_format,116.97
+S023,test_traffic.mp4,E_two_line,56,45,6,I_twoline_split_H,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,249.15
+S024,test_traffic.mp4,E_two_line,54,48,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,159.11
+S024,test_traffic.mp4,E_two_line,54,48,6,B_pad_resize,60-89 9,0.605,60899,False,False,UNKNOWN,invalid_vn_plate_format,173.85
+S024,test_traffic.mp4,E_two_line,54,48,6,C_gray_clahe,60-89 787 36 O7,0.4225,608978736O7,False,False,UNKNOWN,invalid_vn_plate_format,172.37
+S024,test_traffic.mp4,E_two_line,54,48,6,D_bilateral_denoise,60-89 CATAT 97,0.2967,6089CATAT97,False,False,UNKNOWN,invalid_vn_plate_format,140.27
+S024,test_traffic.mp4,E_two_line,54,48,6,E_sharpen,1B 60-89 178736 O7,0.045,1B6089178736O7,False,False,UNKNOWN,invalid_vn_plate_format,130.0
+S024,test_traffic.mp4,E_two_line,54,48,6,F_adaptive_thresh,W4 4 0-89 OFA,0.075,W440-89O.FA,False,False,UNKNOWN,invalid_vn_plate_format,133.7
+S024,test_traffic.mp4,E_two_line,54,48,6,G_deskew_resize,B,0.0,B,False,False,UNKNOWN,invalid_vn_plate_format,131.04
+S024,test_traffic.mp4,E_two_line,54,48,6,H_combo_deskew_clahe_denoise_sharpen,60-89 78736 7,0.2767,6089787367,False,False,UNKNOWN,invalid_vn_plate_format,143.62
+S024,test_traffic.mp4,E_two_line,54,48,6,I_twoline_split_H,OK J,0.38,OKJ,False,False,UNKNOWN,invalid_vn_plate_format,342.97
+S025,test_traffic.mp4,E_two_line,68,59,6,A_original,F,0.0,F,False,False,UNKNOWN,invalid_vn_plate_format,146.25
+S025,test_traffic.mp4,E_two_line,68,59,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.58
+S025,test_traffic.mp4,E_two_line,68,59,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.92
+S025,test_traffic.mp4,E_two_line,68,59,6,D_bilateral_denoise,A1,0.0,A1,False,False,UNKNOWN,invalid_vn_plate_format,146.19
+S025,test_traffic.mp4,E_two_line,68,59,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.8
+S025,test_traffic.mp4,E_two_line,68,59,6,F_adaptive_thresh,SV5,0.0,SV5,False,False,UNKNOWN,invalid_vn_plate_format,132.92
+S025,test_traffic.mp4,E_two_line,68,59,6,G_deskew_resize,7,0.46,7,False,False,UNKNOWN,invalid_vn_plate_format,123.96
+S025,test_traffic.mp4,E_two_line,68,59,6,H_combo_deskew_clahe_denoise_sharpen,S,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,137.66
+S025,test_traffic.mp4,E_two_line,68,59,6,I_twoline_split_H,2,0.0,2,False,False,UNKNOWN,invalid_vn_plate_format,273.61
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.06
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.28
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.23
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.33
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.63
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,F_adaptive_thresh,- Y - TRI,0.1975,YTRI,False,False,UNKNOWN,invalid_vn_plate_format,129.76
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.22
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.38
+S026,videoTest (1).mp4,F_insufficient_info,20,15,6,I_twoline_split_H,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,258.52
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.34
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,B_pad_resize,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.25
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,C_gray_clahe,-O -,0.0,O,False,False,UNKNOWN,invalid_vn_plate_format,119.45
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.38
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,E_sharpen,-,0.04,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,119.09
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,F_adaptive_thresh,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.65
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.35
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.29
+S027,videoTest (1).mp4,F_insufficient_info,7,5,6,I_twoline_split_H,S,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,240.95
+S028,videoTest (1).mp4,E_two_line,28,23,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.29
+S028,videoTest (1).mp4,E_two_line,28,23,6,B_pad_resize,SO 1706,0.0,SO1706,False,False,UNKNOWN,invalid_vn_plate_format,131.87
+S028,videoTest (1).mp4,E_two_line,28,23,6,C_gray_clahe,1,0.0,1,False,False,UNKNOWN,invalid_vn_plate_format,122.9
+S028,videoTest (1).mp4,E_two_line,28,23,6,D_bilateral_denoise,L,0.0,L,False,False,UNKNOWN,invalid_vn_plate_format,125.57
+S028,videoTest (1).mp4,E_two_line,28,23,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.87
+S028,videoTest (1).mp4,E_two_line,28,23,6,F_adaptive_thresh,T 34 RA END,0.055,T34-RAE.ND,False,False,UNKNOWN,invalid_vn_plate_format,136.57
+S028,videoTest (1).mp4,E_two_line,28,23,6,G_deskew_resize,AS,0.0,AS,False,False,UNKNOWN,invalid_vn_plate_format,123.44
+S028,videoTest (1).mp4,E_two_line,28,23,6,H_combo_deskew_clahe_denoise_sharpen,1,0.0,1,False,False,UNKNOWN,invalid_vn_plate_format,121.1
+S028,videoTest (1).mp4,E_two_line,28,23,6,I_twoline_split_H,OR,0.15,OR,False,False,UNKNOWN,invalid_vn_plate_format,254.27
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.49
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.15
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.55
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,D_bilateral_denoise,J,0.0,J,False,False,UNKNOWN,invalid_vn_plate_format,120.56
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,E_sharpen,I,0.0,I,False,False,UNKNOWN,invalid_vn_plate_format,119.37
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,F_adaptive_thresh,TR 7 1,0.1933,TR71,False,False,UNKNOWN,invalid_vn_plate_format,124.53
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,121.67
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,H_combo_deskew_clahe_denoise_sharpen,J,0.0,J,False,False,UNKNOWN,invalid_vn_plate_format,123.92
+S029,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,36,24,6,I_twoline_split_H,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,249.39
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,125.38
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.2
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,120.73
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,D_bilateral_denoise,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.25
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,113.57
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.0
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,128.46
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,122.38
+S030,0eff09e71fd14a17affc3e5fe4fd9fa2_1790861493090_213613169602811173_g3002204174352851322_ed6222c3e209c8cc586998df66bd1c78.jpg,E_two_line,47,47,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,258.68
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.75
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,B_pad_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,116.01
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.49
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,D_bilateral_denoise,A Z,0.065,AZ,False,False,UNKNOWN,invalid_vn_plate_format,139.23
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,E_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.91
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,F_adaptive_thresh,UNS ST VATKA8,0.1433,UNSSTVATKA8,False,False,UNKNOWN,invalid_vn_plate_format,135.54
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,114.92
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,112.95
+S031,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,133,96,6,I_twoline_split_H,LT1-EY,0.0,LT1EY,False,False,UNKNOWN,invalid_vn_plate_format,248.75
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,A_original,G,0.0,G,False,False,UNKNOWN,invalid_vn_plate_format,118.72
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,B_pad_resize,- S - S,0.0675,SS,False,False,UNKNOWN,invalid_vn_plate_format,131.16
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.75
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,D_bilateral_denoise,HE 18050 - -,0.1525,HE18050,False,False,UNKNOWN,invalid_vn_plate_format,138.38
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,E_sharpen,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,132.08
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,F_adaptive_thresh,U TV 99-13- E,0.0,UTV-991.3E,False,False,UNKNOWN,invalid_vn_plate_format,136.77
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,G_deskew_resize,- N -- S,0.2525,NS,False,False,UNKNOWN,invalid_vn_plate_format,132.45
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,H_combo_deskew_clahe_denoise_sharpen,LS -H 18050 - -,0.144,LSH-180.50,False,False,UNKNOWN,invalid_vn_plate_format,141.55
+S032,200261fa8322444990c123646862e9c7_sample.jpg,D_low_light_or_glare,105,76,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,250.83
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,A_original,59-13 28050,0.17,5913-280.50,False,False,UNKNOWN,invalid_vn_plate_format,127.86
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,B_pad_resize,S,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,121.37
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,C_gray_clahe,W 4,0.155,W4,False,False,UNKNOWN,invalid_vn_plate_format,127.01
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,D_bilateral_denoise,S,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,124.24
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,E_sharpen,S L 99-19 750 ID Y,0.4033,SL9919750IDY,False,False,UNKNOWN,invalid_vn_plate_format,129.99
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,F_adaptive_thresh,SG M 428030,0.0967,SGM4-280.30,False,False,UNKNOWN,invalid_vn_plate_format,128.92
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,G_deskew_resize,260 K,0.715,260K,False,False,UNKNOWN,invalid_vn_plate_format,120.76
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,H_combo_deskew_clahe_denoise_sharpen,S 280 Y,0.35,S280Y,False,False,UNKNOWN,invalid_vn_plate_format,128.22
+S033,200261fa8322444990c123646862e9c7_sample.jpg,E_two_line,101,89,6,I_twoline_split_H,S 2,0.195,S2,False,False,UNKNOWN,invalid_vn_plate_format,247.32
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,A_original,M,0.0,M,False,False,UNKNOWN,invalid_vn_plate_format,140.27
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,B_pad_resize,70-B1 4267350,0.08,70B14267350,False,False,UNKNOWN,invalid_vn_plate_format,162.26
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,C_gray_clahe,J20-B1,0.0,J20B1,False,False,UNKNOWN,invalid_vn_plate_format,129.77
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,D_bilateral_denoise,70-81,0.05,7081,False,False,UNKNOWN,invalid_vn_plate_format,135.58
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,E_sharpen,20-81 426735-,0.17,2081426735,False,False,UNKNOWN,invalid_vn_plate_format,147.6
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,124.62
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,G_deskew_resize,20-B1,0.85,20B1,False,False,UNKNOWN,invalid_vn_plate_format,153.77
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,H_combo_deskew_clahe_denoise_sharpen,20-B1L,0.0,20B1L,False,False,UNKNOWN,invalid_vn_plate_format,136.64
+S034,20182c6906574207ba600d442e3b2a33_1793755681747_213613169602811173_g3002204174352851322_2c57caaeb0d373e9d41277448b4be08c.jpg,E_two_line,294,229,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,258.8
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,A_original,20A-15546,0.0,20A-155.46,True,False,UNKNOWN,below_confidence_threshold,206.46
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,B_pad_resize,T20A-15506,0.0,T20A-155.06,False,False,UNKNOWN,invalid_vn_plate_format,223.87
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,C_gray_clahe,T20A-15526,0.0,T20A-155.26,False,False,UNKNOWN,invalid_vn_plate_format,161.62
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,D_bilateral_denoise,T20A-15526,0.0,T20A-155.26,False,False,UNKNOWN,invalid_vn_plate_format,168.31
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,E_sharpen,T20A-15526,0.0,T20A-155.26,False,False,UNKNOWN,invalid_vn_plate_format,162.07
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,F_adaptive_thresh,T20A-1556,0.0,T20-A15.56,False,False,UNKNOWN,invalid_vn_plate_format,137.55
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,G_deskew_resize,T20A-15546,0.0,T20A-155.46,False,False,UNKNOWN,invalid_vn_plate_format,187.05
+S035,61224cac9f25430da63f1a81e749c744_Biển số Việt Nam_ Bản gốc và hiệu chỉnh.png,A_clear_large,762,248,7,H_combo_deskew_clahe_denoise_sharpen,T20A-15526,0.0,T20A-155.26,False,False,UNKNOWN,invalid_vn_plate_format,254.18
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,A_original,J2557,0.0,J2557,False,False,UNKNOWN,invalid_vn_plate_format,141.53
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,B_pad_resize,F,0.0,F,False,False,UNKNOWN,invalid_vn_plate_format,151.78
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,C_gray_clahe,02557 TP,0.0,02557TP,False,False,UNKNOWN,invalid_vn_plate_format,142.46
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,D_bilateral_denoise,- 20-AK 02557,0.0133,20AK-025.57,False,False,UNKNOWN,invalid_vn_plate_format,197.38
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,E_sharpen,20-AK TT,0.005,20AKTT,False,False,UNKNOWN,invalid_vn_plate_format,216.03
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,F_adaptive_thresh,S-,0.0,S,False,False,UNKNOWN,invalid_vn_plate_format,154.11
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,G_deskew_resize,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,126.44
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,H_combo_deskew_clahe_denoise_sharpen,AEL RY TT,0.13,AELRYTT,False,False,UNKNOWN,invalid_vn_plate_format,184.11
+S036,cf8be19d807e41c0ae53178b13a7f269_1793755610151_213613169602811173_g3002204174352851322_207de69e781dea6925660b0c40fecc76.jpg,E_two_line,303,245,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,304.58
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,A_original,51A-17556,0.0,51A-175.56,True,False,UNKNOWN,below_confidence_threshold,122.96
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,B_pad_resize,BIRI7556,0.0,BIR-I75.56,False,False,UNKNOWN,invalid_vn_plate_format,128.12
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,C_gray_clahe,BI17556,0.0,BI17556,False,False,UNKNOWN,invalid_vn_plate_format,120.48
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,D_bilateral_denoise,5 MITE G 6,0.6175,5MITEG6,False,False,UNKNOWN,invalid_vn_plate_format,121.59
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,E_sharpen,5117550,0.21,5117550,False,False,UNKNOWN,invalid_vn_plate_format,123.35
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,F_adaptive_thresh,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,118.22
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,G_deskew_resize,5 M7556,0.54,5M7556,False,False,UNKNOWN,invalid_vn_plate_format,134.09
+S037,e971d6c61b2348c8b7bc89cea025a334_images.jpg,D_low_light_or_glare,159,55,7,H_combo_deskew_clahe_denoise_sharpen,BIAI7556,0.0,BIA-I75.56,False,False,UNKNOWN,invalid_vn_plate_format,132.33
+S038,plate_ocr_temp.png,E_two_line,69,65,6,A_original,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,115.61
+S038,plate_ocr_temp.png,E_two_line,69,65,6,B_pad_resize,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,128.76
+S038,plate_ocr_temp.png,E_two_line,69,65,6,C_gray_clahe,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,123.7
+S038,plate_ocr_temp.png,E_two_line,69,65,6,D_bilateral_denoise,-,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,133.42
+S038,plate_ocr_temp.png,E_two_line,69,65,6,E_sharpen,P,0.0,P,False,False,UNKNOWN,invalid_vn_plate_format,121.61
+S038,plate_ocr_temp.png,E_two_line,69,65,6,F_adaptive_thresh,4 GE TBLE,0.21,4GETBLE,False,False,UNKNOWN,invalid_vn_plate_format,143.45
+S038,plate_ocr_temp.png,E_two_line,69,65,6,G_deskew_resize,7,0.11,7,False,False,UNKNOWN,invalid_vn_plate_format,152.35
+S038,plate_ocr_temp.png,E_two_line,69,65,6,H_combo_deskew_clahe_denoise_sharpen,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,350.96
+S038,plate_ocr_temp.png,E_two_line,69,65,6,I_twoline_split_H,UNKNOWN,0.0,UNKNOWN,False,False,UNKNOWN,empty_ocr_output,445.11

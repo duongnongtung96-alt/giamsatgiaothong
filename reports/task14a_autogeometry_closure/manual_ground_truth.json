@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "author": "Manual pixel-grid visual inspection (Task 14A)",
+    "method": "Independent human visual inspection of extracted video frames with pixel coordinate grids; NOT copied from model or AutoGeometry outputs.",
+    "created_at": "2026-11-24"
+  },
+  "videos": {
+    "cctv_6s_h264.mp4": {
+      "path": "datasets/test_videos/cctv_6s_h264.mp4",
+      "width": 768,
+      "height": 576,
+      "inspection_frames": [5, 15, 25, 35, 45, 85],
+      "road_roi": [40, 140, 620, 140, 720, 576, 0, 576],
+      "lane_roi": [335, 250, 555, 250, 690, 576, 175, 576],
+      "allowed_direction": "up",
+      "signal_roi": [670, 95, 707, 215],
+      "signal_state_observed": "red",
+      "stop_line": [270, 475, 635, 475],
+      "crosswalk_roi": [280, 240, 580, 272],
+      "has_genuine_red_light_crossing": true,
+      "crossing_notes": "Foreground motorbike approaches before stop-line y=475 at f25 (y2~555), crosses y=475 under RED (29->28) between f28-f35 (y2~440), proceeds upward through intersection (f45 y2~360, f85 y2~190)."
+    },
+    "giao_thong_nga_tu.mp4": {
+      "path": "uploads/21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+      "width": 552,
+      "height": 466,
+      "inspection_frames": [5, 25, 45],
+      "road_roi": [0, 100, 430, 100, 515, 466, 0, 466],
+      "lane_roi": [0, 180, 410, 180, 500, 466, 0, 466],
+      "allowed_direction": "up",
+      "signal_roi": [495, 0, 550, 146],
+      "signal_state_observed": "red",
+      "stop_line": [0, 435, 485, 435],
+      "crosswalk_roi": [30, 315, 445, 402],
+      "has_genuine_red_light_crossing": false,
+      "crossing_notes": "Center motorbike (59-K2 894.26) is stationary on crosswalk throughout clip; bottom-left motorbike is stopped before stop-line y=435; background cross-traffic at y=50..135."
+    },
+    "Download.mp4": {
+      "path": "datasets/test_videos/Download.mp4",
+      "width": 768,
+      "height": 576,
+      "inspection_frames": [15, 200, 380],
+      "road_roi": [0, 150, 740, 150, 768, 576, 40, 576],
+      "lane_roi": [200, 175, 530, 175, 710, 576, 70, 576],
+      "crossing_corridor": [120, 145, 620, 145, 620, 225, 120, 225],
+      "allowed_direction": "up",
+      "signal_roi": [500, 68, 582, 106],
+      "signal_state_observed": "yellow_to_red_horizontal_gantry",
+      "stop_line": [65, 512, 460, 512],
+      "crosswalk_roi": [65, 408, 695, 468],
+      "has_genuine_red_light_crossing": false,
+      "crossing_notes": "Horizontal overhead gantry light (x=500..582, y=68..106) missed by vertical-trained frozen YOLO-B; left red circle [125,100,145,130] is a No-Entry sign. Foreground scooter & silver MPV halt at red."
+    },
+    "test_traffic.mp4": {
+      "path": "uploads/d051f8f921b449a6b3e71aa4265c828c_test_traffic.mp4",
+      "width": 3840,
+      "height": 2160,
+      "inspection_frames": [20, 200, 420],
+      "road_roi": [0, 1560, 3840, 1560, 3840, 2160, 0, 2160],
+      "lane_roi": null,
+      "allowed_direction": null,
+      "signal_roi": null,
+      "signal_state_observed": "none_monitored",
+      "stop_line": null,
+      "crosswalk_roi": null,
+      "has_genuine_red_light_crossing": false,
+      "crossing_notes": "Wide chaotic multi-direction urban intersection/roundabout in front of Gigamall; top 73% is sky/buildings; no usable monitored signal or single-approach stop-line."
+    }
+  }
+}

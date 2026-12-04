@@ -1,0 +1,92 @@
+TASK 14C SHA-256 INTEGRITY VERIFICATION
+======================================
+
+MODIFIED (EXPECTED TASK 14C SCOPE) | app.py
+  before: 2561ea4157c93102c8f8b548e36a969eef52b8e7c18f7fa22879c3fbf8252972
+  after : 6e43cfc8120148f9169ed4176ed82bc4a3f0e633c6c4f767ca79e53822044409
+MATCH (PROTECTED/UNCHANGED) | data/traffic_evidence.db
+  before: c47072a2f0a9994d6aa2807944dc9ed4779773c6cae542e3e32f13a2f906bba7
+  after : c47072a2f0a9994d6aa2807944dc9ed4779773c6cae542e3e32f13a2f906bba7
+MATCH (PROTECTED/UNCHANGED) | models\yolo-A\best.pt
+  before: d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12
+  after : d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12
+MATCH (PROTECTED/UNCHANGED) | models\yoloA\best.pt
+  before: 576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7
+  after : 576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7
+MATCH (PROTECTED/UNCHANGED) | models\yoloA\last.pt
+  before: 60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a
+  after : 60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a
+MATCH (PROTECTED/UNCHANGED) | models\yoloB\best.pt
+  before: e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0
+  after : e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0
+MATCH (PROTECTED/UNCHANGED) | models\yoloB\yoloB_finetuned_v2.pt
+  before: e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0
+  after : e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0
+MATCH (PROTECTED/UNCHANGED) | models\yoloC\best.pt
+  before: 41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d
+  after : 41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d
+MATCH (PROTECTED/UNCHANGED) | models\yoloC\last.pt
+  before: fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7
+  after : fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\best.pt
+  before: 68575df006a5d0a60693bd22418727d80735664545ecafcfba955f24e95aa066
+  after : 68575df006a5d0a60693bd22418727d80735664545ecafcfba955f24e95aa066
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\epoch0.pt
+  before: 81b21c1ee23a6969f78ae46d337eb656d90f7a21009dc8c97e511064ad42e7a5
+  after : 81b21c1ee23a6969f78ae46d337eb656d90f7a21009dc8c97e511064ad42e7a5
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\epoch10.pt
+  before: 93e6ea1548ad16bd2a226436b1c3eab2d1789c81457d3d6fe6e2ee0085973b71
+  after : 93e6ea1548ad16bd2a226436b1c3eab2d1789c81457d3d6fe6e2ee0085973b71
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\epoch20.pt
+  before: 112f25dc6f9f77d6429464d1dcec93230e4c06ff95d998d951573e6faa499bc3
+  after : 112f25dc6f9f77d6429464d1dcec93230e4c06ff95d998d951573e6faa499bc3
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\epoch30.pt
+  before: a5cd653882eb9cdb0ef8d9a6c7d11d5085a027d88868805c0378325c33de58a8
+  after : a5cd653882eb9cdb0ef8d9a6c7d11d5085a027d88868805c0378325c33de58a8
+MATCH (PROTECTED/UNCHANGED) | models\yoloD\last.pt
+  before: 974d5c58e73107fe846debb44c2c2782622bb36af48f591792642b99896d4b52
+  after : 974d5c58e73107fe846debb44c2c2782622bb36af48f591792642b99896d4b52
+MATCH (PROTECTED/UNCHANGED) | source/camera_config_service.py
+  before: d23088bf4a97a827390ae7cd4bd117c03207b118262818db93522e88e8bd667a
+  after : d23088bf4a97a827390ae7cd4bd117c03207b118262818db93522e88e8bd667a
+MATCH (PROTECTED/UNCHANGED) | source/detection_types.py
+  before: 4b4dda4d6d1f378f8a475381cc30b4e6a4406de39f2bbfc19c134490bd8b1ecb
+  after : 4b4dda4d6d1f378f8a475381cc30b4e6a4406de39f2bbfc19c134490bd8b1ecb
+MATCH (PROTECTED/UNCHANGED) | source/live_camera.py
+  before: a96c5f259a658e06dcf5d6e0ccb3dc42931a8d808236f232077ae3adab6a0374
+  after : a96c5f259a658e06dcf5d6e0ccb3dc42931a8d808236f232077ae3adab6a0374
+MATCH (PROTECTED/UNCHANGED) | source/media_analysis.py
+  before: 5244fa1fe798d53483be62dbaf3f2bc76456ba1c1c692d99b0f6b92b7438bd9c
+  after : 5244fa1fe798d53483be62dbaf3f2bc76456ba1c1c692d99b0f6b92b7438bd9c
+MATCH (PROTECTED/UNCHANGED) | source/model_config.py
+  before: c936be48400c2e24ef260fac51692ae60de7c13c1ffca2a52a65160aca8638d1
+  after : c936be48400c2e24ef260fac51692ae60de7c13c1ffca2a52a65160aca8638d1
+MATCH (PROTECTED/UNCHANGED) | source/plate_validator.py
+  before: 01d073a5584e30fbc1120194171d725ec3c707b150932503444b90e1e5be85cb
+  after : 01d073a5584e30fbc1120194171d725ec3c707b150932503444b90e1e5be85cb
+MATCH (PROTECTED/UNCHANGED) | source/spatial_intelligence.py
+  before: 7c43038c7ce9712c62f390d02884230885bc3611f077b3aac094329ae1052e4b
+  after : 7c43038c7ce9712c62f390d02884230885bc3611f077b3aac094329ae1052e4b
+MATCH (PROTECTED/UNCHANGED) | source/stop_line_geometry.py
+  before: 6eceafb2422144633ba10d4f416e43baf60f2b9a97c2669a03f48bfc974d865a
+  after : 6eceafb2422144633ba10d4f416e43baf60f2b9a97c2669a03f48bfc974d865a
+MATCH (PROTECTED/UNCHANGED) | source/track_ledger.py
+  before: 75dbea1afd9105b8eaf3f84677f1be5f3908441d3cc262153d4b7ecf8367d35b
+  after : 75dbea1afd9105b8eaf3f84677f1be5f3908441d3cc262153d4b7ecf8367d35b
+MATCH (PROTECTED/UNCHANGED) | source/vehicle_zones.py
+  before: 423ef2f0a31e8de19790e23e50c48c0a0c9007d9ae4b90604679d2dd3fccbe7e
+  after : 423ef2f0a31e8de19790e23e50c48c0a0c9007d9ae4b90604679d2dd3fccbe7e
+MATCH (PROTECTED/UNCHANGED) | source/violation_engine.py
+  before: 10143ef6b07a2b362077dad2c676423ff386c43b8ff656b90816d8bf5f892421
+  after : 10143ef6b07a2b362077dad2c676423ff386c43b8ff656b90816d8bf5f892421
+MATCH (PROTECTED/UNCHANGED) | source/violation_record_service.py
+  before: ffb3602f7bbd643ce7decc8eb6bae71e9f7dfe850d8d70d2a01b18448de5de2d
+  after : ffb3602f7bbd643ce7decc8eb6bae71e9f7dfe850d8d70d2a01b18448de5de2d
+MATCH (PROTECTED/UNCHANGED) | templates/index.html
+  before: 85aef892398c435af14783c901782e487387a647b54f5d4040b320e0f6d8fe53
+  after : 85aef892398c435af14783c901782e487387a647b54f5d4040b320e0f6d8fe53
+
+BACKUP INTEGRITY CHECK (.codex_backups/task14c_before/):
+  BACKUP_MATCH=True | app.py | 2561ea4157c93102c8f8b548e36a969eef52b8e7c18f7fa22879c3fbf8252972
+
+SUMMARY: protected_unchanged=27, modified_expected=1, unexpected_modifications=0, backups_verified=1/1, full_regression=295/295_PASS

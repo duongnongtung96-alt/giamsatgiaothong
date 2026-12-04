@@ -1,0 +1,1214 @@
+{
+  "profile": "v2",
+  "device": "cpu",
+  "checkpoint": "models\\yoloB\\best.pt",
+  "model_names": {
+    "0": "green",
+    "1": "red",
+    "2": "yellow"
+  },
+  "all_three_models_loaded": true,
+  "sample_count": 24,
+  "raw_signal_state_counts": {
+    "unknown": 12,
+    "red": 12
+  },
+  "smoothed_signal_state_counts": {
+    "unknown": 13,
+    "red": 11
+  },
+  "full_frame_diagnostic_state_counts_roi_ignored": {
+    "unknown": 8,
+    "green": 3,
+    "red": 13
+  },
+  "total_signal_detections": 28,
+  "total_vehicle_detections": 106,
+  "total_plate_detections": 0,
+  "engine_evaluate_calls": 106,
+  "engine_states_received": {
+    "unknown": 79,
+    "red": 27
+  },
+  "violation_events": 0,
+  "samples": [
+    {
+      "sample_id": "b10861283b_01",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 10,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 10,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_01_frame_000000_t_0000.000.jpg"
+    },
+    {
+      "sample_id": "b10861283b_02",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 45,
+      "timestamp_s": 0.75075,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "green",
+      "signal_detections": [
+        {
+          "class_id": 0,
+          "class_name": "green_light",
+          "confidence": 0.38071972131729126,
+          "bbox": [
+            3061.431884765625,
+            4.7859649658203125,
+            3483.717041015625,
+            206.0899658203125
+          ],
+          "frame_index": 45,
+          "source_id": "v2:b10861283b_02",
+          "track_id": null,
+          "timestamp": 0.75075,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "green",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 4,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 4,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_02_frame_000045_t_0000.751.jpg"
+    },
+    {
+      "sample_id": "b10861283b_03",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 90,
+      "timestamp_s": 1.5015,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 6,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 6,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_03_frame_000090_t_0001.502.jpg"
+    },
+    {
+      "sample_id": "b10861283b_04",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 135,
+      "timestamp_s": 2.25225,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_04_frame_000135_t_0002.252.jpg"
+    },
+    {
+      "sample_id": "b10861283b_05",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 180,
+      "timestamp_s": 3.003,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 4,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 4,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_05_frame_000180_t_0003.003.jpg"
+    },
+    {
+      "sample_id": "b10861283b_06",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 225,
+      "timestamp_s": 3.75375,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 5,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 5,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_06_frame_000225_t_0003.754.jpg"
+    },
+    {
+      "sample_id": "b10861283b_07",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 271,
+      "timestamp_s": 4.521183,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "green",
+      "signal_detections": [
+        {
+          "class_id": 0,
+          "class_name": "green_light",
+          "confidence": 0.29539623856544495,
+          "bbox": [
+            1674.1942138671875,
+            1759.329345703125,
+            1788.21142578125,
+            1986.216796875
+          ],
+          "frame_index": 271,
+          "source_id": "v2:b10861283b_07",
+          "track_id": null,
+          "timestamp": 4.521183,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "green",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 8,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 8,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_07_frame_000271_t_0004.521.jpg"
+    },
+    {
+      "sample_id": "b10861283b_08",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 316,
+      "timestamp_s": 5.271933,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 8,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 8,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_08_frame_000316_t_0005.272.jpg"
+    },
+    {
+      "sample_id": "b10861283b_09",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 361,
+      "timestamp_s": 6.022683,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.387810081243515,
+          "bbox": [
+            3133.667236328125,
+            1614.685546875,
+            3186.41259765625,
+            1753.3564453125
+          ],
+          "frame_index": 361,
+          "source_id": "v2:b10861283b_09",
+          "track_id": null,
+          "timestamp": 6.022683,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 9,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 9,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_09_frame_000361_t_0006.023.jpg"
+    },
+    {
+      "sample_id": "b10861283b_10",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 406,
+      "timestamp_s": 6.773433,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "green",
+      "signal_detections": [
+        {
+          "class_id": 0,
+          "class_name": "green_light",
+          "confidence": 0.4428475499153137,
+          "bbox": [
+            3499.834228515625,
+            1682.985107421875,
+            3569.475830078125,
+            1812.705078125
+          ],
+          "frame_index": 406,
+          "source_id": "v2:b10861283b_10",
+          "track_id": null,
+          "timestamp": 6.773433,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "green",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 10,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 10,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_10_frame_000406_t_0006.773.jpg"
+    },
+    {
+      "sample_id": "b10861283b_11",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 451,
+      "timestamp_s": 7.524183,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 6,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 6,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_11_frame_000451_t_0007.524.jpg"
+    },
+    {
+      "sample_id": "b10861283b_12",
+      "source": "datasets\\test_videos\\test_traffic.mp4",
+      "frame_index": 496,
+      "timestamp_s": 8.274933,
+      "signal_roi": [
+        2000,
+        700,
+        2380,
+        950
+      ],
+      "raw_signal_state": "unknown",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "unknown",
+      "signal_detections": [],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\b10861283b_12_frame_000496_t_0008.275.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_01",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "unknown",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.5256962776184082,
+          "bbox": [
+            677.61181640625,
+            133.9317169189453,
+            695.3560791015625,
+            188.99740600585938
+          ],
+          "frame_index": 0,
+          "source_id": "v2:27cc634e03_01",
+          "track_id": null,
+          "timestamp": 0.0,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4226815104484558,
+          "bbox": [
+            678.655517578125,
+            102.41792297363281,
+            694.9507446289062,
+            162.10377502441406
+          ],
+          "frame_index": 0,
+          "source_id": "v2:27cc634e03_01",
+          "track_id": null,
+          "timestamp": 0.0,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_01_frame_000000_t_0000.000.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_02",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 25,
+      "timestamp_s": 1.5625,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.5379131436347961,
+          "bbox": [
+            677.3736572265625,
+            133.99208068847656,
+            695.5596923828125,
+            189.2344207763672
+          ],
+          "frame_index": 25,
+          "source_id": "v2:27cc634e03_02",
+          "track_id": null,
+          "timestamp": 1.5625,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4326295852661133,
+          "bbox": [
+            678.479736328125,
+            102.85746765136719,
+            695.033935546875,
+            165.0813446044922
+          ],
+          "frame_index": 25,
+          "source_id": "v2:27cc634e03_02",
+          "track_id": null,
+          "timestamp": 1.5625,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 1,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 1,
+      "engine_received_states": [
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_02_frame_000025_t_0001.562.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_03",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 51,
+      "timestamp_s": 3.1875,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4902990162372589,
+          "bbox": [
+            677.9921264648438,
+            133.50257873535156,
+            695.2362670898438,
+            188.1234893798828
+          ],
+          "frame_index": 51,
+          "source_id": "v2:27cc634e03_03",
+          "track_id": null,
+          "timestamp": 3.1875,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4506787955760956,
+          "bbox": [
+            678.373046875,
+            102.64936828613281,
+            695.0250854492188,
+            161.6886444091797
+          ],
+          "frame_index": 51,
+          "source_id": "v2:27cc634e03_03",
+          "track_id": null,
+          "timestamp": 3.1875,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 1,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 1,
+      "engine_received_states": [
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_03_frame_000051_t_0003.188.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_04",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 76,
+      "timestamp_s": 4.75,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.482657253742218,
+          "bbox": [
+            677.7735595703125,
+            132.734130859375,
+            695.2870483398438,
+            188.1075897216797
+          ],
+          "frame_index": 76,
+          "source_id": "v2:27cc634e03_04",
+          "track_id": null,
+          "timestamp": 4.75,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4627542495727539,
+          "bbox": [
+            678.201416015625,
+            102.61483764648438,
+            694.922607421875,
+            162.06764221191406
+          ],
+          "frame_index": 76,
+          "source_id": "v2:27cc634e03_04",
+          "track_id": null,
+          "timestamp": 4.75,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 2,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 2,
+      "engine_received_states": [
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_04_frame_000076_t_0004.750.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_05",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 102,
+      "timestamp_s": 6.375,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.5269233584403992,
+          "bbox": [
+            677.997802734375,
+            133.6167449951172,
+            695.3092041015625,
+            188.0951385498047
+          ],
+          "frame_index": 102,
+          "source_id": "v2:27cc634e03_05",
+          "track_id": null,
+          "timestamp": 6.375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4636654853820801,
+          "bbox": [
+            678.1976928710938,
+            103.25447845458984,
+            695.14111328125,
+            162.93402099609375
+          ],
+          "frame_index": 102,
+          "source_id": "v2:27cc634e03_05",
+          "track_id": null,
+          "timestamp": 6.375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 2,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 2,
+      "engine_received_states": [
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_05_frame_000102_t_0006.375.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_06",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 127,
+      "timestamp_s": 7.9375,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.48508039116859436,
+          "bbox": [
+            677.5236206054688,
+            134.06285095214844,
+            695.4341430664062,
+            189.11468505859375
+          ],
+          "frame_index": 127,
+          "source_id": "v2:27cc634e03_06",
+          "track_id": null,
+          "timestamp": 7.9375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4609323740005493,
+          "bbox": [
+            678.4525756835938,
+            102.70389556884766,
+            695.1412353515625,
+            162.31898498535156
+          ],
+          "frame_index": 127,
+          "source_id": "v2:27cc634e03_06",
+          "track_id": null,
+          "timestamp": 7.9375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 2,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 2,
+      "engine_received_states": [
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_06_frame_000127_t_0007.938.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_07",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 153,
+      "timestamp_s": 9.5625,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4441608190536499,
+          "bbox": [
+            678.0445556640625,
+            104.20767211914062,
+            695.0115356445312,
+            160.20362854003906
+          ],
+          "frame_index": 153,
+          "source_id": "v2:27cc634e03_07",
+          "track_id": null,
+          "timestamp": 9.5625,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.43176504969596863,
+          "bbox": [
+            677.8226318359375,
+            133.83627319335938,
+            695.2210083007812,
+            188.38243103027344
+          ],
+          "frame_index": 153,
+          "source_id": "v2:27cc634e03_07",
+          "track_id": null,
+          "timestamp": 9.5625,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 2,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 2,
+      "engine_received_states": [
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_07_frame_000153_t_0009.562.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_08",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 178,
+      "timestamp_s": 11.125,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.5240771174430847,
+          "bbox": [
+            677.35546875,
+            133.95098876953125,
+            695.5388793945312,
+            189.37364196777344
+          ],
+          "frame_index": 178,
+          "source_id": "v2:27cc634e03_08",
+          "track_id": null,
+          "timestamp": 11.125,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.35427236557006836,
+          "bbox": [
+            678.7700805664062,
+            105.7760238647461,
+            695.1019287109375,
+            164.8979034423828
+          ],
+          "frame_index": 178,
+          "source_id": "v2:27cc634e03_08",
+          "track_id": null,
+          "timestamp": 11.125,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "red",
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_08_frame_000178_t_0011.125.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_09",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 204,
+      "timestamp_s": 12.75,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4995884597301483,
+          "bbox": [
+            677.4939575195312,
+            134.0348663330078,
+            695.41357421875,
+            189.11358642578125
+          ],
+          "frame_index": 204,
+          "source_id": "v2:27cc634e03_09",
+          "track_id": null,
+          "timestamp": 12.75,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.3594312369823456,
+          "bbox": [
+            679.0299682617188,
+            104.60995483398438,
+            695.1165771484375,
+            162.69187927246094
+          ],
+          "frame_index": 204,
+          "source_id": "v2:27cc634e03_09",
+          "track_id": null,
+          "timestamp": 12.75,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "red",
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_09_frame_000204_t_0012.750.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_10",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 229,
+      "timestamp_s": 14.3125,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.5125036239624023,
+          "bbox": [
+            678.0630493164062,
+            133.47872924804688,
+            695.3174438476562,
+            187.98789978027344
+          ],
+          "frame_index": 229,
+          "source_id": "v2:27cc634e03_10",
+          "track_id": null,
+          "timestamp": 14.3125,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.4381277561187744,
+          "bbox": [
+            678.642578125,
+            103.23110961914062,
+            695.2638549804688,
+            168.33120727539062
+          ],
+          "frame_index": 229,
+          "source_id": "v2:27cc634e03_10",
+          "track_id": null,
+          "timestamp": 14.3125,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 4,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 4,
+      "engine_received_states": [
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_10_frame_000229_t_0014.312.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_11",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 255,
+      "timestamp_s": 15.9375,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.40435102581977844,
+          "bbox": [
+            677.6221313476562,
+            134.206787109375,
+            695.2188720703125,
+            188.4356689453125
+          ],
+          "frame_index": 255,
+          "source_id": "v2:27cc634e03_11",
+          "track_id": null,
+          "timestamp": 15.9375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.3842097520828247,
+          "bbox": [
+            678.9600219726562,
+            104.2308120727539,
+            694.8296508789062,
+            159.11024475097656
+          ],
+          "frame_index": 255,
+          "source_id": "v2:27cc634e03_11",
+          "track_id": null,
+          "timestamp": 15.9375,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 3,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 3,
+      "engine_received_states": [
+        "red",
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_11_frame_000255_t_0015.938.jpg"
+    },
+    {
+      "sample_id": "27cc634e03_12",
+      "source": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "frame_index": 280,
+      "timestamp_s": 17.5,
+      "signal_roi": [
+        0,
+        0,
+        768,
+        160
+      ],
+      "raw_signal_state": "red",
+      "smoothed_signal_state": "red",
+      "full_frame_diagnostic_state_roi_ignored": "red",
+      "signal_detections": [
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.3840935528278351,
+          "bbox": [
+            678.1397705078125,
+            133.70443725585938,
+            695.1937866210938,
+            188.16439819335938
+          ],
+          "frame_index": 280,
+          "source_id": "v2:27cc634e03_12",
+          "track_id": null,
+          "timestamp": 17.5,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        },
+        {
+          "class_id": 1,
+          "class_name": "red_light",
+          "confidence": 0.35988423228263855,
+          "bbox": [
+            679.8211059570312,
+            105.27765655517578,
+            694.9828491210938,
+            150.91152954101562
+          ],
+          "frame_index": 280,
+          "source_id": "v2:27cc634e03_12",
+          "track_id": null,
+          "timestamp": 17.5,
+          "model_type": "traffic_light_detector",
+          "raw_class_name": "red",
+          "coordinate_space": "source_frame_pixels_xyxy"
+        }
+      ],
+      "vehicle_detections": 4,
+      "plate_detections": 0,
+      "engine_evaluate_calls": 4,
+      "engine_received_states": [
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      "events": 0,
+      "annotated_output": "results\\integration_three_models\\yolo_b_v2_runtime\\frames24\\v2\\annotated\\27cc634e03_12_frame_000280_t_0017.500.jpg"
+    }
+  ]
+}

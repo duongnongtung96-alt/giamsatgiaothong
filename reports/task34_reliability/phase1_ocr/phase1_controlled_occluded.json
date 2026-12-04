@@ -1,0 +1,29 @@
+{
+  "job_id": "task34-occluded-ctrl-1795930986",
+  "input_video": "neutral_occluded_clip.mp4",
+  "input_sha256": "a8092da54ee3a77b0823c8ffeb75b6bc365aa0464adc79dfd3e3df8107b55993",
+  "violation_count": 1,
+  "plates": [
+    "UNKNOWN"
+  ],
+  "raw_ocrs": [
+    "UNKNOWN"
+  ],
+  "ocr_confidences": [
+    0.0
+  ],
+  "yoloc_call_count": 18,
+  "yoloc_boxes_detected_total": 14,
+  "tesseract_call_count": 0,
+  "db_rows": [
+    {
+      "id": 1,
+      "plate": "UNKNOWN",
+      "vehicle_type": "car",
+      "crossing_frame_index": 182,
+      "plate_crop_path": "evidence\\task34-occluded-ctrl-1795930986\\CAM-01_journey_2_frame_185_1b1206c2_plate.jpg",
+      "vehicle_crop_path": "evidence\\task34-occluded-ctrl-1795930986\\CAM-01_journey_2_frame_185_1b1206c2_vehicle.jpg",
+      "session_id": "task34-occluded-ctrl-1795930986"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "prep_info": {
+    "total_frames": 358,
+    "masked_vehicle_boxes": 166,
+    "neutral_orig_sha256": "312e6de6cad85535ed0cd8126e9d8f275fea27f16f9ee3274df394aca06b5575",
+    "neutral_occ_sha256": "a8092da54ee3a77b0823c8ffeb75b6bc365aa0464adc79dfd3e3df8107b55993",
+    "reused_prepared_videos": true
+  },
+  "run_original": {
+    "run_label": "run_original",
+    "job_id": "task34-run_original-1795930603",
+    "input_video": "neutral_original_clip.mp4",
+    "input_sha256": "312e6de6cad85535ed0cd8126e9d8f275fea27f16f9ee3274df394aca06b5575",
+    "yoloc_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+    "yoloc_checkpoint_sha256": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "violation_count": 1,
+    "violation_events": [
+      {
+        "track_id": 2,
+        "vehicle_type": "car",
+        "crossing_frame": 180,
+        "plate": "12H-019.21",
+        "raw_ocr": "12H-019 21",
+        "ocr_confidence": 0.825,
+        "ocr_details": {
+          "raw_ocr": "12H-019 21",
+          "normalized_ocr": "12H-019.21",
+          "ocr_confidence": 0.825,
+          "validation_status": "format_valid",
+          "agreement_count": 1,
+          "ocr_reason": "multiframe_temporal_median_ocr",
+          "plate_classification": "CURRENT_STANDARD",
+          "plate_reason_code": "valid_current_car_5digit",
+          "plate_format_family": "car_5digit",
+          "province_code": "12",
+          "context_warnings": [
+            "missing_plate_color",
+            "missing_registration_period"
+          ],
+          "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+          "tesseract_calls": 1,
+          "early_exit": false,
+          "deskew_angle": 3.58,
+          "input_dimensions": [
+            87,
+            40
+          ],
+          "ocr_elapsed_ms": 2953.23,
+          "multi_frame_agreement": 5,
+          "evaluated_plate_crops": 8
+        },
+        "best_crop_meta": {
+          "best_crop_frame_index": 145,
+          "best_crop_score": 8.66,
+          "best_plate_score": 124.772,
+          "plate_bbox_in_vehicle_crop": [
+            75,
+            205,
+            150,
+            237
+          ],
+          "evaluated_vehicle_crops": 18,
+          "detected_plate_crops": 18
+        }
+      }
+    ],
+    "yoloc_call_count": 18,
+    "yoloc_boxes_detected_total": 24,
+    "yoloc_sample_calls": [
+      {
+        "input_shape": [
+          266,
+          256,
+          3
+        ],
+        "boxes": [
+          {
+            "cls": 0,
+            "conf": 0.7613,
+            "xyxy": [
+              84.1,
+              216.3,
+              162.2,
+              244.4
+            ]
+          }
+        ]
+      },
+      {
+        "input_shape": [
+          277,
+          263,
+          3
+        ],
+        "boxes": [
+          {
+            "cls": 0,
+            "conf": 0.7819,
+            "xyxy": [
+              87.6,
+              231.1,
+              166.6,
+              258.7
+            ]
+          }
+        ]
+      },
+      {
+        "input_shape": [
+          258,
+          247,
+          3
+        ],
+        "boxes": [
+          {
+            "cls": 0,
+            "conf": 0.7711,
+            "xyxy": [
+              78.8,
+              210.9,
+              156.4,
+              240.0
+            ]
+          }
+        ]
+      },
+      {
+        "input_shape": [
+          250,
+          235,
+          3
+        ],
+        "boxes": [
+          {
+            "cls": 0,
+            "conf": 0.7495,
+            "xyxy": [
+              72.9,
+              204.2,
+              147.6,
+              233.1
+            ]
+          }
+        ]
+      },
+      {
+        "input_shape": [
+          254,
+          239,
+          3
+        ],
+        "boxes": [
+          {
+            "cls": 0,
+            "conf": 0.7796,
+            "xyxy": [
+              75.4,
+              206.0,
+              150.9,
+              237.2
+            ]
+          }
+        ]
+      }
+    ],
+    "tesseract_call_count": 174,
+    "tesseract_calls": [
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 6 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 7 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 7 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [
+          "5"
+        ],
+        "mean_conf": 29.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 7 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 7 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      },
+      {
+        "api": "image_to_data",
+        "config": "--psm 7 --oem 3 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-. -c load_system_dawg=0 -c load_freq_dawg=0",
+        "raw_tokens": [],
+        "mean_conf": 0.0
+      }
+    ],
+    "db_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task34_reliability\\phase1_ocr\\run_original\\run_original.db",
+    "db_rows": [
+      {
+        "id": 1,
+        "plate": "12H-019.21",
+        "vehicle_type": "car",
+        "camera_id": "CAM-01",
+        "location": "Ngã ba Lê Lợi - Võ Thị Sáu",
+        "violation_time": "2026-11-29T05:37:45.691796+00:00",
+        "reason": "Vượt đèn đỏ",
+        "light_state": "red",
+        "confidence": 0.856698215007782,
+        "source_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task34_reliability\\phase1_ocr\\neutral_original_clip.mp4",
+        "result_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task34_reliability\\phase1_ocr\\run_original\\run_original_result.mp4",
+        "status": "pending",
+        "raw_metadata": "{\"track_id\": 2, \"vehicle_journey_id\": 2, \"frame_index\": 182, \"stop_line_coords\": [622, 583, 1063, 583], \"post_line_violation_region\": [622, 583, 1063, 583, 1028, 440, 657, 440], \"original_frame_path\": \"evidence/task34-run_original-1795930603/original_frame_000182_track_2.jpg\", \"evidence_completeness\": {\"original_frame\": true, \"annotated_frame\": true, \"vehicle_crop\": true, \"plate_crop\": true, \"plate_crop_reason\": null}, \"plate_bbox\": [75, 205, 150, 237], \"source_timestamp_seconds\": 6.090275659217877, \"crossing_timestamp\": 5.998996670609013, \"crossing_timestamp_seconds\": 5.998996670609013, \"crossing_interpolated\": false, \"crossing_gap_frames\": 1, \"crossing_timestamp_basis\": \"interpolated_adjacent_frames\", \"confirmation_timestamp_seconds\": 6.090275659217877, \"crossing_frame_index\": 180, \"confirmation_frame_index\": 182, \"signal_state_at_crossing\": \"red\", \"crossing_signal_state\": \"red\", \"signal_state\": \"red\", \"plate_confidence\": 0.7796157598495483, \"ocr_confidence\": 0.825, \"raw_ocr\": \"12H-019 21\", \"ocr_validation_status\": \"format_valid\", \"ocr_reason\": \"multiframe_temporal_median_ocr\", \"ocr_details\": {\"raw_ocr\": \"12H-019 21\", \"normalized_ocr\": \"12H-019.21\", \"ocr_confidence\": 0.825, \"validation_status\": \"format_valid\", \"agreement_count\": 1, \"ocr_reason\": \"multiframe_temporal_median_ocr\", \"plate_classification\": \"CURRENT_STANDARD\", \"plate_reason_code\": \"valid_current_car_5digit\", \"plate_format_family\": \"car_5digit\", \"province_code\": \"12\", \"context_warnings\": [\"missing_plate_color\", \"missing_registration_period\"], \"ground_truth_status\": \"AI_UNVERIFIED_CANDIDATE\", \"tesseract_calls\": 1, \"early_exit\": false, \"deskew_angle\": 3.58, \"input_dimensions\": [87, 40], \"ocr_elapsed_ms\": 2953.23, \"multi_frame_agreement\": 5, \"evaluated_plate_crops\": 8}, \"corridor_id\": \"corridor_up_01\", \"stop_line_id\": \"stopline_confirmed_01\", \"signal_cluster_id\": \"signal_01\", \"geometry_source\": \"auto_geometry\", \"geometry_confirmed_by\": null, \"geometry_confirmed_at\": null, \"geometry_confirmation_state\": \"AUTO_CONFIRMED\", \"best_crop_frame_index\": 145, \"best_crop_score\": 8.66, \"bbox\": [759, 388, 921, 572], \"time_basis\": \"relative_video_timestamp\", \"capture_datetime\": null, \"recorded_at\": \"2026-11-29T05:37:45.691796+00:00\", \"plate_classification\": \"CURRENT_STANDARD\", \"plate_reason_code\": \"valid_current_car_5digit\", \"event_dedup_key\": \"1ad8a2b54dc678e029626df2bb52f0e2\", \"created_at\": \"2026-11-29T05:37:45.694796Z\", \"updated_at\": \"2026-11-29T05:37:45.694796Z\", \"evidence_integrity_status\": \"verified\", \"evidence_files\": {\"evidence_path\": {\"path\": \"evidence/task34-run_original-1795930603/CAM-01_journey_2_frame_182_c8fe8b78.jpg\", \"exists\": true, \"readable\": true, \"size_bytes\": 356272, \"dimensions\": [1572, 1080]}, \"vehicle_crop_path\": {\"path\": \"evidence/task34-run_original-1795930603/CAM-01_journey_2_frame_182_c8fe8b78_vehicle.jpg\", \"exists\": true, \"readable\": true, \"size_bytes\": 22049, \"dimensions\": [239, 254]}, \"plate_crop_path\": {\"path\": \"evidence/task34-run_original-1795930603/CAM-01_journey_2_frame_182_c8fe8b78_plate.jpg\", \"exists\": true, \"readable\": true, \"size_bytes\": 2668, \"dimensions\": [87, 40]}}}",
+        "session_id": "task34-run_original-1795930603",
+        "frame_index": 182,
+        "source_timestamp_seconds": 6.090275659217877,
+        "crossing_timestamp_seconds": 5.998996670609013,
+        "confirmation_timestamp_seconds": 6.090275659217877,
+        "crossing_frame_index": 180,
+        "confirmation_frame_index": 182,
+        "track_id": 2,
+        "evidence_path": "evidence\\task34-run_original-1795930603\\CAM-01_journey_2_frame_182_c8fe8b78.jpg",
+        "vehicle_crop_path": "evidence\\task34-run_original-1795930603\\CAM-01_journey_2_frame_182_c8fe8b78_vehicle.jpg",
+        "plate_crop_path": "evidence\\task34-run_original-1795930603\\CAM-01_journey_2_frame_182_c8fe8b78_plate.jpg",
+        "test_only": 0,
+        "demo_event_code": null,
+        "created_at": "2026-11-29T05:37:45.712Z"
+      }
+    ],
+    "evidence_files": {
+      "CAM-01_journey_2_frame_182_c8fe8b78.jpg": {
+        "bytes": 356272,
+        "sha256": "67cd628dbe55a9cc5cbd1f3033ec072a974ae8c23b533dc0b797748d35ae21e0"
+      },
+      "CAM-01_journey_2_frame_182_c8fe8b78_plate.jpg": {
+        "bytes": 2668,
+        "sha256": "ac7ed8a21303407ed199c3e9af527d7835a67fa9f23bb010279965e352e3f0e9"
+      },
+      "CAM-01_journey_2_frame_182_c8fe8b78_vehicle.jpg": {
+        "bytes": 22049,
+        "sha256": "823668b8f50c3bf42d0ac9ef1a8186b0a7bcb5083cf38e6f376366543f08e610"
+      },
+      "original_frame_000182_track_2.jpg": {
+        "bytes": 334944,
+        "sha256": "d546c95ab01be385b0b7f8442b8e1a645887585669e682093d67af604383a2d0"
+      }
+    }
+  },
+  "run_occluded": {
+    "run_label": "run_occluded",
+    "job_id": "task34-run_occluded-1795930694",
+    "input_video": "neutral_occluded_clip.mp4",
+    "input_sha256": "a8092da54ee3a77b0823c8ffeb75b6bc365aa0464adc79dfd3e3df8107b55993",
+    "yoloc_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+    "yoloc_checkpoint_sha256": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "decision_state": "NEEDS_CONFIRMATION",
+    "is_violation_ready": false,
+    "violation_count": 0,
+    "violation_events": [],
+    "yoloc_call_count": 0,
+    "yoloc_boxes_detected_total": 0,
+    "yoloc_sample_calls": [],
+    "tesseract_call_count": 0,
+    "tesseract_calls": [],
+    "db_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task34_reliability\\phase1_ocr\\run_occluded\\run_occluded.db",
+    "db_rows": [],
+    "evidence_files": {}
+  }
+}

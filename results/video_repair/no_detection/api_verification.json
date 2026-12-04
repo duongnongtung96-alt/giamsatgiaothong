@@ -1,0 +1,828 @@
+{
+  "source": "results\\video_repair\\inputs\\real_sky_5s.mp4",
+  "source_sha256": "4e24f7ab0e5bc529207cb12f0b0e8b0aece6ca8570ab9840f6ce67e758b15476",
+  "upload_status": 200,
+  "upload_response": {
+    "job_id": "ac3333ca6de6473a88b2c9f05956705c",
+    "mode": "analysis",
+    "status": "queued"
+  },
+  "job": {
+    "download_url": "/results/e63e5dbd980b4e5fbb3d8122cba86770_real_traffic_8s_result.mp4?download=1",
+    "message": "Xử lý video hoàn tất.",
+    "mode": "analysis",
+    "progress": 100,
+    "result_url": "/results/e63e5dbd980b4e5fbb3d8122cba86770_real_traffic_8s_result.mp4",
+    "source_url": "/uploads/e63e5dbd980b4e5fbb3d8122cba86770_real_traffic_8s.mp4",
+    "stats": {
+      "detection_counts": {
+        "plate": 0,
+        "signal": 0,
+        "vehicle": 5
+      },
+      "fps": 59.94,
+      "height": 240,
+      "last_frame_metadata": {
+        "detections": [],
+        "plate_detections": 0,
+        "raw_signal_state": "unknown",
+        "signal_detections": 0,
+        "signal_state": "unknown",
+        "vehicle_detections": 0
+      },
+      "models": {
+        "device": "cpu",
+        "mode": "three_models",
+        "ocr": "Tesseract",
+        "roles": {
+          "plate_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+            "classes": [
+              "license_plate"
+            ]
+          },
+          "traffic_light_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+            "classes": [
+              "do",
+              "unknown",
+              "vang",
+              "xanh"
+            ]
+          },
+          "vehicle_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+            "classes": [
+              "bus",
+              "car",
+              "motorbike",
+              "truck"
+            ]
+          }
+        }
+      },
+      "ocr_results": [
+        {
+          "agreement_count": 0,
+          "best_frame_index": 184,
+          "best_source_timestamp_seconds": 3.069733333333333,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 5,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "ac3333ca6de6473a88b2c9f05956705c",
+          "timestamp": 3.069733333333333,
+          "track_id": 3,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            0.0,
+            20.16,
+            296.95,
+            239.83
+          ],
+          "vehicle_detection_confidence": 0.439,
+          "vehicle_type": "bus"
+        }
+      ],
+      "output_video": {
+        "codec": "h264",
+        "fps": 59.94,
+        "frames": 300,
+        "height": 240,
+        "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\no_detection\\outputs\\e63e5dbd980b4e5fbb3d8122cba86770_real_traffic_8s_result.mp4",
+        "readable": true,
+        "transcoded": true,
+        "web_ready": true,
+        "width": 640
+      },
+      "persisted_event_count": 0,
+      "persisted_events": false,
+      "processing_fps": 7.47,
+      "recognition_results": [
+        {
+          "agreement_count": 0,
+          "best_frame_index": 184,
+          "best_source_timestamp_seconds": 3.069733333333333,
+          "detection_status": "vehicle_detected_no_plate",
+          "frame_count": 5,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": null,
+          "plate_detection_confidence": null,
+          "raw_ocr": "UNKNOWN",
+          "raw_ocr_samples": [],
+          "recognition_status": "unverified",
+          "source_id": "ac3333ca6de6473a88b2c9f05956705c",
+          "timestamp": 3.069733333333333,
+          "track_id": 3,
+          "tracking_status": "tracked",
+          "validation_status": "no_plate",
+          "vehicle_bbox": [
+            0.0,
+            20.16,
+            296.95,
+            239.83
+          ],
+          "vehicle_detection_confidence": 0.439,
+          "vehicle_type": "bus"
+        }
+      ],
+      "session_id": "ac3333ca6de6473a88b2c9f05956705c",
+      "signal_roi": null,
+      "signal_state_counts": {
+        "unknown": 300
+      },
+      "stop_line_configured": false,
+      "timings": {
+        "decode_seconds": 0.1376,
+        "plate_analysis_calls": 300,
+        "plate_detection_seconds": 12.2946,
+        "signal_detection_seconds": 12.1859,
+        "vehicle_detection_tracking_seconds": 14.6483,
+        "vehicle_model_internal_seconds": 12.0396,
+        "video_write_seconds": 0.3861
+      },
+      "total_frames": 300,
+      "total_seconds": 40.175,
+      "transcode_seconds": 0.367,
+      "violation_events": [],
+      "width": 640
+    },
+    "status": "done",
+    "web_ready": true
+  },
+  "history": [
+    {
+      "elapsed_s": 0.066,
+      "stage": [
+        "processing",
+        5,
+        "Đang kiểm tra tệp và nạp mô hình..."
+      ]
+    },
+    {
+      "elapsed_s": 3.082,
+      "stage": [
+        "processing",
+        0,
+        "Đang xử lý video: 1/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 3.584,
+      "stage": [
+        "processing",
+        1,
+        "Đang xử lý video: 5/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 4.085,
+      "stage": [
+        "processing",
+        3,
+        "Đang xử lý video: 9/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 4.586,
+      "stage": [
+        "processing",
+        4,
+        "Đang xử lý video: 13/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 5.087,
+      "stage": [
+        "processing",
+        6,
+        "Đang xử lý video: 18/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 5.588,
+      "stage": [
+        "processing",
+        7,
+        "Đang xử lý video: 22/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 6.089,
+      "stage": [
+        "processing",
+        8,
+        "Đang xử lý video: 26/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 6.591,
+      "stage": [
+        "processing",
+        10,
+        "Đang xử lý video: 31/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 7.092,
+      "stage": [
+        "processing",
+        11,
+        "Đang xử lý video: 34/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 7.593,
+      "stage": [
+        "processing",
+        12,
+        "Đang xử lý video: 38/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 8.094,
+      "stage": [
+        "processing",
+        14,
+        "Đang xử lý video: 43/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 8.596,
+      "stage": [
+        "processing",
+        15,
+        "Đang xử lý video: 47/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 9.097,
+      "stage": [
+        "processing",
+        16,
+        "Đang xử lý video: 50/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 9.598,
+      "stage": [
+        "processing",
+        18,
+        "Đang xử lý video: 54/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 10.099,
+      "stage": [
+        "processing",
+        19,
+        "Đang xử lý video: 59/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 10.6,
+      "stage": [
+        "processing",
+        21,
+        "Đang xử lý video: 63/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 11.101,
+      "stage": [
+        "processing",
+        22,
+        "Đang xử lý video: 66/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 11.602,
+      "stage": [
+        "processing",
+        23,
+        "Đang xử lý video: 71/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 12.103,
+      "stage": [
+        "processing",
+        25,
+        "Đang xử lý video: 75/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 12.604,
+      "stage": [
+        "processing",
+        26,
+        "Đang xử lý video: 79/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 13.105,
+      "stage": [
+        "processing",
+        28,
+        "Đang xử lý video: 84/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 13.606,
+      "stage": [
+        "processing",
+        29,
+        "Đang xử lý video: 88/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 14.108,
+      "stage": [
+        "processing",
+        30,
+        "Đang xử lý video: 92/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 14.609,
+      "stage": [
+        "processing",
+        32,
+        "Đang xử lý video: 97/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 15.11,
+      "stage": [
+        "processing",
+        33,
+        "Đang xử lý video: 101/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 15.611,
+      "stage": [
+        "processing",
+        34,
+        "Đang xử lý video: 104/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 16.112,
+      "stage": [
+        "processing",
+        36,
+        "Đang xử lý video: 108/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 16.613,
+      "stage": [
+        "processing",
+        37,
+        "Đang xử lý video: 112/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 17.114,
+      "stage": [
+        "processing",
+        38,
+        "Đang xử lý video: 116/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 17.615,
+      "stage": [
+        "processing",
+        40,
+        "Đang xử lý video: 120/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 18.117,
+      "stage": [
+        "processing",
+        41,
+        "Đang xử lý video: 124/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 18.618,
+      "stage": [
+        "processing",
+        42,
+        "Đang xử lý video: 128/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 19.12,
+      "stage": [
+        "processing",
+        44,
+        "Đang xử lý video: 132/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 19.621,
+      "stage": [
+        "processing",
+        45,
+        "Đang xử lý video: 136/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 20.123,
+      "stage": [
+        "processing",
+        46,
+        "Đang xử lý video: 139/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 20.625,
+      "stage": [
+        "processing",
+        47,
+        "Đang xử lý video: 143/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 21.126,
+      "stage": [
+        "processing",
+        49,
+        "Đang xử lý video: 148/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 21.627,
+      "stage": [
+        "processing",
+        50,
+        "Đang xử lý video: 152/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 22.128,
+      "stage": [
+        "processing",
+        52,
+        "Đang xử lý video: 156/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 22.629,
+      "stage": [
+        "processing",
+        53,
+        "Đang xử lý video: 160/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 23.13,
+      "stage": [
+        "processing",
+        54,
+        "Đang xử lý video: 164/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 23.632,
+      "stage": [
+        "processing",
+        56,
+        "Đang xử lý video: 168/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 24.133,
+      "stage": [
+        "processing",
+        57,
+        "Đang xử lý video: 172/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 24.634,
+      "stage": [
+        "processing",
+        58,
+        "Đang xử lý video: 176/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 25.135,
+      "stage": [
+        "processing",
+        60,
+        "Đang xử lý video: 180/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 25.636,
+      "stage": [
+        "processing",
+        61,
+        "Đang xử lý video: 184/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 26.138,
+      "stage": [
+        "processing",
+        62,
+        "Đang xử lý video: 187/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 26.64,
+      "stage": [
+        "processing",
+        64,
+        "Đang xử lý video: 192/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 27.141,
+      "stage": [
+        "processing",
+        65,
+        "Đang xử lý video: 196/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 27.642,
+      "stage": [
+        "processing",
+        66,
+        "Đang xử lý video: 200/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 28.143,
+      "stage": [
+        "processing",
+        68,
+        "Đang xử lý video: 204/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 28.644,
+      "stage": [
+        "processing",
+        69,
+        "Đang xử lý video: 208/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 29.145,
+      "stage": [
+        "processing",
+        70,
+        "Đang xử lý video: 212/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 29.646,
+      "stage": [
+        "processing",
+        72,
+        "Đang xử lý video: 216/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 30.147,
+      "stage": [
+        "processing",
+        73,
+        "Đang xử lý video: 220/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 30.649,
+      "stage": [
+        "processing",
+        74,
+        "Đang xử lý video: 224/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 31.15,
+      "stage": [
+        "processing",
+        76,
+        "Đang xử lý video: 228/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 31.651,
+      "stage": [
+        "processing",
+        77,
+        "Đang xử lý video: 232/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 32.152,
+      "stage": [
+        "processing",
+        78,
+        "Đang xử lý video: 236/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 32.654,
+      "stage": [
+        "processing",
+        80,
+        "Đang xử lý video: 240/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 33.156,
+      "stage": [
+        "processing",
+        81,
+        "Đang xử lý video: 244/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 33.657,
+      "stage": [
+        "processing",
+        82,
+        "Đang xử lý video: 248/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 34.158,
+      "stage": [
+        "processing",
+        84,
+        "Đang xử lý video: 252/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 34.659,
+      "stage": [
+        "processing",
+        85,
+        "Đang xử lý video: 257/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 35.16,
+      "stage": [
+        "processing",
+        86,
+        "Đang xử lý video: 260/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 35.661,
+      "stage": [
+        "processing",
+        88,
+        "Đang xử lý video: 264/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 36.162,
+      "stage": [
+        "processing",
+        89,
+        "Đang xử lý video: 268/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 36.663,
+      "stage": [
+        "processing",
+        90,
+        "Đang xử lý video: 272/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 37.164,
+      "stage": [
+        "processing",
+        92,
+        "Đang xử lý video: 276/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 37.665,
+      "stage": [
+        "processing",
+        93,
+        "Đang xử lý video: 280/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 38.167,
+      "stage": [
+        "processing",
+        94,
+        "Đang xử lý video: 284/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 38.669,
+      "stage": [
+        "processing",
+        95,
+        "Đang xử lý video: 288/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 39.17,
+      "stage": [
+        "processing",
+        95,
+        "Đang xử lý video: 292/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 39.671,
+      "stage": [
+        "processing",
+        95,
+        "Đang xử lý video: 296/300 frame"
+      ]
+    },
+    {
+      "elapsed_s": 40.173,
+      "stage": [
+        "processing",
+        96,
+        "Đã xử lý frame; đang chuẩn bị codec để phát trên web..."
+      ]
+    },
+    {
+      "elapsed_s": 40.674,
+      "stage": [
+        "done",
+        100,
+        "Xử lý video hoàn tất."
+      ]
+    }
+  ],
+  "elapsed_s": 40.794,
+  "range_response": {
+    "status": 206,
+    "mimetype": "video/mp4",
+    "bytes": 1024,
+    "content_range": "bytes 0-1023/118221"
+  },
+  "production_schema": [
+    {
+      "name": "violations",
+      "sql": "CREATE TABLE violations (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                plate TEXT,\n                vehicle_type TEXT,\n                camera_id TEXT,\n                location TEXT,\n                violation_time TEXT,\n                reason TEXT,\n                light_state TEXT,\n                confidence REAL,\n                source_path TEXT,\n                result_path TEXT,\n                status TEXT DEFAULT 'pending',\n                raw_metadata TEXT,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , session_id TEXT, frame_index INTEGER, source_timestamp_seconds REAL, track_id INTEGER, evidence_path TEXT, vehicle_crop_path TEXT, plate_crop_path TEXT, test_only INTEGER NOT NULL DEFAULT 0, demo_event_code TEXT)"
+    },
+    {
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "name": "camera_zones",
+      "sql": "CREATE TABLE camera_zones (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                camera_id TEXT NOT NULL,\n                stop_line_ratio REAL NOT NULL DEFAULT 0.74,\n                stop_line_x1 INTEGER NOT NULL DEFAULT 0,\n                stop_line_x2 INTEGER NOT NULL DEFAULT 0,\n                direction TEXT DEFAULT 'straight',\n                location TEXT,\n                established_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , signal_roi_json TEXT, lane_roi_json TEXT, reference_width INTEGER, reference_height INTEGER, stop_line_configured INTEGER NOT NULL DEFAULT 0, stop_line_y1 INTEGER, stop_line_y2 INTEGER)"
+    },
+    {
+      "name": "admin_accounts",
+      "sql": "CREATE TABLE admin_accounts (\n                username TEXT PRIMARY KEY,\n                password_hash TEXT NOT NULL,\n                role TEXT NOT NULL DEFAULT 'admin',\n                is_active INTEGER NOT NULL DEFAULT 1,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),\n                last_login_at TEXT\n            )"
+    }
+  ],
+  "protected_before": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_after": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_unchanged": true
+}

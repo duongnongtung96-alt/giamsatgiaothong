@@ -1,0 +1,82 @@
+{
+  "checkpoint": "models\\yoloB\\best.pt",
+  "source_frame": "results\\integration_three_models\\yolo_b_diagnostics\\frame_0000_input.jpg",
+  "manual_crop": {
+    "source": "results\\integration_three_models\\yolo_b_diagnostics\\frame_0000_manual_signal_crop.jpg",
+    "origin_xy": [
+      1800,
+      600
+    ],
+    "bbox_xyxy": [
+      1800,
+      600,
+      2400,
+      1000
+    ]
+  },
+  "confidence_threshold": 0.001,
+  "reliable_threshold": 0.25,
+  "runs": [
+    {
+      "source": "full_frame",
+      "imgsz": 640,
+      "elapsed_seconds": 2.9739,
+      "cpu_fps_single_call": 0.336,
+      "detections": [
+        {
+          "class_id": 3,
+          "class_name": "xanh",
+          "confidence": 0.0010960402432829142,
+          "bbox": [
+            3079.543212890625,
+            904.8153076171875,
+            3129.243896484375,
+            1399.4378662109375
+          ],
+          "reliable_at_0_25": false
+        }
+      ],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_full_frame_imgsz_640_annotated.jpg"
+    },
+    {
+      "source": "full_frame",
+      "imgsz": 960,
+      "elapsed_seconds": 0.1785,
+      "cpu_fps_single_call": 5.603,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_full_frame_imgsz_960_annotated.jpg"
+    },
+    {
+      "source": "full_frame",
+      "imgsz": 1280,
+      "elapsed_seconds": 0.2744,
+      "cpu_fps_single_call": 3.645,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_full_frame_imgsz_1280_annotated.jpg"
+    },
+    {
+      "source": "manual_signal_crop",
+      "imgsz": 640,
+      "elapsed_seconds": 0.1084,
+      "cpu_fps_single_call": 9.224,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_manual_signal_crop_imgsz_640_annotated.jpg"
+    },
+    {
+      "source": "manual_signal_crop",
+      "imgsz": 960,
+      "elapsed_seconds": 0.1976,
+      "cpu_fps_single_call": 5.061,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_manual_signal_crop_imgsz_960_annotated.jpg"
+    },
+    {
+      "source": "manual_signal_crop",
+      "imgsz": 1280,
+      "elapsed_seconds": 0.291,
+      "cpu_fps_single_call": 3.436,
+      "detections": [],
+      "annotated_output": "results\\integration_three_models\\yolo_b_diagnostics\\yolo_b_manual_signal_crop_imgsz_1280_annotated.jpg"
+    }
+  ]
+}

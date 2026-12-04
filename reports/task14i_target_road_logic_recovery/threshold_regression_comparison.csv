@@ -1,0 +1,6 @@
+parameter,before_14h,after_14i,impact
+YOLO-A vehicle conf,0.25 (default),0.25 (unchanged; scope gated by ROI+Corridor+CrossingGate),No blind threshold inflation
+YOLO-B unconfirmed road-surface guard,NONE (full-frame including lower road),cy <= 0.58*H & outside YOLO-A vehicle bbox,Eliminates red tail-light labeled as 'Đèn đỏ'
+Public video normal-vehicle yellow box,Drawn on every eligible vehicle,Suppressed on normal tracked video (debug-only / single-image only),Zero visual clutter; only confirmed violators highlighted in RED
+Zone 3 lateral padding (pad_x / pad_y),4% of corridor span (min 2px),0.0px (strictly inside corridor polygon),Zero bleed onto sidewalk or opposing lane
+Public upload Geometry Review modal,Opened for all users on needs_confirmation,Hidden for non-admin public users; clean Vietnamese status notice,100% automatic public upload UX

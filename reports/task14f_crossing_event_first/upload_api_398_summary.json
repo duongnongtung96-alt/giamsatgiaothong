@@ -1,0 +1,13 @@
+{
+  "job_id": "50dd9d05cb1741a1824a96edf8d70f56",
+  "status": "done",
+  "result_url": "/results/80f6051475564ac1b20032d8bc67fba4_1795532625398_213613169602811173_4786259612591525823_result.mp4",
+  "violation_events_count": 0,
+  "geometry_review": {
+    "decision_state": "NEEDS_CONFIRMATION",
+    "enforcement_active": false,
+    "needs_confirmation": true
+  },
+  "kept_vehicle_detections": 303,
+  "signal_detections": 265
+}

@@ -1,0 +1,7 @@
+vehicle_detector: classes=('bus', 'car', 'motorbike', 'truck'); checkpoint=models/yoloA/best.pt; exists=True
+traffic_light_detector: classes=('green', 'red', 'yellow'); checkpoint=models/yoloB/best.pt; exists=True
+plate_detector: classes=('license_plate',); checkpoint=models/yoloC/best.pt; exists=True
+models/yoloA/best.pt: bytes=5482315; sha256=576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b036e39e9cc7
+models/yoloB/best.pt: bytes=5482699; sha256=e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0
+models/yoloC/best.pt: bytes=5481035; sha256=41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d
+MODEL_CONFIG_AND_CHECKPOINT_MANIFEST_PASS

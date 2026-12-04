@@ -1,0 +1,612 @@
+[
+  {
+    "rel_path": "datasets\\test_videos\\1795532625388_213613169602811173_4786259612591525823.mp4",
+    "resolution": "1280x720",
+    "frames": 119,
+    "fps": 27.4,
+    "max_vehicle_wh": "248x202",
+    "plate_detections_sampled": 22,
+    "best_plate_wh": "60x20",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 2,
+        "timestamp": 0.073,
+        "plate_conf": 0.695,
+        "plate_wh": [
+          60,
+          20
+        ],
+        "sharpness": 738.1,
+        "raw_ocr": "SS",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r0_f2_60x20_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r0_f2_60x20_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 4,
+        "timestamp": 0.146,
+        "plate_conf": 0.684,
+        "plate_wh": [
+          59,
+          20
+        ],
+        "sharpness": 761.0,
+        "raw_ocr": "CVE",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r1_f4_59x20_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r1_f4_59x20_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 12,
+        "timestamp": 0.438,
+        "plate_conf": 0.681,
+        "plate_wh": [
+          56,
+          17
+        ],
+        "sharpness": 1497.5,
+        "raw_ocr": "E",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r2_f12_56x17_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625388_2136131696_r2_f12_56x17_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "datasets\\test_videos\\1795532625398_213613169602811173_4786259612591525823.mp4",
+    "resolution": "1280x720",
+    "frames": 146,
+    "fps": 27.67,
+    "max_vehicle_wh": "284x222",
+    "plate_detections_sampled": 40,
+    "best_plate_wh": "49x38",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 105,
+        "timestamp": 3.795,
+        "plate_conf": 0.631,
+        "plate_wh": [
+          49,
+          38
+        ],
+        "sharpness": 522.7,
+        "raw_ocr": "WAL",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r0_f105_49x38_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r0_f105_49x38_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 93,
+        "timestamp": 3.361,
+        "plate_conf": 0.511,
+        "plate_wh": [
+          49,
+          36
+        ],
+        "sharpness": 714.3,
+        "raw_ocr": "VA",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r1_f93_49x36_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r1_f93_49x36_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 108,
+        "timestamp": 3.903,
+        "plate_conf": 0.436,
+        "plate_wh": [
+          64,
+          29
+        ],
+        "sharpness": 712.0,
+        "raw_ocr": "ES 8",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r2_f108_64x29_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625398_2136131696_r2_f108_64x29_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "datasets\\test_videos\\1795532625410_213613169602811173_4786259612591525823.mp4",
+    "resolution": "1280x720",
+    "frames": 133,
+    "fps": 28.5,
+    "max_vehicle_wh": "203x223",
+    "plate_detections_sampled": 67,
+    "best_plate_wh": "53x74",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 114,
+        "timestamp": 4.0,
+        "plate_conf": 0.594,
+        "plate_wh": [
+          53,
+          74
+        ],
+        "sharpness": 82.1,
+        "raw_ocr": "A LJ",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r0_f114_53x74_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r0_f114_53x74_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 117,
+        "timestamp": 4.105,
+        "plate_conf": 0.592,
+        "plate_wh": [
+          53,
+          74
+        ],
+        "sharpness": 81.0,
+        "raw_ocr": "LJ",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r1_f117_53x74_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r1_f117_53x74_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 81,
+        "timestamp": 2.842,
+        "plate_conf": 0.664,
+        "plate_wh": [
+          46,
+          28
+        ],
+        "sharpness": 1395.9,
+        "raw_ocr": "UNKNOWN",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r2_f81_46x28_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625410_2136131696_r2_f81_46x28_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "datasets\\test_videos\\1795532625420_213613169602811173_4786259612591525823.mp4",
+    "resolution": "1280x720",
+    "frames": 131,
+    "fps": 26.94,
+    "max_vehicle_wh": "399x197",
+    "plate_detections_sampled": 62,
+    "best_plate_wh": "162x75",
+    "valid_ocr_count": 0,
+    "ocr_potential": "MEDIUM",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 18,
+        "timestamp": 0.668,
+        "plate_conf": 0.362,
+        "plate_wh": [
+          162,
+          75
+        ],
+        "sharpness": 375.0,
+        "raw_ocr": "5 SPEE SS",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r0_f18_162x75_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r0_f18_162x75_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 24,
+        "timestamp": 0.891,
+        "plate_conf": 0.636,
+        "plate_wh": [
+          63,
+          31
+        ],
+        "sharpness": 632.4,
+        "raw_ocr": "EE",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r1_f24_63x31_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r1_f24_63x31_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 30,
+        "timestamp": 1.114,
+        "plate_conf": 0.708,
+        "plate_wh": [
+          57,
+          21
+        ],
+        "sharpness": 1163.4,
+        "raw_ocr": "UNKNOWN",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r2_f30_57x21_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625420_2136131696_r2_f30_57x21_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "datasets\\test_videos\\1795532625428_213613169602811173_4786259612591525823 - Copy.mp4",
+    "resolution": "1280x720",
+    "frames": 104,
+    "fps": 27.17,
+    "max_vehicle_wh": "261x378",
+    "plate_detections_sampled": 136,
+    "best_plate_wh": "42x27",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 6,
+        "timestamp": 0.221,
+        "plate_conf": 0.795,
+        "plate_wh": [
+          42,
+          27
+        ],
+        "sharpness": 1157.8,
+        "raw_ocr": "1 -",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r0_f6_42x27_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r0_f6_42x27_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 0,
+        "timestamp": 0.0,
+        "plate_conf": 0.781,
+        "plate_wh": [
+          45,
+          30
+        ],
+        "sharpness": 752.8,
+        "raw_ocr": "1 .",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r1_f0_45x30_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r1_f0_45x30_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 12,
+        "timestamp": 0.442,
+        "plate_conf": 0.795,
+        "plate_wh": [
+          41,
+          27
+        ],
+        "sharpness": 1348.7,
+        "raw_ocr": "C",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r2_f12_41x27_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1795532625428_2136131696_r2_f12_41x27_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "datasets\\test_videos\\Download.mp4",
+    "resolution": "768x576",
+    "frames": 452,
+    "fps": 29.93,
+    "max_vehicle_wh": "328x288",
+    "plate_detections_sampled": 28,
+    "best_plate_wh": "76x59",
+    "valid_ocr_count": 0,
+    "ocr_potential": "MEDIUM",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 154,
+        "timestamp": 5.145,
+        "plate_conf": 0.366,
+        "plate_wh": [
+          76,
+          59
+        ],
+        "sharpness": 8933.8,
+        "raw_ocr": "WU",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r0_f154_76x59_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r0_f154_76x59_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 407,
+        "timestamp": 13.598,
+        "plate_conf": 0.299,
+        "plate_wh": [
+          48,
+          47
+        ],
+        "sharpness": 7310.9,
+        "raw_ocr": "A",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r1_f407_48x47_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r1_f407_48x47_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 187,
+        "timestamp": 6.248,
+        "plate_conf": 0.386,
+        "plate_wh": [
+          53,
+          24
+        ],
+        "sharpness": 4336.3,
+        "raw_ocr": "YF 7",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r2_f187_53x24_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\Download_r2_f187_53x24_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+    "resolution": "768x576",
+    "frames": 281,
+    "fps": 16.0,
+    "max_vehicle_wh": "301x411",
+    "plate_detections_sampled": 31,
+    "best_plate_wh": "63x23",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 161,
+        "timestamp": 10.062,
+        "plate_conf": 0.495,
+        "plate_wh": [
+          63,
+          23
+        ],
+        "sharpness": 4432.6,
+        "raw_ocr": "E",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r0_f161_63x23_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r0_f161_63x23_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 133,
+        "timestamp": 8.312,
+        "plate_conf": 0.563,
+        "plate_wh": [
+          37,
+          23
+        ],
+        "sharpness": 7499.5,
+        "raw_ocr": "- L",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r1_f133_37x23_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r1_f133_37x23_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 140,
+        "timestamp": 8.75,
+        "plate_conf": 0.709,
+        "plate_wh": [
+          28,
+          23
+        ],
+        "sharpness": 1651.5,
+        "raw_ocr": "7",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r2_f140_28x23_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\03f9a57f860c4a179c6def13_r2_f140_28x23_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "uploads\\1204e920fba44bafa2034e6556bbed85_cctv_6s_h264.mp4",
+    "resolution": "768x576",
+    "frames": 96,
+    "fps": 16.0,
+    "max_vehicle_wh": "67x142",
+    "plate_detections_sampled": 57,
+    "best_plate_wh": "29x28",
+    "valid_ocr_count": 0,
+    "ocr_potential": "LOW (PLATE TOO SMALL/BLURRY)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 26,
+        "timestamp": 1.625,
+        "plate_conf": 0.32,
+        "plate_wh": [
+          29,
+          28
+        ],
+        "sharpness": 976.6,
+        "raw_ocr": "F",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r0_f26_29x28_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r0_f26_29x28_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 16,
+        "timestamp": 1.0,
+        "plate_conf": 0.23,
+        "plate_wh": [
+          32,
+          22
+        ],
+        "sharpness": 4681.5,
+        "raw_ocr": "W",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r1_f16_32x22_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r1_f16_32x22_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 14,
+        "timestamp": 0.875,
+        "plate_conf": 0.226,
+        "plate_wh": [
+          32,
+          22
+        ],
+        "sharpness": 4626.2,
+        "raw_ocr": "FF",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r2_f14_32x22_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\1204e920fba44bafa2034e65_r2_f14_32x22_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "uploads\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+    "resolution": "552x466",
+    "frames": 52,
+    "fps": 30.0,
+    "max_vehicle_wh": "128x265",
+    "plate_detections_sampled": 106,
+    "best_plate_wh": "51x42",
+    "valid_ocr_count": 5,
+    "ocr_potential": "HIGH (VALID OCR FOUND)",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 8,
+        "timestamp": 0.267,
+        "plate_conf": 0.78,
+        "plate_wh": [
+          51,
+          42
+        ],
+        "sharpness": 7630.1,
+        "raw_ocr": "59-K2 894.26",
+        "normalized_ocr": "59K2-894.26",
+        "validation_status": "format_valid",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r0_f8_51x42_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r0_f8_51x42_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 6,
+        "timestamp": 0.2,
+        "plate_conf": 0.78,
+        "plate_wh": [
+          51,
+          42
+        ],
+        "sharpness": 7630.1,
+        "raw_ocr": "59-K2 894.26",
+        "normalized_ocr": "59K2-894.26",
+        "validation_status": "format_valid",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r1_f6_51x42_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r1_f6_51x42_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 5,
+        "timestamp": 0.167,
+        "plate_conf": 0.78,
+        "plate_wh": [
+          51,
+          42
+        ],
+        "sharpness": 7630.1,
+        "raw_ocr": "59-K2 894.26",
+        "normalized_ocr": "59K2-894.26",
+        "validation_status": "format_valid",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r2_f5_51x42_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\21c58a5a1fd5410985043322_r2_f5_51x42_proc.jpg"
+      }
+    ]
+  },
+  {
+    "rel_path": "uploads\\a318bd55486641cb86584443d7e4532a_15300802_3840_2160_60fps.mp4",
+    "resolution": "3840x2160",
+    "frames": 497,
+    "fps": 59.94,
+    "max_vehicle_wh": "1152x500",
+    "plate_detections_sampled": 159,
+    "best_plate_wh": "260x289",
+    "valid_ocr_count": 0,
+    "ocr_potential": "MEDIUM",
+    "top_ocr_samples": [
+      {
+        "rank": 0,
+        "frame": 396,
+        "timestamp": 6.607,
+        "plate_conf": 0.216,
+        "plate_wh": [
+          260,
+          289
+        ],
+        "sharpness": 370.3,
+        "raw_ocr": ". J E TY",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r0_f396_260x289_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r0_f396_260x289_proc.jpg"
+      },
+      {
+        "rank": 1,
+        "frame": 384,
+        "timestamp": 6.406,
+        "plate_conf": 0.61,
+        "plate_wh": [
+          220,
+          92
+        ],
+        "sharpness": 573.2,
+        "raw_ocr": "E",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r1_f384_220x92_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r1_f384_220x92_proc.jpg"
+      },
+      {
+        "rank": 2,
+        "frame": 0,
+        "timestamp": 0.0,
+        "plate_conf": 0.766,
+        "plate_wh": [
+          121,
+          80
+        ],
+        "sharpness": 998.9,
+        "raw_ocr": "LER",
+        "normalized_ocr": "UNKNOWN",
+        "validation_status": "unverified",
+        "orig_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r2_f0_121x80_orig.jpg",
+        "proc_crop": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task32b_ocr_closure\\plate_crops\\a318bd55486641cb86584443_r2_f0_121x80_proc.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,472 @@
+{
+  "388": {
+    "video": "D:/ADMIN/Documents/Nhận dạng biển số xe vi phạm vượt đèn đỏ/datasets/test_videos/1795532625388_213613169602811173_4786259612591525823.mp4",
+    "elapsed_s": 62.2,
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "stop_line": [
+      219,
+      636,
+      867,
+      636
+    ],
+    "signal_roi": [
+      588,
+      22,
+      715,
+      74
+    ],
+    "allowed_direction": "up",
+    "geometry_status": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "geometry_confidence": {
+      "vehicle_detection_roi": 0.867,
+      "signal_roi": 0.999,
+      "lane_roi": 0.88,
+      "allowed_direction": 0.88,
+      "stop_line": 0.88
+    },
+    "blocking_reasons": [],
+    "yolod_sampled": [
+      {
+        "frame": 0,
+        "boxes": 2,
+        "masks": 2,
+        "confs": [
+          0.344,
+          0.237
+        ]
+      },
+      {
+        "frame": 29,
+        "boxes": 1,
+        "masks": 1,
+        "confs": [
+          0.166
+        ]
+      },
+      {
+        "frame": 59,
+        "boxes": 1,
+        "masks": 1,
+        "confs": [
+          0.207
+        ]
+      },
+      {
+        "frame": 89,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      }
+    ],
+    "yolob_raw_count": 1,
+    "yolob_raw_dets": [
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.383,
+        "bbox": [
+          1083.0,
+          211.7,
+          1105.0,
+          276.2
+        ],
+        "w": 22.0,
+        "h": 64.6,
+        "luminous": true
+      }
+    ],
+    "violation_count": 1,
+    "events": [
+      {
+        "plate": "UNKNOWN",
+        "raw_ocr": "WS",
+        "ocr_conf": 0.3,
+        "vehicle_type": "car",
+        "signal": "red",
+        "frame": 14
+      }
+    ],
+    "debug_dir": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\hotfix_audit\\debug_after\\388"
+  },
+  "398": {
+    "video": "D:/ADMIN/Documents/Nhận dạng biển số xe vi phạm vượt đèn đỏ/datasets/test_videos/1795532625398_213613169602811173_4786259612591525823.mp4",
+    "elapsed_s": 43.9,
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "stop_line": [
+      260,
+      675,
+      813,
+      675
+    ],
+    "signal_roi": [
+      1040,
+      203,
+      1098,
+      354
+    ],
+    "allowed_direction": "up",
+    "geometry_status": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "geometry_confidence": {
+      "vehicle_detection_roi": 0.969,
+      "signal_roi": 0.995,
+      "lane_roi": 0.88,
+      "allowed_direction": 0.88,
+      "stop_line": 0.88
+    },
+    "blocking_reasons": [],
+    "yolod_sampled": [
+      {
+        "frame": 0,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 36,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 73,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 109,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      }
+    ],
+    "yolob_raw_count": 2,
+    "yolob_raw_dets": [
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.358,
+        "bbox": [
+          1054.4,
+          223.2,
+          1082.0,
+          286.1
+        ],
+        "w": 27.7,
+        "h": 62.9,
+        "luminous": true
+      },
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.271,
+        "bbox": [
+          1053.4,
+          236.3,
+          1086.0,
+          332.2
+        ],
+        "w": 32.6,
+        "h": 95.9,
+        "luminous": true
+      }
+    ],
+    "violation_count": 1,
+    "events": [
+      {
+        "plate": "UNKNOWN",
+        "raw_ocr": "183",
+        "ocr_conf": 0.68,
+        "vehicle_type": "car",
+        "signal": "red",
+        "frame": 67
+      }
+    ],
+    "debug_dir": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\hotfix_audit\\debug_after\\398"
+  },
+  "410": {
+    "video": "D:/ADMIN/Documents/Nhận dạng biển số xe vi phạm vượt đèn đỏ/datasets/test_videos/1795532625410_213613169602811173_4786259612591525823.mp4",
+    "elapsed_s": 49.8,
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "stop_line": [
+      627,
+      642,
+      1049,
+      642
+    ],
+    "signal_roi": [
+      689,
+      2,
+      815,
+      57
+    ],
+    "allowed_direction": "up",
+    "geometry_status": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "geometry_confidence": {
+      "vehicle_detection_roi": 0.959,
+      "signal_roi": 0.976,
+      "lane_roi": 0.88,
+      "allowed_direction": 0.88,
+      "stop_line": 0.88
+    },
+    "blocking_reasons": [],
+    "yolod_sampled": [
+      {
+        "frame": 0,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 33,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 66,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 99,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      }
+    ],
+    "yolob_raw_count": 2,
+    "yolob_raw_dets": [
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.32,
+        "bbox": [
+          709.9,
+          15.6,
+          740.2,
+          46.8
+        ],
+        "w": 30.2,
+        "h": 31.1,
+        "luminous": true
+      },
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.318,
+        "bbox": [
+          931.2,
+          196.1,
+          962.7,
+          269.7
+        ],
+        "w": 31.5,
+        "h": 73.6,
+        "luminous": true
+      }
+    ],
+    "violation_count": 1,
+    "events": [
+      {
+        "plate": "UNKNOWN",
+        "raw_ocr": "TAPLAI",
+        "ocr_conf": 0.76,
+        "vehicle_type": "car",
+        "signal": "red",
+        "frame": 70
+      }
+    ],
+    "debug_dir": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\hotfix_audit\\debug_after\\410"
+  },
+  "428": {
+    "video": "D:/ADMIN/Documents/Nhận dạng biển số xe vi phạm vượt đèn đỏ/datasets/test_videos/1795532625428_213613169602811173_4786259612591525823 - Copy.mp4",
+    "elapsed_s": 40.0,
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "stop_line": [
+      418,
+      680,
+      1119,
+      680
+    ],
+    "signal_roi": [
+      566,
+      0,
+      624,
+      104
+    ],
+    "allowed_direction": "up",
+    "geometry_status": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "geometry_confidence": {
+      "vehicle_detection_roi": 1.0,
+      "signal_roi": 0.989,
+      "lane_roi": 0.88,
+      "allowed_direction": 0.88,
+      "stop_line": 0.88
+    },
+    "blocking_reasons": [],
+    "yolod_sampled": [
+      {
+        "frame": 0,
+        "boxes": 2,
+        "masks": 2,
+        "confs": [
+          0.429,
+          0.365
+        ]
+      },
+      {
+        "frame": 26,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 52,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 78,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      }
+    ],
+    "yolob_raw_count": 1,
+    "yolob_raw_dets": [
+      {
+        "cls_id": 1,
+        "cls_name": "red",
+        "conf": 0.599,
+        "bbox": [
+          579.3,
+          0.0,
+          611.5,
+          86.4
+        ],
+        "w": 32.2,
+        "h": 86.3,
+        "luminous": true
+      }
+    ],
+    "violation_count": 1,
+    "events": [
+      {
+        "plate": "UNKNOWN",
+        "raw_ocr": "8",
+        "ocr_conf": 0.24,
+        "vehicle_type": "car",
+        "signal": "red",
+        "frame": 9
+      }
+    ],
+    "debug_dir": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\hotfix_audit\\debug_after\\428"
+  },
+  "12H": {
+    "video": "D:/ADMIN/Documents/Nhận dạng biển số xe vi phạm vượt đèn đỏ/uploads/07052c66e13a4d6bb1a16734dab650a4_Clip-12H-019.21-Vuot.mp4",
+    "elapsed_s": 87.8,
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "stop_line": [
+      622,
+      583,
+      1063,
+      583
+    ],
+    "signal_roi": [
+      1181,
+      215,
+      1290,
+      434
+    ],
+    "allowed_direction": "up",
+    "geometry_status": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "geometry_confidence": {
+      "vehicle_detection_roi": 1.0,
+      "signal_roi": 0.972,
+      "lane_roi": 0.88,
+      "allowed_direction": 0.88,
+      "stop_line": 0.88
+    },
+    "blocking_reasons": [],
+    "yolod_sampled": [
+      {
+        "frame": 0,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 89,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 179,
+        "boxes": 0,
+        "masks": 0,
+        "confs": []
+      },
+      {
+        "frame": 268,
+        "boxes": 1,
+        "masks": 1,
+        "confs": [
+          0.204
+        ]
+      }
+    ],
+    "yolob_raw_count": 0,
+    "yolob_raw_dets": [],
+    "violation_count": 1,
+    "events": [
+      {
+        "plate": "UNKNOWN",
+        "raw_ocr": "21",
+        "ocr_conf": 0.84,
+        "vehicle_type": "car",
+        "signal": "red",
+        "frame": 179
+      }
+    ],
+    "debug_dir": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\hotfix_audit\\debug_after\\12H"
+  }
+}

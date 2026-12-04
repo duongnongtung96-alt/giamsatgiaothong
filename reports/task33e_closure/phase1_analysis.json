@@ -1,0 +1,7495 @@
+{
+  "video": {
+    "path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\datasets\\test_videos\\Clip-12H-019.21-Vuot.mp4",
+    "resolution": [
+      1572,
+      1080
+    ],
+    "fps": 29.884,
+    "total_frames": 358,
+    "duration_s": 11.98
+  },
+  "yolo_b_spatial_clusters": [
+    {
+      "grid_x": 1200,
+      "grid_y": 300,
+      "cls": "green",
+      "count": 60,
+      "max_conf": 0.5968,
+      "sample_bbox": [
+        1198,
+        241,
+        1274,
+        407
+      ],
+      "first_f": 30,
+      "last_f": 282
+    },
+    {
+      "grid_x": 1000,
+      "grid_y": 0,
+      "cls": "yellow",
+      "count": 5,
+      "max_conf": 0.7265,
+      "sample_bbox": [
+        1020,
+        0,
+        1054,
+        52
+      ],
+      "first_f": 0,
+      "last_f": 24
+    },
+    {
+      "grid_x": 1200,
+      "grid_y": 250,
+      "cls": "yellow",
+      "count": 5,
+      "max_conf": 0.5886,
+      "sample_bbox": [
+        1218,
+        250,
+        1266,
+        339
+      ],
+      "first_f": 0,
+      "last_f": 24
+    },
+    {
+      "grid_x": 950,
+      "grid_y": 150,
+      "cls": "red",
+      "count": 5,
+      "max_conf": 0.3134,
+      "sample_bbox": [
+        979,
+        141,
+        1001,
+        218
+      ],
+      "first_f": 0,
+      "last_f": 24
+    },
+    {
+      "grid_x": 1200,
+      "grid_y": 300,
+      "cls": "red",
+      "count": 5,
+      "max_conf": 0.2702,
+      "sample_bbox": [
+        1218,
+        259,
+        1264,
+        389
+      ],
+      "first_f": 0,
+      "last_f": 24
+    },
+    {
+      "grid_x": 1200,
+      "grid_y": 150,
+      "cls": "yellow",
+      "count": 2,
+      "max_conf": 0.4891,
+      "sample_bbox": [
+        1228,
+        160,
+        1263,
+        232
+      ],
+      "first_f": 0,
+      "last_f": 6
+    },
+    {
+      "grid_x": 750,
+      "grid_y": 200,
+      "cls": "green",
+      "count": 2,
+      "max_conf": 0.2633,
+      "sample_bbox": [
+        753,
+        214,
+        780,
+        272
+      ],
+      "first_f": 218,
+      "last_f": 222
+    },
+    {
+      "grid_x": 900,
+      "grid_y": 250,
+      "cls": "yellow",
+      "count": 1,
+      "max_conf": 0.2528,
+      "sample_bbox": [
+        893,
+        271,
+        920,
+        328
+      ],
+      "first_f": 0,
+      "last_f": 0
+    },
+    {
+      "grid_x": 1450,
+      "grid_y": 750,
+      "cls": "red",
+      "count": 1,
+      "max_conf": 0.2,
+      "sample_bbox": [
+        1374,
+        525,
+        1570,
+        1034
+      ],
+      "first_f": 0,
+      "last_f": 0
+    },
+    {
+      "grid_x": 1100,
+      "grid_y": 100,
+      "cls": "red",
+      "count": 1,
+      "max_conf": 0.2088,
+      "sample_bbox": [
+        1106,
+        89,
+        1122,
+        143
+      ],
+      "first_f": 24,
+      "last_f": 24
+    }
+  ],
+  "yolo_d_hits": [
+    {
+      "frame": 30,
+      "t_sec": 1.004,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.06,
+          "bbox": [
+            882,
+            577,
+            1009,
+            605
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 45,
+      "t_sec": 1.506,
+      "num_boxes": 2,
+      "num_masks": 2,
+      "boxes": [
+        {
+          "conf": 0.0762,
+          "bbox": [
+            743,
+            573,
+            987,
+            603
+          ]
+        },
+        {
+          "conf": 0.0595,
+          "bbox": [
+            838,
+            577,
+            1021,
+            606
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "t_sec": 2.008,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.0625,
+          "bbox": [
+            727,
+            572,
+            984,
+            602
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 90,
+      "t_sec": 3.012,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.2788,
+          "bbox": [
+            713,
+            571,
+            994,
+            602
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 105,
+      "t_sec": 3.514,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.1056,
+          "bbox": [
+            692,
+            573,
+            994,
+            602
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 120,
+      "t_sec": 4.016,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.2005,
+          "bbox": [
+            677,
+            572,
+            990,
+            601
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 135,
+      "t_sec": 4.518,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.2962,
+          "bbox": [
+            662,
+            569,
+            994,
+            603
+          ]
+        },
+        {
+          "conf": 0.0834,
+          "bbox": [
+            747,
+            575,
+            1205,
+            608
+          ]
+        },
+        {
+          "conf": 0.0743,
+          "bbox": [
+            802,
+            577,
+            1051,
+            606
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 195,
+      "t_sec": 6.525,
+      "num_boxes": 2,
+      "num_masks": 2,
+      "boxes": [
+        {
+          "conf": 0.1018,
+          "bbox": [
+            714,
+            574,
+            982,
+            600
+          ]
+        },
+        {
+          "conf": 0.0925,
+          "bbox": [
+            731,
+            575,
+            1161,
+            607
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "t_sec": 7.027,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.261,
+          "bbox": [
+            801,
+            290,
+            1079,
+            332
+          ]
+        },
+        {
+          "conf": 0.0618,
+          "bbox": [
+            717,
+            571,
+            993,
+            600
+          ]
+        },
+        {
+          "conf": 0.0567,
+          "bbox": [
+            730,
+            576,
+            1170,
+            606
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 225,
+      "t_sec": 7.529,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.2537,
+          "bbox": [
+            882,
+            304,
+            1051,
+            339
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 240,
+      "t_sec": 8.031,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.084,
+          "bbox": [
+            705,
+            572,
+            989,
+            600
+          ]
+        },
+        {
+          "conf": 0.0559,
+          "bbox": [
+            885,
+            304,
+            1012,
+            358
+          ]
+        },
+        {
+          "conf": 0.0528,
+          "bbox": [
+            701,
+            575,
+            1223,
+            607
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 255,
+      "t_sec": 8.533,
+      "num_boxes": 1,
+      "num_masks": 1,
+      "boxes": [
+        {
+          "conf": 0.1364,
+          "bbox": [
+            697,
+            571,
+            985,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 270,
+      "t_sec": 9.035,
+      "num_boxes": 4,
+      "num_masks": 4,
+      "boxes": [
+        {
+          "conf": 0.2668,
+          "bbox": [
+            693,
+            570,
+            1001,
+            601
+          ]
+        },
+        {
+          "conf": 0.1658,
+          "bbox": [
+            244,
+            402,
+            888,
+            472
+          ]
+        },
+        {
+          "conf": 0.0844,
+          "bbox": [
+            0,
+            378,
+            735,
+            453
+          ]
+        },
+        {
+          "conf": 0.0591,
+          "bbox": [
+            739,
+            575,
+            1116,
+            606
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 285,
+      "t_sec": 9.537,
+      "num_boxes": 4,
+      "num_masks": 4,
+      "boxes": [
+        {
+          "conf": 0.4119,
+          "bbox": [
+            687,
+            570,
+            1001,
+            601
+          ]
+        },
+        {
+          "conf": 0.139,
+          "bbox": [
+            278,
+            430,
+            910,
+            483
+          ]
+        },
+        {
+          "conf": 0.0528,
+          "bbox": [
+            233,
+            534,
+            1151,
+            622
+          ]
+        },
+        {
+          "conf": 0.0507,
+          "bbox": [
+            785,
+            575,
+            1041,
+            605
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 300,
+      "t_sec": 10.039,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.4965,
+          "bbox": [
+            669,
+            569,
+            1000,
+            601
+          ]
+        },
+        {
+          "conf": 0.161,
+          "bbox": [
+            235,
+            539,
+            1103,
+            615
+          ]
+        },
+        {
+          "conf": 0.0605,
+          "bbox": [
+            787,
+            576,
+            1053,
+            605
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 315,
+      "t_sec": 10.541,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.4707,
+          "bbox": [
+            656,
+            567,
+            990,
+            601
+          ]
+        },
+        {
+          "conf": 0.1266,
+          "bbox": [
+            252,
+            543,
+            1078,
+            612
+          ]
+        },
+        {
+          "conf": 0.0822,
+          "bbox": [
+            732,
+            576,
+            1155,
+            606
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 330,
+      "t_sec": 11.043,
+      "num_boxes": 2,
+      "num_masks": 2,
+      "boxes": [
+        {
+          "conf": 0.3696,
+          "bbox": [
+            661,
+            569,
+            988,
+            600
+          ]
+        },
+        {
+          "conf": 0.0938,
+          "bbox": [
+            702,
+            576,
+            1197,
+            607
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 345,
+      "t_sec": 11.545,
+      "num_boxes": 3,
+      "num_masks": 3,
+      "boxes": [
+        {
+          "conf": 0.2532,
+          "bbox": [
+            645,
+            572,
+            995,
+            600
+          ]
+        },
+        {
+          "conf": 0.097,
+          "bbox": [
+            765,
+            577,
+            1148,
+            606
+          ]
+        },
+        {
+          "conf": 0.0741,
+          "bbox": [
+            825,
+            577,
+            1015,
+            604
+          ]
+        }
+      ]
+    }
+  ],
+  "auto_geometry_context": {
+    "geometry_decision": null,
+    "is_violation_ready": false,
+    "stop_line": null,
+    "traffic_light_roi": null,
+    "lane_roi": null,
+    "direction": null,
+    "notes": null
+  },
+  "plate_hits_total": 43,
+  "top10_plates": [
+    {
+      "rank": 0,
+      "frame": 144,
+      "t_sec": 4.819,
+      "car_bbox": [
+        730,
+        559,
+        969,
+        813
+      ],
+      "car_size": [
+        239,
+        254
+      ],
+      "raw_plate_wh": [
+        75,
+        32
+      ],
+      "padded_plate_wh": [
+        87,
+        40
+      ],
+      "plate_bbox_local": [
+        75,
+        205,
+        150,
+        237
+      ],
+      "plate_conf": 0.7831,
+      "crop_file": "reports\\task33e_closure\\plates\\rank0_f144_4.82s_raw75x32.png",
+      "ocr": {
+        "raw_ocr": "EEE",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": 0.32,
+        "validation_status": "unverified",
+        "agreement_count": 2,
+        "ocr_reason": "invalid_vn_plate_format",
+        "plate_classification": "INVALID",
+        "plate_reason_code": "invalid_length_or_garbage",
+        "plate_format_family": "invalid",
+        "province_code": null,
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 23,
+        "early_exit": false,
+        "deskew_angle": 3.58,
+        "input_dimensions": [
+          87,
+          40
+        ],
+        "ocr_elapsed_ms": 3168.49
+      }
+    },
+    {
+      "rank": 1,
+      "frame": 142,
+      "t_sec": 4.752,
+      "car_bbox": [
+        726,
+        576,
+        973,
+        834
+      ],
+      "car_size": [
+        247,
+        258
+      ],
+      "raw_plate_wh": [
+        78,
+        29
+      ],
+      "padded_plate_wh": [
+        90,
+        37
+      ],
+      "plate_bbox_local": [
+        78,
+        210,
+        156,
+        239
+      ],
+      "plate_conf": 0.7711,
+      "crop_file": "reports\\task33e_closure\\plates\\rank1_f142_4.75s_raw78x29.png",
+      "ocr": {
+        "raw_ocr": "CS",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": 0.29,
+        "validation_status": "unverified",
+        "agreement_count": 3,
+        "ocr_reason": "invalid_vn_plate_format",
+        "plate_classification": "INVALID",
+        "plate_reason_code": "invalid_length_or_garbage",
+        "plate_format_family": "invalid",
+        "province_code": null,
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 21,
+        "early_exit": false,
+        "deskew_angle": 3.75,
+        "input_dimensions": [
+          90,
+          37
+        ],
+        "ocr_elapsed_ms": 2803.03
+      }
+    },
+    {
+      "rank": 2,
+      "frame": 140,
+      "t_sec": 4.685,
+      "car_bbox": [
+        721,
+        584,
+        978,
+        857
+      ],
+      "car_size": [
+        257,
+        273
+      ],
+      "raw_plate_wh": [
+        79,
+        28
+      ],
+      "padded_plate_wh": [
+        91,
+        36
+      ],
+      "plate_bbox_local": [
+        84,
+        226,
+        163,
+        254
+      ],
+      "plate_conf": 0.7541,
+      "crop_file": "reports\\task33e_closure\\plates\\rank2_f140_4.68s_raw79x28.png",
+      "ocr": {
+        "raw_ocr": "EE",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": 0.14,
+        "validation_status": "unverified",
+        "agreement_count": 6,
+        "ocr_reason": "invalid_vn_plate_format",
+        "plate_classification": "INVALID",
+        "plate_reason_code": "invalid_length_or_garbage",
+        "plate_format_family": "invalid",
+        "province_code": null,
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 21,
+        "early_exit": false,
+        "deskew_angle": 3.75,
+        "input_dimensions": [
+          91,
+          36
+        ],
+        "ocr_elapsed_ms": 2706.97
+      }
+    },
+    {
+      "rank": 3,
+      "frame": 146,
+      "t_sec": 4.886,
+      "car_bbox": [
+        732,
+        550,
+        967,
+        800
+      ],
+      "car_size": [
+        235,
+        250
+      ],
+      "raw_plate_wh": [
+        75,
+        29
+      ],
+      "padded_plate_wh": [
+        87,
+        37
+      ],
+      "plate_bbox_local": [
+        72,
+        204,
+        147,
+        233
+      ],
+      "plate_conf": 0.7495,
+      "crop_file": "reports\\task33e_closure\\plates\\rank3_f146_4.89s_raw75x29.png",
+      "ocr": {
+        "raw_ocr": "UNKNOWN",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": 0.0,
+        "validation_status": "unverified",
+        "agreement_count": 0,
+        "ocr_reason": "empty_ocr_output",
+        "tesseract_calls": 21,
+        "early_exit": false,
+        "deskew_angle": 4.4,
+        "input_dimensions": [
+          87,
+          37
+        ],
+        "ocr_elapsed_ms": 2767.45
+      }
+    },
+    {
+      "rank": 4,
+      "frame": 150,
+      "t_sec": 5.019,
+      "car_bbox": [
+        737,
+        520,
+        956,
+        755
+      ],
+      "car_size": [
+        219,
+        235
+      ],
+      "raw_plate_wh": [
+        70,
+        29
+      ],
+      "padded_plate_wh": [
+        80,
+        37
+      ],
+      "plate_bbox_local": [
+        69,
+        193,
+        139,
+        222
+      ],
+      "plate_conf": 0.7698,
+      "crop_file": "reports\\task33e_closure\\plates\\rank4_f150_5.02s_raw70x29.png",
+      "ocr": {
+        "raw_ocr": "R",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": null,
+        "validation_status": "unverified",
+        "agreement_count": 4,
+        "ocr_reason": "invalid_vn_plate_format",
+        "plate_classification": "INVALID",
+        "plate_reason_code": "invalid_length_or_garbage",
+        "plate_format_family": "invalid",
+        "province_code": null,
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 23,
+        "early_exit": false,
+        "deskew_angle": 3.37,
+        "input_dimensions": [
+          80,
+          37
+        ],
+        "ocr_elapsed_ms": 3032.86
+      }
+    },
+    {
+      "rank": 5,
+      "frame": 148,
+      "t_sec": 4.953,
+      "car_bbox": [
+        734,
+        537,
+        960,
+        776
+      ],
+      "car_size": [
+        226,
+        239
+      ],
+      "raw_plate_wh": [
+        71,
+        27
+      ],
+      "padded_plate_wh": [
+        81,
+        35
+      ],
+      "plate_bbox_local": [
+        72,
+        196,
+        143,
+        223
+      ],
+      "plate_conf": 0.7665,
+      "crop_file": "reports\\task33e_closure\\plates\\rank5_f148_4.95s_raw71x27.png",
+      "ocr": {
+        "raw_ocr": "P",
+        "normalized_ocr": "UNKNOWN",
+        "ocr_confidence": null,
+        "validation_status": "unverified",
+        "agreement_count": 1,
+        "ocr_reason": "invalid_vn_plate_format",
+        "plate_classification": "INVALID",
+        "plate_reason_code": "invalid_length_or_garbage",
+        "plate_format_family": "invalid",
+        "province_code": null,
+        "context_warnings": [
+          "missing_plate_color",
+          "missing_registration_period"
+        ],
+        "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+        "tesseract_calls": 21,
+        "early_exit": false,
+        "deskew_angle": 4.01,
+        "input_dimensions": [
+          81,
+          35
+        ],
+        "ocr_elapsed_ms": 2436.73
+      }
+    },
+    {
+      "rank": 6,
+      "frame": 152,
+      "t_sec": 5.086,
+      "car_bbox": [
+        737,
+        518,
+        953,
+        743
+      ],
+      "car_size": [
+        216,
+        225
+      ],
+      "raw_plate_wh": [
+        69,
+        26
+      ],
+      "padded_plate_wh": [
+        79,
+        32
+      ],
+      "plate_bbox_local": [
+        69,
+        186,
+        138,
+        212
+      ],
+      "plate_conf": 0.7694,
+      "crop_file": "reports\\task33e_closure\\plates\\rank6_f152_5.09s_raw69x26.png",
+      "ocr": null
+    },
+    {
+      "rank": 7,
+      "frame": 154,
+      "t_sec": 5.153,
+      "car_bbox": [
+        742,
+        503,
+        949,
+        726
+      ],
+      "car_size": [
+        207,
+        223
+      ],
+      "raw_plate_wh": [
+        68,
+        25
+      ],
+      "padded_plate_wh": [
+        78,
+        31
+      ],
+      "plate_bbox_local": [
+        65,
+        182,
+        133,
+        207
+      ],
+      "plate_conf": 0.791,
+      "crop_file": "reports\\task33e_closure\\plates\\rank7_f154_5.15s_raw68x25.png",
+      "ocr": null
+    },
+    {
+      "rank": 8,
+      "frame": 156,
+      "t_sec": 5.22,
+      "car_bbox": [
+        742,
+        494,
+        946,
+        708
+      ],
+      "car_size": [
+        204,
+        214
+      ],
+      "raw_plate_wh": [
+        67,
+        25
+      ],
+      "padded_plate_wh": [
+        77,
+        31
+      ],
+      "plate_bbox_local": [
+        65,
+        172,
+        132,
+        197
+      ],
+      "plate_conf": 0.7604,
+      "crop_file": "reports\\task33e_closure\\plates\\rank8_f156_5.22s_raw67x25.png",
+      "ocr": null
+    },
+    {
+      "rank": 9,
+      "frame": 158,
+      "t_sec": 5.287,
+      "car_bbox": [
+        744,
+        487,
+        946,
+        699
+      ],
+      "car_size": [
+        202,
+        212
+      ],
+      "raw_plate_wh": [
+        67,
+        25
+      ],
+      "padded_plate_wh": [
+        77,
+        31
+      ],
+      "plate_bbox_local": [
+        62,
+        170,
+        129,
+        195
+      ],
+      "plate_conf": 0.7552,
+      "crop_file": "reports\\task33e_closure\\plates\\rank9_f158_5.29s_raw67x25.png",
+      "ocr": null
+    }
+  ],
+  "car_timeline_sample_count": 58,
+  "car_timeline": [
+    {
+      "frame": 0,
+      "t_sec": 0.0,
+      "vehicles": [
+        {
+          "cls": "motorbike",
+          "conf": 0.8756,
+          "bbox": [
+            469,
+            323,
+            524,
+            457
+          ],
+          "w": 55,
+          "h": 134,
+          "cp": [
+            496.5,
+            457
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8754,
+          "bbox": [
+            591,
+            129,
+            654,
+            185
+          ],
+          "w": 63,
+          "h": 56,
+          "cp": [
+            622.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7643,
+          "bbox": [
+            891,
+            250,
+            927,
+            341
+          ],
+          "w": 36,
+          "h": 91,
+          "cp": [
+            909.0,
+            341
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7623,
+          "bbox": [
+            704,
+            394,
+            901,
+            630
+          ],
+          "w": 197,
+          "h": 236,
+          "cp": [
+            802.5,
+            630
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6984,
+          "bbox": [
+            650,
+            209,
+            681,
+            298
+          ],
+          "w": 31,
+          "h": 89,
+          "cp": [
+            665.5,
+            298
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.593,
+          "bbox": [
+            18,
+            570,
+            429,
+            1071
+          ],
+          "w": 411,
+          "h": 501,
+          "cp": [
+            223.5,
+            1071
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4106,
+          "bbox": [
+            889,
+            189,
+            914,
+            257
+          ],
+          "w": 25,
+          "h": 68,
+          "cp": [
+            901.5,
+            257
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3894,
+          "bbox": [
+            496,
+            163,
+            522,
+            237
+          ],
+          "w": 26,
+          "h": 74,
+          "cp": [
+            509.0,
+            237
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "t_sec": 0.502,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8707,
+          "bbox": [
+            591,
+            129,
+            658,
+            186
+          ],
+          "w": 67,
+          "h": 57,
+          "cp": [
+            624.5,
+            186
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8634,
+          "bbox": [
+            413,
+            371,
+            473,
+            526
+          ],
+          "w": 60,
+          "h": 155,
+          "cp": [
+            443.0,
+            526
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8432,
+          "bbox": [
+            721,
+            350,
+            896,
+            568
+          ],
+          "w": 175,
+          "h": 218,
+          "cp": [
+            808.5,
+            568
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7708,
+          "bbox": [
+            624,
+            229,
+            661,
+            348
+          ],
+          "w": 37,
+          "h": 119,
+          "cp": [
+            642.5,
+            348
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.656,
+          "bbox": [
+            889,
+            223,
+            921,
+            306
+          ],
+          "w": 32,
+          "h": 83,
+          "cp": [
+            905.0,
+            306
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4489,
+          "bbox": [
+            496,
+            164,
+            526,
+            236
+          ],
+          "w": 30,
+          "h": 72,
+          "cp": [
+            511.0,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "t_sec": 1.004,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8817,
+          "bbox": [
+            734,
+            319,
+            891,
+            507
+          ],
+          "w": 157,
+          "h": 188,
+          "cp": [
+            812.5,
+            507
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7995,
+          "bbox": [
+            336,
+            438,
+            408,
+            629
+          ],
+          "w": 72,
+          "h": 191,
+          "cp": [
+            372.0,
+            629
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.793,
+          "bbox": [
+            591,
+            130,
+            654,
+            184
+          ],
+          "w": 63,
+          "h": 54,
+          "cp": [
+            622.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7368,
+          "bbox": [
+            590,
+            260,
+            633,
+            395
+          ],
+          "w": 43,
+          "h": 135,
+          "cp": [
+            611.5,
+            395
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7225,
+          "bbox": [
+            886,
+            181,
+            918,
+            275
+          ],
+          "w": 32,
+          "h": 94,
+          "cp": [
+            902.0,
+            275
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4671,
+          "bbox": [
+            495,
+            164,
+            523,
+            236
+          ],
+          "w": 28,
+          "h": 72,
+          "cp": [
+            509.0,
+            236
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3252,
+          "bbox": [
+            602,
+            202,
+            638,
+            282
+          ],
+          "w": 36,
+          "h": 80,
+          "cp": [
+            620.0,
+            282
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 45,
+      "t_sec": 1.506,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8977,
+          "bbox": [
+            744,
+            297,
+            892,
+            461
+          ],
+          "w": 148,
+          "h": 164,
+          "cp": [
+            818.0,
+            461
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8869,
+          "bbox": [
+            548,
+            318,
+            598,
+            459
+          ],
+          "w": 50,
+          "h": 141,
+          "cp": [
+            573.0,
+            459
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8039,
+          "bbox": [
+            573,
+            219,
+            616,
+            323
+          ],
+          "w": 43,
+          "h": 104,
+          "cp": [
+            594.5,
+            323
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7069,
+          "bbox": [
+            251,
+            534,
+            337,
+            744
+          ],
+          "w": 86,
+          "h": 210,
+          "cp": [
+            294.0,
+            744
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6995,
+          "bbox": [
+            592,
+            131,
+            653,
+            184
+          ],
+          "w": 61,
+          "h": 53,
+          "cp": [
+            622.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6731,
+          "bbox": [
+            884,
+            183,
+            914,
+            258
+          ],
+          "w": 30,
+          "h": 75,
+          "cp": [
+            899.0,
+            258
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5709,
+          "bbox": [
+            495,
+            164,
+            523,
+            237
+          ],
+          "w": 28,
+          "h": 73,
+          "cp": [
+            509.0,
+            237
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4208,
+          "bbox": [
+            344,
+            222,
+            379,
+            310
+          ],
+          "w": 35,
+          "h": 88,
+          "cp": [
+            361.5,
+            310
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "t_sec": 2.008,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8952,
+          "bbox": [
+            757,
+            273,
+            891,
+            424
+          ],
+          "w": 134,
+          "h": 151,
+          "cp": [
+            824.0,
+            424
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8476,
+          "bbox": [
+            484,
+            395,
+            546,
+            575
+          ],
+          "w": 62,
+          "h": 180,
+          "cp": [
+            515.0,
+            575
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8043,
+          "bbox": [
+            131,
+            681,
+            237,
+            940
+          ],
+          "w": 106,
+          "h": 259,
+          "cp": [
+            184.0,
+            940
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7036,
+          "bbox": [
+            541,
+            245,
+            584,
+            348
+          ],
+          "w": 43,
+          "h": 103,
+          "cp": [
+            562.5,
+            348
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5956,
+          "bbox": [
+            593,
+            131,
+            653,
+            185
+          ],
+          "w": 60,
+          "h": 54,
+          "cp": [
+            623.0,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4398,
+          "bbox": [
+            879,
+            167,
+            906,
+            239
+          ],
+          "w": 27,
+          "h": 72,
+          "cp": [
+            892.5,
+            239
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3403,
+          "bbox": [
+            494,
+            161,
+            525,
+            236
+          ],
+          "w": 31,
+          "h": 75,
+          "cp": [
+            509.5,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 75,
+      "t_sec": 2.51,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9143,
+          "bbox": [
+            765,
+            256,
+            893,
+            392
+          ],
+          "w": 128,
+          "h": 136,
+          "cp": [
+            829.0,
+            392
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8658,
+          "bbox": [
+            507,
+            272,
+            550,
+            386
+          ],
+          "w": 43,
+          "h": 114,
+          "cp": [
+            528.5,
+            386
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8299,
+          "bbox": [
+            406,
+            511,
+            496,
+            771
+          ],
+          "w": 90,
+          "h": 260,
+          "cp": [
+            451.0,
+            771
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6848,
+          "bbox": [
+            591,
+            130,
+            652,
+            184
+          ],
+          "w": 61,
+          "h": 54,
+          "cp": [
+            621.5,
+            184
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5176,
+          "bbox": [
+            723,
+            126,
+            774,
+            162
+          ],
+          "w": 51,
+          "h": 36,
+          "cp": [
+            748.5,
+            162
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4716,
+          "bbox": [
+            875,
+            153,
+            900,
+            220
+          ],
+          "w": 25,
+          "h": 67,
+          "cp": [
+            887.5,
+            220
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3364,
+          "bbox": [
+            496,
+            162,
+            524,
+            236
+          ],
+          "w": 28,
+          "h": 74,
+          "cp": [
+            510.0,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 90,
+      "t_sec": 3.012,
+      "vehicles": [
+        {
+          "cls": "motorbike",
+          "conf": 0.9212,
+          "bbox": [
+            461,
+            314,
+            512,
+            445
+          ],
+          "w": 51,
+          "h": 131,
+          "cp": [
+            486.5,
+            445
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.903,
+          "bbox": [
+            774,
+            234,
+            893,
+            360
+          ],
+          "w": 119,
+          "h": 126,
+          "cp": [
+            833.5,
+            360
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8819,
+          "bbox": [
+            283,
+            736,
+            386,
+            1058
+          ],
+          "w": 103,
+          "h": 322,
+          "cp": [
+            334.5,
+            1058
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6681,
+          "bbox": [
+            715,
+            128,
+            771,
+            167
+          ],
+          "w": 56,
+          "h": 39,
+          "cp": [
+            743.0,
+            167
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6653,
+          "bbox": [
+            592,
+            130,
+            655,
+            183
+          ],
+          "w": 63,
+          "h": 53,
+          "cp": [
+            623.5,
+            183
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6422,
+          "bbox": [
+            866,
+            127,
+            895,
+            206
+          ],
+          "w": 29,
+          "h": 79,
+          "cp": [
+            880.5,
+            206
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3384,
+          "bbox": [
+            620,
+            146,
+            665,
+            212
+          ],
+          "w": 45,
+          "h": 66,
+          "cp": [
+            642.5,
+            212
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3184,
+          "bbox": [
+            495,
+            162,
+            524,
+            236
+          ],
+          "w": 29,
+          "h": 74,
+          "cp": [
+            509.5,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 105,
+      "t_sec": 3.514,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8795,
+          "bbox": [
+            784,
+            223,
+            894,
+            339
+          ],
+          "w": 110,
+          "h": 116,
+          "cp": [
+            839.0,
+            339
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8397,
+          "bbox": [
+            406,
+            361,
+            464,
+            507
+          ],
+          "w": 58,
+          "h": 146,
+          "cp": [
+            435.0,
+            507
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7449,
+          "bbox": [
+            711,
+            125,
+            768,
+            171
+          ],
+          "w": 57,
+          "h": 46,
+          "cp": [
+            739.5,
+            171
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7181,
+          "bbox": [
+            589,
+            129,
+            658,
+            185
+          ],
+          "w": 69,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6344,
+          "bbox": [
+            865,
+            125,
+            888,
+            193
+          ],
+          "w": 23,
+          "h": 68,
+          "cp": [
+            876.5,
+            193
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3026,
+          "bbox": [
+            667,
+            901,
+            1052,
+            1077
+          ],
+          "w": 385,
+          "h": 176,
+          "cp": [
+            859.5,
+            1077
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 120,
+      "t_sec": 4.016,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8885,
+          "bbox": [
+            691,
+            742,
+            1023,
+            1071
+          ],
+          "w": 332,
+          "h": 329,
+          "cp": [
+            857.0,
+            1071
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8869,
+          "bbox": [
+            788,
+            211,
+            894,
+            314
+          ],
+          "w": 106,
+          "h": 103,
+          "cp": [
+            841.0,
+            314
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8487,
+          "bbox": [
+            706,
+            128,
+            762,
+            178
+          ],
+          "w": 56,
+          "h": 50,
+          "cp": [
+            734.0,
+            178
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8311,
+          "bbox": [
+            322,
+            432,
+            396,
+            619
+          ],
+          "w": 74,
+          "h": 187,
+          "cp": [
+            359.0,
+            619
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7053,
+          "bbox": [
+            589,
+            129,
+            656,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            622.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5883,
+          "bbox": [
+            858,
+            116,
+            880,
+            182
+          ],
+          "w": 22,
+          "h": 66,
+          "cp": [
+            869.0,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 135,
+      "t_sec": 4.518,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8791,
+          "bbox": [
+            794,
+            202,
+            893,
+            297
+          ],
+          "w": 99,
+          "h": 95,
+          "cp": [
+            843.5,
+            297
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8625,
+          "bbox": [
+            711,
+            628,
+            990,
+            912
+          ],
+          "w": 279,
+          "h": 284,
+          "cp": [
+            850.5,
+            912
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8354,
+          "bbox": [
+            703,
+            132,
+            761,
+            185
+          ],
+          "w": 58,
+          "h": 53,
+          "cp": [
+            732.0,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7405,
+          "bbox": [
+            225,
+            529,
+            309,
+            731
+          ],
+          "w": 84,
+          "h": 202,
+          "cp": [
+            267.0,
+            731
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6927,
+          "bbox": [
+            590,
+            129,
+            658,
+            185
+          ],
+          "w": 68,
+          "h": 56,
+          "cp": [
+            624.0,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3111,
+          "bbox": [
+            854,
+            114,
+            876,
+            172
+          ],
+          "w": 22,
+          "h": 58,
+          "cp": [
+            865.0,
+            172
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 140,
+      "t_sec": 4.685,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.875,
+          "bbox": [
+            797,
+            197,
+            892,
+            288
+          ],
+          "w": 95,
+          "h": 91,
+          "cp": [
+            844.5,
+            288
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8452,
+          "bbox": [
+            703,
+            134,
+            762,
+            186
+          ],
+          "w": 59,
+          "h": 52,
+          "cp": [
+            732.5,
+            186
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7883,
+          "bbox": [
+            185,
+            572,
+            278,
+            784
+          ],
+          "w": 93,
+          "h": 212,
+          "cp": [
+            231.5,
+            784
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7535,
+          "bbox": [
+            721,
+            584,
+            978,
+            857
+          ],
+          "w": 257,
+          "h": 273,
+          "cp": [
+            849.5,
+            857
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.638,
+          "bbox": [
+            589,
+            129,
+            656,
+            183
+          ],
+          "w": 67,
+          "h": 54,
+          "cp": [
+            622.5,
+            183
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.4745,
+          "bbox": [
+            720,
+            586,
+            978,
+            858
+          ],
+          "w": 258,
+          "h": 272,
+          "cp": [
+            849.0,
+            858
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3382,
+          "bbox": [
+            854,
+            116,
+            875,
+            170
+          ],
+          "w": 21,
+          "h": 54,
+          "cp": [
+            864.5,
+            170
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 145,
+      "t_sec": 4.852,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8727,
+          "bbox": [
+            799,
+            195,
+            891,
+            284
+          ],
+          "w": 92,
+          "h": 89,
+          "cp": [
+            845.0,
+            284
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8567,
+          "bbox": [
+            730,
+            559,
+            969,
+            813
+          ],
+          "w": 239,
+          "h": 254,
+          "cp": [
+            849.5,
+            813
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8564,
+          "bbox": [
+            701,
+            135,
+            761,
+            189
+          ],
+          "w": 60,
+          "h": 54,
+          "cp": [
+            731.0,
+            189
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.733,
+          "bbox": [
+            143,
+            618,
+            240,
+            868
+          ],
+          "w": 97,
+          "h": 250,
+          "cp": [
+            191.5,
+            868
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.64,
+          "bbox": [
+            589,
+            129,
+            655,
+            184
+          ],
+          "w": 66,
+          "h": 55,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3638,
+          "bbox": [
+            413,
+            199,
+            448,
+            275
+          ],
+          "w": 35,
+          "h": 76,
+          "cp": [
+            430.5,
+            275
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3211,
+          "bbox": [
+            851,
+            115,
+            876,
+            166
+          ],
+          "w": 25,
+          "h": 51,
+          "cp": [
+            863.5,
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 147,
+      "t_sec": 4.919,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8736,
+          "bbox": [
+            732,
+            546,
+            960,
+            788
+          ],
+          "w": 228,
+          "h": 242,
+          "cp": [
+            846.0,
+            788
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8733,
+          "bbox": [
+            800,
+            192,
+            890,
+            281
+          ],
+          "w": 90,
+          "h": 89,
+          "cp": [
+            845.0,
+            281
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8685,
+          "bbox": [
+            700,
+            135,
+            759,
+            190
+          ],
+          "w": 59,
+          "h": 55,
+          "cp": [
+            729.5,
+            190
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7704,
+          "bbox": [
+            123,
+            646,
+            218,
+            870
+          ],
+          "w": 95,
+          "h": 224,
+          "cp": [
+            170.5,
+            870
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6416,
+          "bbox": [
+            590,
+            130,
+            655,
+            183
+          ],
+          "w": 65,
+          "h": 53,
+          "cp": [
+            622.5,
+            183
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3937,
+          "bbox": [
+            414,
+            199,
+            451,
+            272
+          ],
+          "w": 37,
+          "h": 73,
+          "cp": [
+            432.5,
+            272
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3766,
+          "bbox": [
+            240,
+            244,
+            319,
+            340
+          ],
+          "w": 79,
+          "h": 96,
+          "cp": [
+            279.5,
+            340
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3177,
+          "bbox": [
+            494,
+            165,
+            524,
+            236
+          ],
+          "w": 30,
+          "h": 71,
+          "cp": [
+            509.0,
+            236
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3038,
+          "bbox": [
+            850,
+            114,
+            875,
+            166
+          ],
+          "w": 25,
+          "h": 52,
+          "cp": [
+            862.5,
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 150,
+      "t_sec": 5.019,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8785,
+          "bbox": [
+            800,
+            189,
+            890,
+            280
+          ],
+          "w": 90,
+          "h": 91,
+          "cp": [
+            845.0,
+            280
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.8657,
+          "bbox": [
+            738,
+            522,
+            954,
+            755
+          ],
+          "w": 216,
+          "h": 233,
+          "cp": [
+            846.0,
+            755
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8514,
+          "bbox": [
+            700,
+            136,
+            758,
+            192
+          ],
+          "w": 58,
+          "h": 56,
+          "cp": [
+            729.0,
+            192
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7612,
+          "bbox": [
+            254,
+            246,
+            345,
+            341
+          ],
+          "w": 91,
+          "h": 95,
+          "cp": [
+            299.5,
+            341
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7495,
+          "bbox": [
+            81,
+            691,
+            183,
+            969
+          ],
+          "w": 102,
+          "h": 278,
+          "cp": [
+            132.0,
+            969
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5981,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.4563,
+          "bbox": [
+            737,
+            520,
+            956,
+            755
+          ],
+          "w": 219,
+          "h": 235,
+          "cp": [
+            846.5,
+            755
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.37,
+          "bbox": [
+            494,
+            165,
+            525,
+            236
+          ],
+          "w": 31,
+          "h": 71,
+          "cp": [
+            509.5,
+            236
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3358,
+          "bbox": [
+            849,
+            111,
+            875,
+            163
+          ],
+          "w": 26,
+          "h": 52,
+          "cp": [
+            862.0,
+            163
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 153,
+      "t_sec": 5.12,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8845,
+          "bbox": [
+            698,
+            136,
+            761,
+            193
+          ],
+          "w": 63,
+          "h": 57,
+          "cp": [
+            729.5,
+            193
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8737,
+          "bbox": [
+            801,
+            186,
+            890,
+            276
+          ],
+          "w": 89,
+          "h": 90,
+          "cp": [
+            845.5,
+            276
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7665,
+          "bbox": [
+            739,
+            507,
+            949,
+            732
+          ],
+          "w": 210,
+          "h": 225,
+          "cp": [
+            844.0,
+            732
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7273,
+          "bbox": [
+            51,
+            723,
+            160,
+            991
+          ],
+          "w": 109,
+          "h": 268,
+          "cp": [
+            105.5,
+            991
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6883,
+          "bbox": [
+            271,
+            237,
+            366,
+            339
+          ],
+          "w": 95,
+          "h": 102,
+          "cp": [
+            318.5,
+            339
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6278,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.4005,
+          "bbox": [
+            738,
+            509,
+            949,
+            735
+          ],
+          "w": 211,
+          "h": 226,
+          "cp": [
+            843.5,
+            735
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.352,
+          "bbox": [
+            494,
+            164,
+            525,
+            236
+          ],
+          "w": 31,
+          "h": 72,
+          "cp": [
+            509.5,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 155,
+      "t_sec": 5.187,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8999,
+          "bbox": [
+            698,
+            136,
+            760,
+            193
+          ],
+          "w": 62,
+          "h": 57,
+          "cp": [
+            729.0,
+            193
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8718,
+          "bbox": [
+            802,
+            185,
+            891,
+            274
+          ],
+          "w": 89,
+          "h": 89,
+          "cp": [
+            846.5,
+            274
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8169,
+          "bbox": [
+            743,
+            498,
+            947,
+            718
+          ],
+          "w": 204,
+          "h": 220,
+          "cp": [
+            845.0,
+            718
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7652,
+          "bbox": [
+            290,
+            231,
+            383,
+            335
+          ],
+          "w": 93,
+          "h": 104,
+          "cp": [
+            336.5,
+            335
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6967,
+          "bbox": [
+            16,
+            761,
+            133,
+            1044
+          ],
+          "w": 117,
+          "h": 283,
+          "cp": [
+            74.5,
+            1044
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6675,
+          "bbox": [
+            591,
+            130,
+            654,
+            185
+          ],
+          "w": 63,
+          "h": 55,
+          "cp": [
+            622.5,
+            185
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.4082,
+          "bbox": [
+            741,
+            498,
+            948,
+            716
+          ],
+          "w": 207,
+          "h": 218,
+          "cp": [
+            844.5,
+            716
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3423,
+          "bbox": [
+            494,
+            164,
+            525,
+            236
+          ],
+          "w": 31,
+          "h": 72,
+          "cp": [
+            509.5,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 156,
+      "t_sec": 5.22,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9012,
+          "bbox": [
+            698,
+            136,
+            760,
+            194
+          ],
+          "w": 62,
+          "h": 58,
+          "cp": [
+            729.0,
+            194
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8668,
+          "bbox": [
+            802,
+            185,
+            891,
+            273
+          ],
+          "w": 89,
+          "h": 88,
+          "cp": [
+            846.5,
+            273
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8665,
+          "bbox": [
+            742,
+            494,
+            946,
+            708
+          ],
+          "w": 204,
+          "h": 214,
+          "cp": [
+            844.0,
+            708
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8052,
+          "bbox": [
+            0,
+            781,
+            120,
+            1057
+          ],
+          "w": 120,
+          "h": 276,
+          "cp": [
+            60.0,
+            1057
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7806,
+          "bbox": [
+            300,
+            227,
+            388,
+            334
+          ],
+          "w": 88,
+          "h": 107,
+          "cp": [
+            344.0,
+            334
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6454,
+          "bbox": [
+            590,
+            130,
+            655,
+            184
+          ],
+          "w": 65,
+          "h": 54,
+          "cp": [
+            622.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3374,
+          "bbox": [
+            494,
+            164,
+            524,
+            236
+          ],
+          "w": 30,
+          "h": 72,
+          "cp": [
+            509.0,
+            236
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3233,
+          "bbox": [
+            848,
+            108,
+            874,
+            159
+          ],
+          "w": 26,
+          "h": 51,
+          "cp": [
+            861.0,
+            159
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 159,
+      "t_sec": 5.321,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9083,
+          "bbox": [
+            698,
+            137,
+            761,
+            195
+          ],
+          "w": 63,
+          "h": 58,
+          "cp": [
+            729.5,
+            195
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8886,
+          "bbox": [
+            803,
+            182,
+            891,
+            266
+          ],
+          "w": 88,
+          "h": 84,
+          "cp": [
+            847.0,
+            266
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8446,
+          "bbox": [
+            745,
+            482,
+            945,
+            693
+          ],
+          "w": 200,
+          "h": 211,
+          "cp": [
+            845.0,
+            693
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7098,
+          "bbox": [
+            314,
+            231,
+            406,
+            335
+          ],
+          "w": 92,
+          "h": 104,
+          "cp": [
+            360.0,
+            335
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6407,
+          "bbox": [
+            0,
+            820,
+            89,
+            1068
+          ],
+          "w": 89,
+          "h": 248,
+          "cp": [
+            44.5,
+            1068
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6369,
+          "bbox": [
+            590,
+            130,
+            656,
+            184
+          ],
+          "w": 66,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3746,
+          "bbox": [
+            845,
+            107,
+            873,
+            158
+          ],
+          "w": 28,
+          "h": 51,
+          "cp": [
+            859.0,
+            158
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 160,
+      "t_sec": 5.354,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9069,
+          "bbox": [
+            697,
+            136,
+            761,
+            196
+          ],
+          "w": 64,
+          "h": 60,
+          "cp": [
+            729.0,
+            196
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.9042,
+          "bbox": [
+            802,
+            181,
+            891,
+            267
+          ],
+          "w": 89,
+          "h": 86,
+          "cp": [
+            846.5,
+            267
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8584,
+          "bbox": [
+            746,
+            476,
+            941,
+            682
+          ],
+          "w": 195,
+          "h": 206,
+          "cp": [
+            843.5,
+            682
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6607,
+          "bbox": [
+            325,
+            235,
+            414,
+            332
+          ],
+          "w": 89,
+          "h": 97,
+          "cp": [
+            369.5,
+            332
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6211,
+          "bbox": [
+            590,
+            130,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3923,
+          "bbox": [
+            0,
+            813,
+            74,
+            1068
+          ],
+          "w": 74,
+          "h": 255,
+          "cp": [
+            37.0,
+            1068
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3138,
+          "bbox": [
+            845,
+            107,
+            871,
+            158
+          ],
+          "w": 26,
+          "h": 51,
+          "cp": [
+            858.0,
+            158
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 162,
+      "t_sec": 5.421,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9164,
+          "bbox": [
+            697,
+            137,
+            761,
+            196
+          ],
+          "w": 64,
+          "h": 59,
+          "cp": [
+            729.0,
+            196
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.9121,
+          "bbox": [
+            803,
+            180,
+            890,
+            266
+          ],
+          "w": 87,
+          "h": 86,
+          "cp": [
+            846.5,
+            266
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8364,
+          "bbox": [
+            747,
+            462,
+            938,
+            664
+          ],
+          "w": 191,
+          "h": 202,
+          "cp": [
+            842.5,
+            664
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6211,
+          "bbox": [
+            590,
+            130,
+            658,
+            185
+          ],
+          "w": 68,
+          "h": 55,
+          "cp": [
+            624.0,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3717,
+          "bbox": [
+            342,
+            236,
+            417,
+            330
+          ],
+          "w": 75,
+          "h": 94,
+          "cp": [
+            379.5,
+            330
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3183,
+          "bbox": [
+            845,
+            107,
+            871,
+            157
+          ],
+          "w": 26,
+          "h": 50,
+          "cp": [
+            858.0,
+            157
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 165,
+      "t_sec": 5.521,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9121,
+          "bbox": [
+            697,
+            137,
+            759,
+            197
+          ],
+          "w": 62,
+          "h": 60,
+          "cp": [
+            728.0,
+            197
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8999,
+          "bbox": [
+            804,
+            180,
+            890,
+            265
+          ],
+          "w": 86,
+          "h": 85,
+          "cp": [
+            847.0,
+            265
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8489,
+          "bbox": [
+            747,
+            454,
+            935,
+            659
+          ],
+          "w": 188,
+          "h": 205,
+          "cp": [
+            841.0,
+            659
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5776,
+          "bbox": [
+            590,
+            129,
+            658,
+            185
+          ],
+          "w": 68,
+          "h": 56,
+          "cp": [
+            624.0,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 168,
+      "t_sec": 5.622,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9138,
+          "bbox": [
+            696,
+            138,
+            757,
+            199
+          ],
+          "w": 61,
+          "h": 61,
+          "cp": [
+            726.5,
+            199
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8893,
+          "bbox": [
+            804,
+            176,
+            889,
+            263
+          ],
+          "w": 85,
+          "h": 87,
+          "cp": [
+            846.5,
+            263
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8436,
+          "bbox": [
+            750,
+            437,
+            932,
+            632
+          ],
+          "w": 182,
+          "h": 195,
+          "cp": [
+            841.0,
+            632
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.595,
+          "bbox": [
+            590,
+            130,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.587,
+          "bbox": [
+            392,
+            229,
+            477,
+            328
+          ],
+          "w": 85,
+          "h": 99,
+          "cp": [
+            434.5,
+            328
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 170,
+      "t_sec": 5.689,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9136,
+          "bbox": [
+            696,
+            138,
+            757,
+            199
+          ],
+          "w": 61,
+          "h": 61,
+          "cp": [
+            726.5,
+            199
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8829,
+          "bbox": [
+            804,
+            175,
+            889,
+            258
+          ],
+          "w": 85,
+          "h": 83,
+          "cp": [
+            846.5,
+            258
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8664,
+          "bbox": [
+            751,
+            433,
+            931,
+            626
+          ],
+          "w": 180,
+          "h": 193,
+          "cp": [
+            841.0,
+            626
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5471,
+          "bbox": [
+            590,
+            129,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4926,
+          "bbox": [
+            400,
+            228,
+            487,
+            327
+          ],
+          "w": 87,
+          "h": 99,
+          "cp": [
+            443.5,
+            327
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 171,
+      "t_sec": 5.722,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9149,
+          "bbox": [
+            696,
+            139,
+            759,
+            199
+          ],
+          "w": 63,
+          "h": 60,
+          "cp": [
+            727.5,
+            199
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8937,
+          "bbox": [
+            751,
+            428,
+            929,
+            622
+          ],
+          "w": 178,
+          "h": 194,
+          "cp": [
+            840.0,
+            622
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8806,
+          "bbox": [
+            804,
+            175,
+            888,
+            259
+          ],
+          "w": 84,
+          "h": 84,
+          "cp": [
+            846.0,
+            259
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5766,
+          "bbox": [
+            409,
+            221,
+            497,
+            324
+          ],
+          "w": 88,
+          "h": 103,
+          "cp": [
+            453.0,
+            324
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5438,
+          "bbox": [
+            590,
+            129,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 174,
+      "t_sec": 5.823,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9162,
+          "bbox": [
+            695,
+            139,
+            758,
+            201
+          ],
+          "w": 63,
+          "h": 62,
+          "cp": [
+            726.5,
+            201
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8934,
+          "bbox": [
+            755,
+            415,
+            926,
+            608
+          ],
+          "w": 171,
+          "h": 193,
+          "cp": [
+            840.5,
+            608
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8811,
+          "bbox": [
+            805,
+            174,
+            889,
+            257
+          ],
+          "w": 84,
+          "h": 83,
+          "cp": [
+            847.0,
+            257
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6043,
+          "bbox": [
+            590,
+            130,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5384,
+          "bbox": [
+            437,
+            227,
+            524,
+            321
+          ],
+          "w": 87,
+          "h": 94,
+          "cp": [
+            480.5,
+            321
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 175,
+      "t_sec": 5.856,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9164,
+          "bbox": [
+            695,
+            139,
+            758,
+            201
+          ],
+          "w": 63,
+          "h": 62,
+          "cp": [
+            726.5,
+            201
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8931,
+          "bbox": [
+            755,
+            415,
+            926,
+            608
+          ],
+          "w": 171,
+          "h": 193,
+          "cp": [
+            840.5,
+            608
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8813,
+          "bbox": [
+            805,
+            174,
+            889,
+            257
+          ],
+          "w": 84,
+          "h": 83,
+          "cp": [
+            847.0,
+            257
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6017,
+          "bbox": [
+            590,
+            130,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5385,
+          "bbox": [
+            437,
+            227,
+            524,
+            321
+          ],
+          "w": 87,
+          "h": 94,
+          "cp": [
+            480.5,
+            321
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 177,
+      "t_sec": 5.923,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9136,
+          "bbox": [
+            694,
+            140,
+            759,
+            202
+          ],
+          "w": 65,
+          "h": 62,
+          "cp": [
+            726.5,
+            202
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8908,
+          "bbox": [
+            806,
+            172,
+            889,
+            256
+          ],
+          "w": 83,
+          "h": 84,
+          "cp": [
+            847.5,
+            256
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8402,
+          "bbox": [
+            756,
+            406,
+            927,
+            591
+          ],
+          "w": 171,
+          "h": 185,
+          "cp": [
+            841.5,
+            591
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8169,
+          "bbox": [
+            454,
+            223,
+            542,
+            323
+          ],
+          "w": 88,
+          "h": 100,
+          "cp": [
+            498.0,
+            323
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6304,
+          "bbox": [
+            590,
+            130,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 180,
+      "t_sec": 6.023,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9158,
+          "bbox": [
+            693,
+            140,
+            758,
+            203
+          ],
+          "w": 65,
+          "h": 63,
+          "cp": [
+            725.5,
+            203
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8776,
+          "bbox": [
+            759,
+            393,
+            924,
+            578
+          ],
+          "w": 165,
+          "h": 185,
+          "cp": [
+            841.5,
+            578
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8535,
+          "bbox": [
+            481,
+            224,
+            565,
+            332
+          ],
+          "w": 84,
+          "h": 108,
+          "cp": [
+            523.0,
+            332
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7835,
+          "bbox": [
+            806,
+            169,
+            889,
+            253
+          ],
+          "w": 83,
+          "h": 84,
+          "cp": [
+            847.5,
+            253
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6739,
+          "bbox": [
+            591,
+            130,
+            656,
+            184
+          ],
+          "w": 65,
+          "h": 54,
+          "cp": [
+            623.5,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 183,
+      "t_sec": 6.124,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9061,
+          "bbox": [
+            692,
+            141,
+            758,
+            204
+          ],
+          "w": 66,
+          "h": 63,
+          "cp": [
+            725.0,
+            204
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.865,
+          "bbox": [
+            760,
+            387,
+            922,
+            571
+          ],
+          "w": 162,
+          "h": 184,
+          "cp": [
+            841.0,
+            571
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8494,
+          "bbox": [
+            500,
+            222,
+            583,
+            330
+          ],
+          "w": 83,
+          "h": 108,
+          "cp": [
+            541.5,
+            330
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8348,
+          "bbox": [
+            806,
+            167,
+            889,
+            250
+          ],
+          "w": 83,
+          "h": 83,
+          "cp": [
+            847.5,
+            250
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6771,
+          "bbox": [
+            590,
+            129,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 185,
+      "t_sec": 6.191,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9045,
+          "bbox": [
+            693,
+            142,
+            758,
+            204
+          ],
+          "w": 65,
+          "h": 62,
+          "cp": [
+            725.5,
+            204
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8595,
+          "bbox": [
+            807,
+            166,
+            888,
+            248
+          ],
+          "w": 81,
+          "h": 82,
+          "cp": [
+            847.5,
+            248
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8258,
+          "bbox": [
+            519,
+            222,
+            599,
+            326
+          ],
+          "w": 80,
+          "h": 104,
+          "cp": [
+            559.0,
+            326
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8253,
+          "bbox": [
+            762,
+            381,
+            918,
+            557
+          ],
+          "w": 156,
+          "h": 176,
+          "cp": [
+            840.0,
+            557
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7003,
+          "bbox": [
+            590,
+            129,
+            657,
+            184
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4687,
+          "bbox": [
+            494,
+            163,
+            527,
+            236
+          ],
+          "w": 33,
+          "h": 73,
+          "cp": [
+            510.5,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 186,
+      "t_sec": 6.224,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9048,
+          "bbox": [
+            693,
+            142,
+            758,
+            204
+          ],
+          "w": 65,
+          "h": 62,
+          "cp": [
+            725.5,
+            204
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8833,
+          "bbox": [
+            529,
+            217,
+            606,
+            322
+          ],
+          "w": 77,
+          "h": 105,
+          "cp": [
+            567.5,
+            322
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8455,
+          "bbox": [
+            763,
+            378,
+            917,
+            550
+          ],
+          "w": 154,
+          "h": 172,
+          "cp": [
+            840.0,
+            550
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8045,
+          "bbox": [
+            806,
+            166,
+            888,
+            248
+          ],
+          "w": 82,
+          "h": 82,
+          "cp": [
+            847.0,
+            248
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6875,
+          "bbox": [
+            590,
+            129,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3721,
+          "bbox": [
+            494,
+            162,
+            528,
+            236
+          ],
+          "w": 34,
+          "h": 74,
+          "cp": [
+            511.0,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 189,
+      "t_sec": 6.325,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.9033,
+          "bbox": [
+            692,
+            142,
+            758,
+            205
+          ],
+          "w": 66,
+          "h": 63,
+          "cp": [
+            725.0,
+            205
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8541,
+          "bbox": [
+            807,
+            164,
+            887,
+            244
+          ],
+          "w": 80,
+          "h": 80,
+          "cp": [
+            847.0,
+            244
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8489,
+          "bbox": [
+            764,
+            369,
+            917,
+            548
+          ],
+          "w": 153,
+          "h": 179,
+          "cp": [
+            840.5,
+            548
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8067,
+          "bbox": [
+            544,
+            216,
+            626,
+            317
+          ],
+          "w": 82,
+          "h": 101,
+          "cp": [
+            585.0,
+            317
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6742,
+          "bbox": [
+            590,
+            129,
+            657,
+            184
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            623.5,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 190,
+      "t_sec": 6.358,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.91,
+          "bbox": [
+            692,
+            142,
+            758,
+            205
+          ],
+          "w": 66,
+          "h": 63,
+          "cp": [
+            725.0,
+            205
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8448,
+          "bbox": [
+            556,
+            213,
+            632,
+            317
+          ],
+          "w": 76,
+          "h": 104,
+          "cp": [
+            594.0,
+            317
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8227,
+          "bbox": [
+            764,
+            365,
+            916,
+            549
+          ],
+          "w": 152,
+          "h": 184,
+          "cp": [
+            840.0,
+            549
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7973,
+          "bbox": [
+            807,
+            163,
+            886,
+            245
+          ],
+          "w": 79,
+          "h": 82,
+          "cp": [
+            846.5,
+            245
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6718,
+          "bbox": [
+            589,
+            129,
+            656,
+            184
+          ],
+          "w": 67,
+          "h": 55,
+          "cp": [
+            622.5,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 192,
+      "t_sec": 6.425,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8903,
+          "bbox": [
+            691,
+            143,
+            759,
+            206
+          ],
+          "w": 68,
+          "h": 63,
+          "cp": [
+            725.0,
+            206
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8448,
+          "bbox": [
+            767,
+            358,
+            915,
+            534
+          ],
+          "w": 148,
+          "h": 176,
+          "cp": [
+            841.0,
+            534
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7703,
+          "bbox": [
+            575,
+            212,
+            648,
+            312
+          ],
+          "w": 73,
+          "h": 100,
+          "cp": [
+            611.5,
+            312
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7341,
+          "bbox": [
+            808,
+            162,
+            886,
+            240
+          ],
+          "w": 78,
+          "h": 78,
+          "cp": [
+            847.0,
+            240
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7233,
+          "bbox": [
+            591,
+            129,
+            656,
+            184
+          ],
+          "w": 65,
+          "h": 55,
+          "cp": [
+            623.5,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 195,
+      "t_sec": 6.525,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.881,
+          "bbox": [
+            691,
+            144,
+            758,
+            207
+          ],
+          "w": 67,
+          "h": 63,
+          "cp": [
+            724.5,
+            207
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8376,
+          "bbox": [
+            767,
+            351,
+            915,
+            513
+          ],
+          "w": 148,
+          "h": 162,
+          "cp": [
+            841.0,
+            513
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8019,
+          "bbox": [
+            808,
+            160,
+            886,
+            239
+          ],
+          "w": 78,
+          "h": 79,
+          "cp": [
+            847.0,
+            239
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7283,
+          "bbox": [
+            590,
+            210,
+            662,
+            309
+          ],
+          "w": 72,
+          "h": 99,
+          "cp": [
+            626.0,
+            309
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7202,
+          "bbox": [
+            590,
+            129,
+            657,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            623.5,
+            185
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3148,
+          "bbox": [
+            594,
+            143,
+            658,
+            208
+          ],
+          "w": 64,
+          "h": 65,
+          "cp": [
+            626.0,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 198,
+      "t_sec": 6.626,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8507,
+          "bbox": [
+            691,
+            145,
+            757,
+            207
+          ],
+          "w": 66,
+          "h": 62,
+          "cp": [
+            724.0,
+            207
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.827,
+          "bbox": [
+            769,
+            342,
+            913,
+            496
+          ],
+          "w": 144,
+          "h": 154,
+          "cp": [
+            841.0,
+            496
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.714,
+          "bbox": [
+            591,
+            129,
+            657,
+            185
+          ],
+          "w": 66,
+          "h": 56,
+          "cp": [
+            624.0,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6327,
+          "bbox": [
+            616,
+            212,
+            684,
+            301
+          ],
+          "w": 68,
+          "h": 89,
+          "cp": [
+            650.0,
+            301
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6008,
+          "bbox": [
+            809,
+            159,
+            885,
+            237
+          ],
+          "w": 76,
+          "h": 78,
+          "cp": [
+            847.0,
+            237
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.3254,
+          "bbox": [
+            808,
+            159,
+            887,
+            237
+          ],
+          "w": 79,
+          "h": 78,
+          "cp": [
+            847.5,
+            237
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 200,
+      "t_sec": 6.693,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8754,
+          "bbox": [
+            769,
+            339,
+            912,
+            492
+          ],
+          "w": 143,
+          "h": 153,
+          "cp": [
+            840.5,
+            492
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8459,
+          "bbox": [
+            692,
+            145,
+            757,
+            207
+          ],
+          "w": 65,
+          "h": 62,
+          "cp": [
+            724.5,
+            207
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7307,
+          "bbox": [
+            808,
+            160,
+            885,
+            234
+          ],
+          "w": 77,
+          "h": 74,
+          "cp": [
+            846.5,
+            234
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6843,
+          "bbox": [
+            591,
+            129,
+            656,
+            184
+          ],
+          "w": 65,
+          "h": 55,
+          "cp": [
+            623.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6574,
+          "bbox": [
+            623,
+            208,
+            686,
+            298
+          ],
+          "w": 63,
+          "h": 90,
+          "cp": [
+            654.5,
+            298
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4575,
+          "bbox": [
+            182,
+            254,
+            273,
+            348
+          ],
+          "w": 91,
+          "h": 94,
+          "cp": [
+            227.5,
+            348
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 201,
+      "t_sec": 6.726,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8591,
+          "bbox": [
+            691,
+            144,
+            757,
+            208
+          ],
+          "w": 66,
+          "h": 64,
+          "cp": [
+            724.0,
+            208
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7811,
+          "bbox": [
+            808,
+            159,
+            884,
+            231
+          ],
+          "w": 76,
+          "h": 72,
+          "cp": [
+            846.0,
+            231
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7771,
+          "bbox": [
+            769,
+            337,
+            911,
+            490
+          ],
+          "w": 142,
+          "h": 153,
+          "cp": [
+            840.0,
+            490
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7213,
+          "bbox": [
+            631,
+            204,
+            696,
+            298
+          ],
+          "w": 65,
+          "h": 94,
+          "cp": [
+            663.5,
+            298
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7119,
+          "bbox": [
+            591,
+            129,
+            657,
+            184
+          ],
+          "w": 66,
+          "h": 55,
+          "cp": [
+            624.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3415,
+          "bbox": [
+            232,
+            263,
+            278,
+            342
+          ],
+          "w": 46,
+          "h": 79,
+          "cp": [
+            255.0,
+            342
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 204,
+      "t_sec": 6.826,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8706,
+          "bbox": [
+            690,
+            144,
+            757,
+            210
+          ],
+          "w": 67,
+          "h": 66,
+          "cp": [
+            723.5,
+            210
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7442,
+          "bbox": [
+            809,
+            157,
+            885,
+            229
+          ],
+          "w": 76,
+          "h": 72,
+          "cp": [
+            847.0,
+            229
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7086,
+          "bbox": [
+            773,
+            328,
+            911,
+            473
+          ],
+          "w": 138,
+          "h": 145,
+          "cp": [
+            842.0,
+            473
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7081,
+          "bbox": [
+            241,
+            256,
+            298,
+            339
+          ],
+          "w": 57,
+          "h": 83,
+          "cp": [
+            269.5,
+            339
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6323,
+          "bbox": [
+            591,
+            130,
+            656,
+            184
+          ],
+          "w": 65,
+          "h": 54,
+          "cp": [
+            623.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6054,
+          "bbox": [
+            655,
+            209,
+            714,
+            291
+          ],
+          "w": 59,
+          "h": 82,
+          "cp": [
+            684.5,
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 205,
+      "t_sec": 6.86,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8691,
+          "bbox": [
+            690,
+            144,
+            757,
+            210
+          ],
+          "w": 67,
+          "h": 66,
+          "cp": [
+            723.5,
+            210
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7352,
+          "bbox": [
+            809,
+            157,
+            885,
+            229
+          ],
+          "w": 76,
+          "h": 72,
+          "cp": [
+            847.0,
+            229
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7128,
+          "bbox": [
+            773,
+            328,
+            911,
+            473
+          ],
+          "w": 138,
+          "h": 145,
+          "cp": [
+            842.0,
+            473
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7073,
+          "bbox": [
+            241,
+            256,
+            298,
+            339
+          ],
+          "w": 57,
+          "h": 83,
+          "cp": [
+            269.5,
+            339
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6303,
+          "bbox": [
+            591,
+            130,
+            656,
+            184
+          ],
+          "w": 65,
+          "h": 54,
+          "cp": [
+            623.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6022,
+          "bbox": [
+            655,
+            209,
+            714,
+            291
+          ],
+          "w": 59,
+          "h": 82,
+          "cp": [
+            684.5,
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 207,
+      "t_sec": 6.927,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.812,
+          "bbox": [
+            692,
+            145,
+            757,
+            210
+          ],
+          "w": 65,
+          "h": 65,
+          "cp": [
+            724.5,
+            210
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7907,
+          "bbox": [
+            809,
+            156,
+            884,
+            227
+          ],
+          "w": 75,
+          "h": 71,
+          "cp": [
+            846.5,
+            227
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6242,
+          "bbox": [
+            235,
+            249,
+            313,
+            341
+          ],
+          "w": 78,
+          "h": 92,
+          "cp": [
+            274.0,
+            341
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.616,
+          "bbox": [
+            591,
+            130,
+            655,
+            184
+          ],
+          "w": 64,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4993,
+          "bbox": [
+            681,
+            215,
+            729,
+            320
+          ],
+          "w": 48,
+          "h": 105,
+          "cp": [
+            705.0,
+            320
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3402,
+          "bbox": [
+            668,
+            212,
+            703,
+            288
+          ],
+          "w": 35,
+          "h": 76,
+          "cp": [
+            685.5,
+            288
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3119,
+          "bbox": [
+            774,
+            324,
+            911,
+            469
+          ],
+          "w": 137,
+          "h": 145,
+          "cp": [
+            842.5,
+            469
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "t_sec": 7.027,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8354,
+          "bbox": [
+            809,
+            154,
+            883,
+            226
+          ],
+          "w": 74,
+          "h": 72,
+          "cp": [
+            846.0,
+            226
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8271,
+          "bbox": [
+            690,
+            146,
+            757,
+            210
+          ],
+          "w": 67,
+          "h": 64,
+          "cp": [
+            723.5,
+            210
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7823,
+          "bbox": [
+            240,
+            249,
+            334,
+            350
+          ],
+          "w": 94,
+          "h": 101,
+          "cp": [
+            287.0,
+            350
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5632,
+          "bbox": [
+            591,
+            130,
+            655,
+            184
+          ],
+          "w": 64,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3702,
+          "bbox": [
+            773,
+            318,
+            906,
+            453
+          ],
+          "w": 133,
+          "h": 135,
+          "cp": [
+            839.5,
+            453
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3611,
+          "bbox": [
+            689,
+            206,
+            744,
+            286
+          ],
+          "w": 55,
+          "h": 80,
+          "cp": [
+            716.5,
+            286
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 213,
+      "t_sec": 7.128,
+      "vehicles": [
+        {
+          "cls": "motorbike",
+          "conf": 0.8086,
+          "bbox": [
+            255,
+            245,
+            346,
+            345
+          ],
+          "w": 91,
+          "h": 100,
+          "cp": [
+            300.5,
+            345
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7965,
+          "bbox": [
+            689,
+            147,
+            757,
+            212
+          ],
+          "w": 68,
+          "h": 65,
+          "cp": [
+            723.0,
+            212
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7875,
+          "bbox": [
+            808,
+            153,
+            883,
+            225
+          ],
+          "w": 75,
+          "h": 72,
+          "cp": [
+            845.5,
+            225
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5409,
+          "bbox": [
+            591,
+            130,
+            655,
+            184
+          ],
+          "w": 64,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.4769,
+          "bbox": [
+            775,
+            314,
+            905,
+            450
+          ],
+          "w": 130,
+          "h": 136,
+          "cp": [
+            840.0,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 215,
+      "t_sec": 7.195,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8011,
+          "bbox": [
+            689,
+            148,
+            755,
+            212
+          ],
+          "w": 66,
+          "h": 64,
+          "cp": [
+            722.0,
+            212
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7885,
+          "bbox": [
+            808,
+            153,
+            882,
+            223
+          ],
+          "w": 74,
+          "h": 70,
+          "cp": [
+            845.0,
+            223
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7787,
+          "bbox": [
+            776,
+            309,
+            907,
+            444
+          ],
+          "w": 131,
+          "h": 135,
+          "cp": [
+            841.5,
+            444
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7332,
+          "bbox": [
+            267,
+            250,
+            359,
+            343
+          ],
+          "w": 92,
+          "h": 93,
+          "cp": [
+            313.0,
+            343
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5838,
+          "bbox": [
+            592,
+            130,
+            654,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5242,
+          "bbox": [
+            719,
+            209,
+            768,
+            319
+          ],
+          "w": 49,
+          "h": 110,
+          "cp": [
+            743.5,
+            319
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3396,
+          "bbox": [
+            1102,
+            205,
+            1168,
+            307
+          ],
+          "w": 66,
+          "h": 102,
+          "cp": [
+            1135.0,
+            307
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 216,
+      "t_sec": 7.228,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.828,
+          "bbox": [
+            777,
+            306,
+            908,
+            442
+          ],
+          "w": 131,
+          "h": 136,
+          "cp": [
+            842.5,
+            442
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8167,
+          "bbox": [
+            809,
+            152,
+            882,
+            222
+          ],
+          "w": 73,
+          "h": 70,
+          "cp": [
+            845.5,
+            222
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8164,
+          "bbox": [
+            689,
+            147,
+            756,
+            213
+          ],
+          "w": 67,
+          "h": 66,
+          "cp": [
+            722.5,
+            213
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7998,
+          "bbox": [
+            276,
+            240,
+            365,
+            343
+          ],
+          "w": 89,
+          "h": 103,
+          "cp": [
+            320.5,
+            343
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5989,
+          "bbox": [
+            726,
+            210,
+            774,
+            320
+          ],
+          "w": 48,
+          "h": 110,
+          "cp": [
+            750.0,
+            320
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5981,
+          "bbox": [
+            591,
+            130,
+            654,
+            184
+          ],
+          "w": 63,
+          "h": 54,
+          "cp": [
+            622.5,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 219,
+      "t_sec": 7.328,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8385,
+          "bbox": [
+            689,
+            149,
+            756,
+            213
+          ],
+          "w": 67,
+          "h": 64,
+          "cp": [
+            722.5,
+            213
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7888,
+          "bbox": [
+            809,
+            148,
+            881,
+            222
+          ],
+          "w": 72,
+          "h": 74,
+          "cp": [
+            845.0,
+            222
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7263,
+          "bbox": [
+            777,
+            301,
+            907,
+            434
+          ],
+          "w": 130,
+          "h": 133,
+          "cp": [
+            842.0,
+            434
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6865,
+          "bbox": [
+            288,
+            236,
+            377,
+            339
+          ],
+          "w": 89,
+          "h": 103,
+          "cp": [
+            332.5,
+            339
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.645,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.5153,
+          "bbox": [
+            733,
+            212,
+            785,
+            315
+          ],
+          "w": 52,
+          "h": 103,
+          "cp": [
+            759.0,
+            315
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 220,
+      "t_sec": 7.362,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8781,
+          "bbox": [
+            688,
+            149,
+            756,
+            214
+          ],
+          "w": 68,
+          "h": 65,
+          "cp": [
+            722.0,
+            214
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8024,
+          "bbox": [
+            779,
+            299,
+            908,
+            432
+          ],
+          "w": 129,
+          "h": 133,
+          "cp": [
+            843.5,
+            432
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7923,
+          "bbox": [
+            809,
+            149,
+            881,
+            222
+          ],
+          "w": 72,
+          "h": 73,
+          "cp": [
+            845.0,
+            222
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7703,
+          "bbox": [
+            295,
+            230,
+            383,
+            338
+          ],
+          "w": 88,
+          "h": 108,
+          "cp": [
+            339.0,
+            338
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6591,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.592,
+          "bbox": [
+            735,
+            204,
+            791,
+            288
+          ],
+          "w": 56,
+          "h": 84,
+          "cp": [
+            763.0,
+            288
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 222,
+      "t_sec": 7.429,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8673,
+          "bbox": [
+            688,
+            149,
+            757,
+            214
+          ],
+          "w": 69,
+          "h": 65,
+          "cp": [
+            722.5,
+            214
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8574,
+          "bbox": [
+            781,
+            294,
+            906,
+            429
+          ],
+          "w": 125,
+          "h": 135,
+          "cp": [
+            843.5,
+            429
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8056,
+          "bbox": [
+            306,
+            231,
+            394,
+            337
+          ],
+          "w": 88,
+          "h": 106,
+          "cp": [
+            350.0,
+            337
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6917,
+          "bbox": [
+            809,
+            146,
+            882,
+            221
+          ],
+          "w": 73,
+          "h": 75,
+          "cp": [
+            845.5,
+            221
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6335,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6152,
+          "bbox": [
+            1082,
+            217,
+            1140,
+            308
+          ],
+          "w": 58,
+          "h": 91,
+          "cp": [
+            1111.0,
+            308
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3934,
+          "bbox": [
+            748,
+            201,
+            793,
+            280
+          ],
+          "w": 45,
+          "h": 79,
+          "cp": [
+            770.5,
+            280
+          ]
+        },
+        {
+          "cls": "bus",
+          "conf": 0.3329,
+          "bbox": [
+            810,
+            147,
+            880,
+            220
+          ],
+          "w": 70,
+          "h": 73,
+          "cp": [
+            845.0,
+            220
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 225,
+      "t_sec": 7.529,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8603,
+          "bbox": [
+            688,
+            148,
+            757,
+            213
+          ],
+          "w": 69,
+          "h": 65,
+          "cp": [
+            722.5,
+            213
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8514,
+          "bbox": [
+            809,
+            145,
+            881,
+            220
+          ],
+          "w": 72,
+          "h": 75,
+          "cp": [
+            845.0,
+            220
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8308,
+          "bbox": [
+            317,
+            226,
+            405,
+            336
+          ],
+          "w": 88,
+          "h": 110,
+          "cp": [
+            361.0,
+            336
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8043,
+          "bbox": [
+            781,
+            291,
+            906,
+            421
+          ],
+          "w": 125,
+          "h": 130,
+          "cp": [
+            843.5,
+            421
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6197,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 230,
+      "t_sec": 7.697,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8555,
+          "bbox": [
+            809,
+            143,
+            881,
+            215
+          ],
+          "w": 72,
+          "h": 72,
+          "cp": [
+            845.0,
+            215
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8288,
+          "bbox": [
+            688,
+            149,
+            757,
+            214
+          ],
+          "w": 69,
+          "h": 65,
+          "cp": [
+            722.5,
+            214
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8211,
+          "bbox": [
+            783,
+            281,
+            905,
+            410
+          ],
+          "w": 122,
+          "h": 129,
+          "cp": [
+            844.0,
+            410
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.784,
+          "bbox": [
+            342,
+            228,
+            429,
+            333
+          ],
+          "w": 87,
+          "h": 105,
+          "cp": [
+            385.5,
+            333
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5702,
+          "bbox": [
+            591,
+            130,
+            653,
+            184
+          ],
+          "w": 62,
+          "h": 54,
+          "cp": [
+            622.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4291,
+          "bbox": [
+            1062,
+            234,
+            1116,
+            307
+          ],
+          "w": 54,
+          "h": 73,
+          "cp": [
+            1089.0,
+            307
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3521,
+          "bbox": [
+            1062,
+            232,
+            1117,
+            308
+          ],
+          "w": 55,
+          "h": 76,
+          "cp": [
+            1089.5,
+            308
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 240,
+      "t_sec": 8.031,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8131,
+          "bbox": [
+            787,
+            272,
+            903,
+            387
+          ],
+          "w": 116,
+          "h": 115,
+          "cp": [
+            845.0,
+            387
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.802,
+          "bbox": [
+            396,
+            226,
+            480,
+            326
+          ],
+          "w": 84,
+          "h": 100,
+          "cp": [
+            438.0,
+            326
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7972,
+          "bbox": [
+            687,
+            152,
+            756,
+            217
+          ],
+          "w": 69,
+          "h": 65,
+          "cp": [
+            721.5,
+            217
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7942,
+          "bbox": [
+            810,
+            141,
+            878,
+            209
+          ],
+          "w": 68,
+          "h": 68,
+          "cp": [
+            844.0,
+            209
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5439,
+          "bbox": [
+            591,
+            130,
+            654,
+            184
+          ],
+          "w": 63,
+          "h": 54,
+          "cp": [
+            622.5,
+            184
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.4028,
+          "bbox": [
+            1032,
+            237,
+            1084,
+            312
+          ],
+          "w": 52,
+          "h": 75,
+          "cp": [
+            1058.0,
+            312
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 255,
+      "t_sec": 8.533,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8644,
+          "bbox": [
+            686,
+            152,
+            757,
+            221
+          ],
+          "w": 71,
+          "h": 69,
+          "cp": [
+            721.5,
+            221
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8565,
+          "bbox": [
+            792,
+            253,
+            902,
+            366
+          ],
+          "w": 110,
+          "h": 113,
+          "cp": [
+            847.0,
+            366
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8296,
+          "bbox": [
+            458,
+            221,
+            537,
+            325
+          ],
+          "w": 79,
+          "h": 104,
+          "cp": [
+            497.5,
+            325
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7166,
+          "bbox": [
+            809,
+            136,
+            877,
+            206
+          ],
+          "w": 68,
+          "h": 70,
+          "cp": [
+            843.0,
+            206
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6562,
+          "bbox": [
+            591,
+            130,
+            655,
+            184
+          ],
+          "w": 64,
+          "h": 54,
+          "cp": [
+            623.0,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.536,
+          "bbox": [
+            999,
+            233,
+            1049,
+            324
+          ],
+          "w": 50,
+          "h": 91,
+          "cp": [
+            1024.0,
+            324
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.4534,
+          "bbox": [
+            998,
+            242,
+            1049,
+            324
+          ],
+          "w": 51,
+          "h": 82,
+          "cp": [
+            1023.5,
+            324
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 270,
+      "t_sec": 9.035,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8824,
+          "bbox": [
+            794,
+            237,
+            900,
+            340
+          ],
+          "w": 106,
+          "h": 103,
+          "cp": [
+            847.0,
+            340
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8776,
+          "bbox": [
+            683,
+            154,
+            755,
+            220
+          ],
+          "w": 72,
+          "h": 66,
+          "cp": [
+            719.0,
+            220
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8472,
+          "bbox": [
+            519,
+            223,
+            593,
+            322
+          ],
+          "w": 74,
+          "h": 99,
+          "cp": [
+            556.0,
+            322
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8114,
+          "bbox": [
+            811,
+            129,
+            879,
+            199
+          ],
+          "w": 68,
+          "h": 70,
+          "cp": [
+            845.0,
+            199
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.778,
+          "bbox": [
+            970,
+            253,
+            1021,
+            331
+          ],
+          "w": 51,
+          "h": 78,
+          "cp": [
+            995.5,
+            331
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6709,
+          "bbox": [
+            589,
+            129,
+            656,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            622.5,
+            185
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.3253,
+          "bbox": [
+            608,
+            145,
+            657,
+            214
+          ],
+          "w": 49,
+          "h": 69,
+          "cp": [
+            632.5,
+            214
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 285,
+      "t_sec": 9.537,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8427,
+          "bbox": [
+            803,
+            228,
+            897,
+            323
+          ],
+          "w": 94,
+          "h": 95,
+          "cp": [
+            850.0,
+            323
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8339,
+          "bbox": [
+            568,
+            215,
+            640,
+            311
+          ],
+          "w": 72,
+          "h": 96,
+          "cp": [
+            604.0,
+            311
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8281,
+          "bbox": [
+            682,
+            153,
+            755,
+            222
+          ],
+          "w": 73,
+          "h": 69,
+          "cp": [
+            718.5,
+            222
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.812,
+          "bbox": [
+            260,
+            308,
+            334,
+            415
+          ],
+          "w": 74,
+          "h": 107,
+          "cp": [
+            297.0,
+            415
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8077,
+          "bbox": [
+            811,
+            124,
+            879,
+            190
+          ],
+          "w": 68,
+          "h": 66,
+          "cp": [
+            845.0,
+            190
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7126,
+          "bbox": [
+            591,
+            129,
+            658,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            624.5,
+            185
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5406,
+          "bbox": [
+            940,
+            262,
+            997,
+            348
+          ],
+          "w": 57,
+          "h": 86,
+          "cp": [
+            968.5,
+            348
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3336,
+          "bbox": [
+            941,
+            261,
+            997,
+            347
+          ],
+          "w": 56,
+          "h": 86,
+          "cp": [
+            969.0,
+            347
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 300,
+      "t_sec": 10.039,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8929,
+          "bbox": [
+            805,
+            214,
+            897,
+            304
+          ],
+          "w": 92,
+          "h": 90,
+          "cp": [
+            851.0,
+            304
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.8775,
+          "bbox": [
+            683,
+            154,
+            754,
+            221
+          ],
+          "w": 71,
+          "h": 67,
+          "cp": [
+            718.5,
+            221
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7936,
+          "bbox": [
+            812,
+            120,
+            876,
+            181
+          ],
+          "w": 64,
+          "h": 61,
+          "cp": [
+            844.0,
+            181
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7761,
+          "bbox": [
+            330,
+            320,
+            387,
+            443
+          ],
+          "w": 57,
+          "h": 123,
+          "cp": [
+            358.5,
+            443
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7522,
+          "bbox": [
+            591,
+            129,
+            660,
+            185
+          ],
+          "w": 69,
+          "h": 56,
+          "cp": [
+            625.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.651,
+          "bbox": [
+            619,
+            210,
+            684,
+            300
+          ],
+          "w": 65,
+          "h": 90,
+          "cp": [
+            651.5,
+            300
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6291,
+          "bbox": [
+            904,
+            267,
+            962,
+            365
+          ],
+          "w": 58,
+          "h": 98,
+          "cp": [
+            933.0,
+            365
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4893,
+          "bbox": [
+            101,
+            261,
+            186,
+            353
+          ],
+          "w": 85,
+          "h": 92,
+          "cp": [
+            143.5,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 315,
+      "t_sec": 10.541,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8771,
+          "bbox": [
+            811,
+            204,
+            896,
+            286
+          ],
+          "w": 85,
+          "h": 82,
+          "cp": [
+            853.5,
+            286
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8345,
+          "bbox": [
+            354,
+            342,
+            407,
+            477
+          ],
+          "w": 53,
+          "h": 135,
+          "cp": [
+            380.5,
+            477
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7953,
+          "bbox": [
+            682,
+            154,
+            755,
+            222
+          ],
+          "w": 73,
+          "h": 68,
+          "cp": [
+            718.5,
+            222
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.6848,
+          "bbox": [
+            813,
+            116,
+            875,
+            171
+          ],
+          "w": 62,
+          "h": 55,
+          "cp": [
+            844.0,
+            171
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6204,
+          "bbox": [
+            256,
+            264,
+            308,
+            343
+          ],
+          "w": 52,
+          "h": 79,
+          "cp": [
+            282.0,
+            343
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5838,
+          "bbox": [
+            591,
+            129,
+            658,
+            185
+          ],
+          "w": 67,
+          "h": 56,
+          "cp": [
+            624.5,
+            185
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4983,
+          "bbox": [
+            497,
+            163,
+            534,
+            242
+          ],
+          "w": 37,
+          "h": 79,
+          "cp": [
+            515.5,
+            242
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.4872,
+          "bbox": [
+            663,
+            219,
+            723,
+            307
+          ],
+          "w": 60,
+          "h": 88,
+          "cp": [
+            693.0,
+            307
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 330,
+      "t_sec": 11.043,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8875,
+          "bbox": [
+            816,
+            193,
+            893,
+            269
+          ],
+          "w": 77,
+          "h": 76,
+          "cp": [
+            854.5,
+            269
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8313,
+          "bbox": [
+            336,
+            379,
+            399,
+            539
+          ],
+          "w": 63,
+          "h": 160,
+          "cp": [
+            367.5,
+            539
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7724,
+          "bbox": [
+            814,
+            115,
+            870,
+            164
+          ],
+          "w": 56,
+          "h": 49,
+          "cp": [
+            842.0,
+            164
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7657,
+          "bbox": [
+            681,
+            159,
+            748,
+            223
+          ],
+          "w": 67,
+          "h": 64,
+          "cp": [
+            714.5,
+            223
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.7405,
+          "bbox": [
+            377,
+            258,
+            416,
+            337
+          ],
+          "w": 39,
+          "h": 79,
+          "cp": [
+            396.5,
+            337
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7059,
+          "bbox": [
+            804,
+            282,
+            871,
+            401
+          ],
+          "w": 67,
+          "h": 119,
+          "cp": [
+            837.5,
+            401
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6698,
+          "bbox": [
+            324,
+            238,
+            412,
+            344
+          ],
+          "w": 88,
+          "h": 106,
+          "cp": [
+            368.0,
+            344
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.6612,
+          "bbox": [
+            804,
+            279,
+            871,
+            402
+          ],
+          "w": 67,
+          "h": 123,
+          "cp": [
+            837.5,
+            402
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5689,
+          "bbox": [
+            592,
+            129,
+            657,
+            184
+          ],
+          "w": 65,
+          "h": 55,
+          "cp": [
+            624.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.4452,
+          "bbox": [
+            499,
+            165,
+            543,
+            240
+          ],
+          "w": 44,
+          "h": 75,
+          "cp": [
+            521.0,
+            240
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3002,
+          "bbox": [
+            704,
+            213,
+            761,
+            293
+          ],
+          "w": 57,
+          "h": 80,
+          "cp": [
+            732.5,
+            293
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 345,
+      "t_sec": 11.545,
+      "vehicles": [
+        {
+          "cls": "car",
+          "conf": 0.8603,
+          "bbox": [
+            816,
+            181,
+            892,
+            253
+          ],
+          "w": 76,
+          "h": 72,
+          "cp": [
+            854.0,
+            253
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8412,
+          "bbox": [
+            280,
+            422,
+            353,
+            610
+          ],
+          "w": 73,
+          "h": 188,
+          "cp": [
+            316.5,
+            610
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.8103,
+          "bbox": [
+            422,
+            241,
+            509,
+            333
+          ],
+          "w": 87,
+          "h": 92,
+          "cp": [
+            465.5,
+            333
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.7371,
+          "bbox": [
+            681,
+            156,
+            753,
+            222
+          ],
+          "w": 72,
+          "h": 66,
+          "cp": [
+            717.0,
+            222
+          ]
+        },
+        {
+          "cls": "car",
+          "conf": 0.5717,
+          "bbox": [
+            593,
+            129,
+            662,
+            184
+          ],
+          "w": 69,
+          "h": 55,
+          "cp": [
+            627.5,
+            184
+          ]
+        },
+        {
+          "cls": "motorbike",
+          "conf": 0.3455,
+          "bbox": [
+            742,
+            277,
+            816,
+            424
+          ],
+          "w": 74,
+          "h": 147,
+          "cp": [
+            779.0,
+            424
+          ]
+        }
+      ]
+    }
+  ]
+}

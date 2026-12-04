@@ -1,0 +1,8 @@
+short,video,workflow_state,decision_state,is_violation_ready,stop_line,red_frames,unknown_frames,confirmed_violations,vehicle_type,track_id,crossing_frame,crossing_ts_s,plate,raw_ocr,vehicle_crop,plate_crop,original_frame,annotated_frame
+388,1795532625388_213613169602811173_4786259612591525823.mp4,completed,AUTO_CONFIRMED,True,"[215, 636, 866, 636]",113,6,1,car,1,14,0.507,UNKNOWN,TST,True,True,True,True
+398,1795532625398_213613169602811173_4786259612591525823.mp4,completed,AUTO_CONFIRMED,True,"[273, 675, 813, 675]",142,4,1,car,5,70,2.505,UNKNOWN,3328,True,True,True,True
+410,1795532625410_213613169602811173_4786259612591525823.mp4,completed,AUTO_CONFIRMED,True,"[632, 642, 1052, 642]",121,12,1,car,2,70,2.437,UNKNOWN,UNKNOWN,True,False,True,True
+420,1795532625420_213613169602811173_4786259612591525823.mp4,geometry_review_required,NEEDS_CONFIRMATION,False,None,0,131,0,—,—,—,—,—,—,False,False,False,False
+428,1795532625428_213613169602811173_4786259612591525823.mp4,completed,AUTO_CONFIRMED,True,"[452, 680, 1120, 680]",103,1,1,car,1,13,0.446,UNKNOWN,AL,True,True,True,True
+cctv_6s,cctv_6s_h264.mp4,geometry_review_required,NEEDS_CONFIRMATION,False,"[443, 422, 676, 422]",0,96,0,—,—,—,—,—,—,False,False,False,False
+Download,Download.mp4,geometry_review_required,NEEDS_CONFIRMATION,False,None,0,452,0,—,—,—,—,—,—,False,False,False,False

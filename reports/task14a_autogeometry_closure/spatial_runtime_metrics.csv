@@ -1,0 +1,6 @@
+video,mode,decision_state,frames_processed,raw_detections,spatially_eligible,tracking_eligible,enforcement_eligible,violation_engine_inputs,violations_emitted
+cctv_6s_h264.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,96,314,20,20,0,0,0
+giao_thong_nga_tu.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,52,611,103,103,0,0,0
+Download.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,240,4236,4173,4054,0,0,0
+test_traffic.mp4,autogeometry_upload_unconfirmed,NEEDS_CONFIRMATION,60,478,427,427,0,0,0
+cctv_6s_h264.mp4,admin_confirmed_real_video_temp_db,ADMIN_CONFIRMED,96,0,0,0,0,0,0

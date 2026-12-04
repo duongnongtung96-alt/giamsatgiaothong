@@ -1,0 +1,211 @@
+{
+  "architecture": "Hybrid YOLO11n + CBAM (4 Models: YOLO-A, YOLO-B, YOLO-C, YOLO-D)",
+  "models_audit": {
+    "YOLO-A": {
+      "model_key": "vehicle_detector",
+      "checkpoint": "models\\yoloA\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "576CABAF4DCC3DB5",
+      "task": "detect",
+      "names": {
+        "0": "bus",
+        "1": "car",
+        "2": "motorbike",
+        "3": "truck"
+      },
+      "cbam_layers": [
+        {
+          "layer_index": 17,
+          "class_name": "CBAM"
+        }
+      ],
+      "has_cbam": true,
+      "total_params": 2594878,
+      "num_top_modules": 25
+    },
+    "YOLO-B": {
+      "model_key": "signal_detector",
+      "checkpoint": "models\\yoloB\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "E1A3490112B73544",
+      "task": "detect",
+      "names": {
+        "0": "green",
+        "1": "red",
+        "2": "yellow"
+      },
+      "cbam_layers": [
+        {
+          "layer_index": 17,
+          "class_name": "CBAM"
+        }
+      ],
+      "has_cbam": true,
+      "total_params": 2594683,
+      "num_top_modules": 25
+    },
+    "YOLO-C": {
+      "model_key": "plate_detector",
+      "checkpoint": "models\\yoloC\\best.pt",
+      "size_mb": 5.23,
+      "sha256_16": "41652FC8A0C83E67",
+      "task": "detect",
+      "names": {
+        "0": "license_plate"
+      },
+      "cbam_layers": [
+        {
+          "layer_index": 17,
+          "class_name": "CBAM"
+        }
+      ],
+      "has_cbam": true,
+      "total_params": 2594293,
+      "num_top_modules": 25
+    },
+    "YOLO-D": {
+      "model_key": "stop_line_detector",
+      "checkpoint": "models\\yoloD\\best.pt",
+      "size_mb": 5.74,
+      "sha256_16": "68575DF006A5D0A6",
+      "task": "segment",
+      "names": {
+        "0": "stop_line"
+      },
+      "cbam_layers": [
+        {
+          "layer_index": 17,
+          "class_name": "CBAM"
+        }
+      ],
+      "has_cbam": true,
+      "total_params": 2847061,
+      "num_top_modules": 25
+    }
+  },
+  "live_inference_6_videos": [
+    {
+      "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+      "sample_frame": 59,
+      "yoloA_detections": 8,
+      "yoloB_detections": 1,
+      "yoloC_fullframe_detections": 0,
+      "yoloD_sample_boxes": 1,
+      "yoloD_sample_masks": 1,
+      "yoloD_sample_max_conf": 0.2073,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": false,
+      "context_stop_line_endpoints": null,
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    },
+    {
+      "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+      "sample_frame": 73,
+      "yoloA_detections": 6,
+      "yoloB_detections": 2,
+      "yoloC_fullframe_detections": 0,
+      "yoloD_sample_boxes": 0,
+      "yoloD_sample_masks": 0,
+      "yoloD_sample_max_conf": 0.0,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": true,
+      "context_stop_line_endpoints": [
+        273,
+        675,
+        813,
+        675
+      ],
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    },
+    {
+      "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+      "sample_frame": 66,
+      "yoloA_detections": 4,
+      "yoloB_detections": 2,
+      "yoloC_fullframe_detections": 2,
+      "yoloD_sample_boxes": 0,
+      "yoloD_sample_masks": 0,
+      "yoloD_sample_max_conf": 0.0,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": true,
+      "context_stop_line_endpoints": [
+        632,
+        642,
+        1052,
+        642
+      ],
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    },
+    {
+      "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+      "sample_frame": 65,
+      "yoloA_detections": 7,
+      "yoloB_detections": 3,
+      "yoloC_fullframe_detections": 0,
+      "yoloD_sample_boxes": 0,
+      "yoloD_sample_masks": 0,
+      "yoloD_sample_max_conf": 0.0,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": false,
+      "context_stop_line_endpoints": null,
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    },
+    {
+      "video": "1795532625428_213613169602811173_4786259612591525823 - Copy.mp4",
+      "sample_frame": 52,
+      "yoloA_detections": 5,
+      "yoloB_detections": 1,
+      "yoloC_fullframe_detections": 2,
+      "yoloD_sample_boxes": 0,
+      "yoloD_sample_masks": 0,
+      "yoloD_sample_max_conf": 0.0,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": true,
+      "context_stop_line_endpoints": [
+        452,
+        680,
+        1120,
+        680
+      ],
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    },
+    {
+      "video": "Download.mp4",
+      "sample_frame": 226,
+      "yoloA_detections": 15,
+      "yoloB_detections": 0,
+      "yoloC_fullframe_detections": 1,
+      "yoloD_sample_boxes": 1,
+      "yoloD_sample_masks": 1,
+      "yoloD_sample_max_conf": 0.667,
+      "context_geometry_decision": null,
+      "context_is_violation_ready": false,
+      "context_stop_line_endpoints": null,
+      "active_stop_line_source": null,
+      "yolo_d_enabled": null,
+      "yolo_d_confidence": null,
+      "yolo_d_status": null,
+      "yolo_d_rejection_reasons": null
+    }
+  ]
+}

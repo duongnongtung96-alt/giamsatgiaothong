@@ -1,0 +1,1789 @@
+{
+  "source_path": "cctv_6s_h264.mp4",
+  "width": 768,
+  "height": 576,
+  "fps": 16.0,
+  "frame_count": 96,
+  "vehicle_detection_roi": [
+    0,
+    0,
+    576,
+    576
+  ],
+  "lane_roi": null,
+  "signal_roi": [
+    666,
+    73,
+    707,
+    218
+  ],
+  "stop_line": null,
+  "stop_line_geometry": {
+    "endpoints": [
+      632,
+      380,
+      733,
+      396
+    ],
+    "polygon": [
+      [
+        709,
+        395
+      ],
+      [
+        710,
+        395
+      ],
+      [
+        712,
+        396
+      ],
+      [
+        733,
+        396
+      ],
+      [
+        726,
+        396
+      ],
+      [
+        725,
+        395
+      ],
+      [
+        709,
+        395
+      ],
+      [
+        707,
+        377
+      ],
+      [
+        707,
+        376
+      ],
+      [
+        702,
+        376
+      ],
+      [
+        701,
+        374
+      ],
+      [
+        700,
+        374
+      ],
+      [
+        698,
+        373
+      ],
+      [
+        697,
+        373
+      ],
+      [
+        696,
+        372
+      ],
+      [
+        683,
+        372
+      ],
+      [
+        682,
+        373
+      ],
+      [
+        672,
+        373
+      ],
+      [
+        671,
+        374
+      ],
+      [
+        660,
+        374
+      ],
+      [
+        659,
+        376
+      ],
+      [
+        652,
+        376
+      ],
+      [
+        650,
+        377
+      ],
+      [
+        641,
+        377
+      ],
+      [
+        640,
+        378
+      ],
+      [
+        637,
+        378
+      ],
+      [
+        636,
+        379
+      ],
+      [
+        635,
+        379
+      ],
+      [
+        634,
+        380
+      ],
+      [
+        632,
+        380
+      ],
+      [
+        632,
+        382
+      ],
+      [
+        634,
+        382
+      ],
+      [
+        635,
+        383
+      ],
+      [
+        637,
+        383
+      ],
+      [
+        638,
+        384
+      ],
+      [
+        652,
+        384
+      ],
+      [
+        653,
+        383
+      ],
+      [
+        660,
+        383
+      ],
+      [
+        661,
+        382
+      ],
+      [
+        668,
+        382
+      ],
+      [
+        670,
+        380
+      ],
+      [
+        680,
+        380
+      ],
+      [
+        682,
+        379
+      ],
+      [
+        694,
+        379
+      ],
+      [
+        695,
+        378
+      ],
+      [
+        700,
+        378
+      ],
+      [
+        701,
+        377
+      ],
+      [
+        707,
+        377
+      ]
+    ],
+    "confidence": 0.0578,
+    "source": "yoloD",
+    "frame_width": 768,
+    "frame_height": 576,
+    "status": "rejected_low_confidence",
+    "frame_index": 62,
+    "support_frames": 3,
+    "score": 0.0507,
+    "solidity": 0.3476,
+    "orientation_deg": 9.0,
+    "temporal_consistency": 0.9946,
+    "normalized_endpoints": [
+      0.82292,
+      0.65972,
+      0.95443,
+      0.6875
+    ],
+    "geometry_valid": false,
+    "line_type": "candidate_line",
+    "rejection_reasons": [
+      "low_detector_confidence"
+    ],
+    "evidence": {
+      "temporal_support": 0.125,
+      "position_stability": 0.85,
+      "orientation_stability": 1.0,
+      "lane_overlap": 0.0,
+      "vehicle_region_overlap": 0.0,
+      "trajectory_relation": 0.0,
+      "lane_position": 0.0,
+      "road_position": 0.696,
+      "direction_normal_alignment": 1.0,
+      "independent_visual_score": 0.52,
+      "solid_paint_score": 0.382,
+      "zebra_texture_score": 0.0,
+      "crosswalk_likelihood": 0.0
+    }
+  },
+  "stop_line_mask_count": 25,
+  "allowed_direction": null,
+  "status": "ready_for_detection_only",
+  "limitations": [
+    "Không đủ quỹ đạo phương tiện độc lập, liên tục để tạo lane candidate.",
+    "Hướng chuyển động chưa đủ nhất quán hoặc có nhiều cách giải thích.",
+    "YOLO-D không đạt ngưỡng tin cậy/hình học; đã fallback sang OpenCV Hough và chỉ candidate vượt mọi cổng mới được validated.",
+    "Confidence là điểm heuristic có breakdown, chưa được hiệu chuẩn trên tập dữ liệu gán nhãn.",
+    "Chưa đủ quỹ đạo độc lập để tách approach; geometry upload vẫn cần xác nhận."
+  ],
+  "sampled_frames": 24,
+  "vehicle_samples": 78,
+  "signal_samples": 48,
+  "geometry_confidence": {
+    "vehicle_detection_roi": 1.0,
+    "signal_roi": 0.968,
+    "lane_roi": 0.0,
+    "allowed_direction": 0.0,
+    "stop_line": 0.662
+  },
+  "geometry_status": {
+    "vehicle_detection_roi": "validated",
+    "signal_roi": "validated",
+    "lane_roi": "unknown",
+    "allowed_direction": "candidate",
+    "stop_line": "candidate"
+  },
+  "stop_line_candidates": [
+    [
+      404,
+      470,
+      578,
+      470
+    ]
+  ],
+  "signal_candidates": [
+    [
+      666,
+      73,
+      707,
+      218
+    ]
+  ],
+  "direction_vector": null,
+  "geometry_candidates": {
+    "lane_roi": [],
+    "allowed_direction": [
+      {
+        "direction": "left",
+        "track_count": 2,
+        "primary_corridor_tracks": 2,
+        "frame_count": 12,
+        "confidence": 0.837,
+        "corridor_status": "pending",
+        "direction_vector": null,
+        "evidence": {
+          "direction_agreement": 1.0,
+          "corridor_agreement": 1.0,
+          "global_direction_share": 0.5,
+          "independent_tracks": 0.5,
+          "track_continuity": 1.0,
+          "normalized_motion": 0.808
+        }
+      },
+      {
+        "direction": "up",
+        "track_count": 1,
+        "primary_corridor_tracks": 1,
+        "frame_count": 10,
+        "confidence": 0.812,
+        "corridor_status": "pending",
+        "direction_vector": null,
+        "evidence": {
+          "direction_agreement": 1.0,
+          "corridor_agreement": 1.0,
+          "global_direction_share": 0.25,
+          "independent_tracks": 0.25,
+          "track_continuity": 1.0,
+          "normalized_motion": 1.0
+        }
+      },
+      {
+        "direction": "right",
+        "track_count": 1,
+        "primary_corridor_tracks": 1,
+        "frame_count": 5,
+        "confidence": 0.637,
+        "corridor_status": "pending",
+        "direction_vector": null,
+        "evidence": {
+          "direction_agreement": 0.5,
+          "corridor_agreement": 0.5,
+          "global_direction_share": 0.25,
+          "independent_tracks": 0.25,
+          "track_continuity": 1.0,
+          "normalized_motion": 1.0
+        }
+      }
+    ],
+    "stop_line": [
+      {
+        "source": "opencv_hough",
+        "detection_method": "opencv_hough",
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.52604,
+          0.81597,
+          0.7526,
+          0.81597
+        ],
+        "orientation_deg": 0.0,
+        "orientation": "horizontal",
+        "position_relative_to_corridor": "unlinked_no_corridor",
+        "support_frames": 10,
+        "frame_support": 10,
+        "presence_ratio": 0.417,
+        "temporal_consistency": 0.555,
+        "crosswalk_likelihood": 0.0,
+        "line_classification": "stop_line",
+        "confidence": 0.662,
+        "sufficient_geometry_support": false,
+        "ambiguous": false,
+        "line_type": "stop_line_candidate",
+        "geometry_status": "candidate",
+        "merged_double_edge": false,
+        "partial_corridor_overlap": false,
+        "rejection_reasons": [],
+        "evidence": {
+          "temporal_support": 0.417,
+          "position_stability": 0.503,
+          "orientation_stability": 0.867,
+          "lane_overlap": 0.0,
+          "vehicle_region_overlap": 0.989,
+          "trajectory_relation": 0.0,
+          "lane_position": 0.0,
+          "road_position": 0.897,
+          "direction_normal_alignment": 1.0,
+          "independent_visual_score": 0.662,
+          "solid_paint_score": 0.859,
+          "zebra_texture_score": 0.0,
+          "crosswalk_likelihood": 0.0,
+          "parallel_marking_competition": 0.0
+        },
+        "stop_line_id": "stopline_01",
+        "endpoints_px": [
+          404,
+          470,
+          578,
+          470
+        ],
+        "start_point": [
+          404,
+          470
+        ],
+        "end_point": [
+          578,
+          470
+        ],
+        "status": "candidate",
+        "temporal_support": 0.4167,
+        "evidence_frames": [
+          0,
+          4,
+          8,
+          12,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45
+        ],
+        "surface_line_class": "stop_line",
+        "corridor_id": null,
+        "in_stop_line_search_region": false
+      },
+      {
+        "source": "yoloD",
+        "detection_method": "yoloD",
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.82292,
+          0.65972,
+          0.95443,
+          0.6875
+        ],
+        "orientation_deg": 11.93,
+        "orientation": "horizontal",
+        "position_relative_to_corridor": "unlinked_no_corridor",
+        "support_frames": 3,
+        "frame_support": 3,
+        "presence_ratio": 0.125,
+        "temporal_consistency": 0.561,
+        "crosswalk_likelihood": 0.0,
+        "line_classification": "shadow_or_texture_noise",
+        "confidence": 0.0578,
+        "sufficient_geometry_support": false,
+        "ambiguous": false,
+        "line_type": "candidate_line",
+        "geometry_status": "rejected",
+        "merged_double_edge": false,
+        "partial_corridor_overlap": false,
+        "rejection_reasons": [
+          "low_detector_confidence"
+        ],
+        "evidence": {
+          "temporal_support": 0.125,
+          "position_stability": 0.85,
+          "orientation_stability": 1.0,
+          "lane_overlap": 0.0,
+          "vehicle_region_overlap": 0.0,
+          "trajectory_relation": 0.0,
+          "lane_position": 0.0,
+          "road_position": 0.696,
+          "direction_normal_alignment": 1.0,
+          "independent_visual_score": 0.52,
+          "solid_paint_score": 0.382,
+          "zebra_texture_score": 0.0,
+          "crosswalk_likelihood": 0.0
+        },
+        "stop_line_id": "stopline_02",
+        "endpoints_px": [
+          632,
+          380,
+          733,
+          396
+        ],
+        "start_point": [
+          632,
+          380
+        ],
+        "end_point": [
+          733,
+          396
+        ],
+        "status": "rejected",
+        "temporal_support": 0.125,
+        "evidence_frames": [
+          0,
+          4,
+          8,
+          12,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45
+        ],
+        "surface_line_class": "shadow_or_texture_noise",
+        "corridor_id": null,
+        "in_stop_line_search_region": false
+      }
+    ],
+    "signal_roi": [
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.86762,
+          0.12645,
+          0.92031,
+          0.37779
+        ],
+        "roi_px": [
+          666,
+          73,
+          707,
+          218
+        ],
+        "support_frames": 24,
+        "detection_count": 48,
+        "presence_ratio": 1.0,
+        "confidence": 0.968,
+        "signal_quality_score": 0.968,
+        "position_stability": 0.982,
+        "observed_classes": {
+          "red": 48
+        },
+        "observed_states": [
+          "red"
+        ],
+        "geometry_status": "validated",
+        "status": "validated",
+        "rejection_reasons": [],
+        "associated_corridor_ids": [],
+        "corridor_association_status": "unlinked_no_corridor",
+        "evidence": {
+          "temporal_support": 1.0,
+          "detector_confidence": 0.487,
+          "vehicle_region_association": 0.562,
+          "position_stability": 0.982,
+          "state_stability": 1.0,
+          "size_position_plausibility": 1.0,
+          "independent_signal_quality": 0.968,
+          "cluster_separation": 1.0,
+          "ambiguous_competing_clusters": false,
+          "independent_signal_quality_passed": true,
+          "independent_validation_used": true
+        },
+        "signal_id": "signal_01",
+        "signal_cluster_id": "signal_01"
+      }
+    ]
+  },
+  "confidence_breakdown": {
+    "vehicle_detection_roi": {
+      "temporal_support": 1.0,
+      "detection_density": 1.0,
+      "roi_coverage_plausibility": 1.0,
+      "road_y_min_ratio": 0.3978,
+      "road_surface_fallback_used": false
+    },
+    "signal_roi": {
+      "temporal_support": 1.0,
+      "detector_confidence": 0.487,
+      "vehicle_region_association": 0.562,
+      "position_stability": 0.982,
+      "state_stability": 1.0,
+      "size_position_plausibility": 1.0,
+      "independent_signal_quality": 0.968,
+      "cluster_separation": 1.0,
+      "ambiguous_competing_clusters": false,
+      "independent_signal_quality_passed": true,
+      "independent_validation_used": true,
+      "observed_classes": {
+        "red": 48
+      },
+      "valid_cluster_count": 1,
+      "rejected_cluster_count": 0
+    },
+    "lane_roi": {},
+    "allowed_direction": {
+      "direction_agreement": 1.0,
+      "corridor_agreement": 1.0,
+      "global_direction_share": 0.5,
+      "independent_tracks": 0.5,
+      "track_continuity": 1.0,
+      "normalized_motion": 0.808
+    },
+    "stop_line": {
+      "active_source": "opencv_hough",
+      "hough_fallback_used": true,
+      "yolo_d_enabled": true,
+      "yolo_d_confidence": 0.0578,
+      "yolo_d_status": "rejected_low_confidence",
+      "yolo_d_rejection_reasons": [
+        "low_detector_confidence"
+      ],
+      "temporal_support": 0.417,
+      "position_stability": 0.503,
+      "orientation_stability": 0.867,
+      "lane_overlap": 0.0,
+      "vehicle_region_overlap": 0.989,
+      "trajectory_relation": 0.0,
+      "lane_position": 0.0,
+      "road_position": 0.897,
+      "direction_normal_alignment": 1.0,
+      "independent_visual_score": 0.662,
+      "solid_paint_score": 0.859,
+      "zebra_texture_score": 0.0,
+      "crosswalk_likelihood": 0.0,
+      "parallel_marking_competition": 0.0
+    }
+  },
+  "evidence_frames": [
+    0,
+    4,
+    8,
+    12,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    50,
+    54,
+    58,
+    62,
+    66,
+    70,
+    74,
+    78,
+    83,
+    87,
+    91,
+    95
+  ],
+  "geometry_methods": {
+    "vehicle_detection_roi": "YOLO-A temporal detection envelope; not a road polygon",
+    "signal_roi": "YOLO-B per-frame deduplicated temporal spatial clustering with independent validation & corridor association",
+    "lane_roi": "YOLO-A trajectories plus OpenCV line support",
+    "allowed_direction": "YOLO-A multi-frame bottom-center trajectories",
+    "stop_line": "OpenCV Canny/Hough fallback (after YOLO-D unavailable or rejected) with double-edge merge and multi-feature crosswalk rejection",
+    "approaches": "trajectory clustering by observed direction and spatial corridor; no permitted-direction inference",
+    "pedestrian_crossing": "multi-feature transverse-marking cluster, periodic zebra texture, and solid paint distinction"
+  },
+  "vehicle_trajectories": [
+    {
+      "class_name": "car",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 0,
+          "bbox": [
+            0.42221,
+            0.08674,
+            0.45484,
+            0.1291
+          ]
+        },
+        {
+          "sample_index": 1,
+          "bbox": [
+            0.42201,
+            0.08679,
+            0.45498,
+            0.12887
+          ]
+        },
+        {
+          "sample_index": 2,
+          "bbox": [
+            0.42196,
+            0.08692,
+            0.45501,
+            0.12891
+          ]
+        },
+        {
+          "sample_index": 3,
+          "bbox": [
+            0.42193,
+            0.08703,
+            0.45504,
+            0.12892
+          ]
+        },
+        {
+          "sample_index": 4,
+          "bbox": [
+            0.42199,
+            0.08697,
+            0.45514,
+            0.1289
+          ]
+        },
+        {
+          "sample_index": 5,
+          "bbox": [
+            0.42194,
+            0.08696,
+            0.45516,
+            0.12899
+          ]
+        },
+        {
+          "sample_index": 6,
+          "bbox": [
+            0.42184,
+            0.08709,
+            0.45513,
+            0.12901
+          ]
+        },
+        {
+          "sample_index": 7,
+          "bbox": [
+            0.42188,
+            0.08708,
+            0.45487,
+            0.12907
+          ]
+        },
+        {
+          "sample_index": 8,
+          "bbox": [
+            0.42193,
+            0.08712,
+            0.4548,
+            0.12911
+          ]
+        },
+        {
+          "sample_index": 9,
+          "bbox": [
+            0.42183,
+            0.0874,
+            0.45512,
+            0.12915
+          ]
+        },
+        {
+          "sample_index": 10,
+          "bbox": [
+            0.42192,
+            0.08733,
+            0.45541,
+            0.12928
+          ]
+        },
+        {
+          "sample_index": 11,
+          "bbox": [
+            0.42204,
+            0.08711,
+            0.45591,
+            0.12944
+          ]
+        },
+        {
+          "sample_index": 12,
+          "bbox": [
+            0.42221,
+            0.08709,
+            0.45622,
+            0.12983
+          ]
+        },
+        {
+          "sample_index": 13,
+          "bbox": [
+            0.42223,
+            0.08658,
+            0.45645,
+            0.12989
+          ]
+        },
+        {
+          "sample_index": 14,
+          "bbox": [
+            0.42232,
+            0.08617,
+            0.45645,
+            0.12987
+          ]
+        },
+        {
+          "sample_index": 15,
+          "bbox": [
+            0.42259,
+            0.08585,
+            0.45633,
+            0.12975
+          ]
+        },
+        {
+          "sample_index": 16,
+          "bbox": [
+            0.42263,
+            0.08607,
+            0.45617,
+            0.12972
+          ]
+        },
+        {
+          "sample_index": 17,
+          "bbox": [
+            0.42271,
+            0.08605,
+            0.45615,
+            0.12979
+          ]
+        },
+        {
+          "sample_index": 18,
+          "bbox": [
+            0.42284,
+            0.08549,
+            0.45605,
+            0.12992
+          ]
+        },
+        {
+          "sample_index": 19,
+          "bbox": [
+            0.42282,
+            0.08576,
+            0.45597,
+            0.12976
+          ]
+        },
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.42291,
+            0.08585,
+            0.45598,
+            0.12956
+          ]
+        },
+        {
+          "sample_index": 21,
+          "bbox": [
+            0.42308,
+            0.0864,
+            0.45563,
+            0.12957
+          ]
+        },
+        {
+          "sample_index": 22,
+          "bbox": [
+            0.42306,
+            0.08624,
+            0.45567,
+            0.12959
+          ]
+        },
+        {
+          "sample_index": 23,
+          "bbox": [
+            0.42307,
+            0.08637,
+            0.45554,
+            0.12937
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": "left",
+      "motion_confidence": 0.827,
+      "observations": [
+        {
+          "sample_index": 0,
+          "bbox": [
+            0.34916,
+            0.10464,
+            0.363,
+            0.16217
+          ]
+        },
+        {
+          "sample_index": 1,
+          "bbox": [
+            0.33982,
+            0.11626,
+            0.35357,
+            0.16657
+          ]
+        },
+        {
+          "sample_index": 2,
+          "bbox": [
+            0.33001,
+            0.12277,
+            0.3461,
+            0.16963
+          ]
+        },
+        {
+          "sample_index": 3,
+          "bbox": [
+            0.31521,
+            0.12854,
+            0.33099,
+            0.17676
+          ]
+        },
+        {
+          "sample_index": 4,
+          "bbox": [
+            0.2922,
+            0.1213,
+            0.31221,
+            0.18309
+          ]
+        },
+        {
+          "sample_index": 5,
+          "bbox": [
+            0.27491,
+            0.1211,
+            0.29217,
+            0.19128
+          ]
+        },
+        {
+          "sample_index": 6,
+          "bbox": [
+            0.25746,
+            0.14441,
+            0.27691,
+            0.19517
+          ]
+        },
+        {
+          "sample_index": 7,
+          "bbox": [
+            0.22914,
+            0.15562,
+            0.25048,
+            0.20535
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "car",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 0,
+          "bbox": [
+            0.4792,
+            0.03707,
+            0.50492,
+            0.079
+          ]
+        },
+        {
+          "sample_index": 1,
+          "bbox": [
+            0.47659,
+            0.03965,
+            0.50434,
+            0.08115
+          ]
+        },
+        {
+          "sample_index": 2,
+          "bbox": [
+            0.47553,
+            0.04186,
+            0.50359,
+            0.08205
+          ]
+        },
+        {
+          "sample_index": 3,
+          "bbox": [
+            0.47347,
+            0.04363,
+            0.50202,
+            0.08426
+          ]
+        },
+        {
+          "sample_index": 4,
+          "bbox": [
+            0.47157,
+            0.04405,
+            0.50062,
+            0.08763
+          ]
+        },
+        {
+          "sample_index": 5,
+          "bbox": [
+            0.47051,
+            0.04571,
+            0.49901,
+            0.08939
+          ]
+        },
+        {
+          "sample_index": 6,
+          "bbox": [
+            0.46899,
+            0.04576,
+            0.49796,
+            0.09065
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 5,
+          "bbox": [
+            0.60769,
+            0.78871,
+            0.69557,
+            0.9997
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "car",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 8,
+          "bbox": [
+            0.46393,
+            0.04944,
+            0.49456,
+            0.09528
+          ]
+        },
+        {
+          "sample_index": 9,
+          "bbox": [
+            0.46263,
+            0.05054,
+            0.49371,
+            0.09795
+          ]
+        },
+        {
+          "sample_index": 10,
+          "bbox": [
+            0.46163,
+            0.05301,
+            0.49334,
+            0.09865
+          ]
+        },
+        {
+          "sample_index": 11,
+          "bbox": [
+            0.4614,
+            0.05529,
+            0.49169,
+            0.09971
+          ]
+        },
+        {
+          "sample_index": 12,
+          "bbox": [
+            0.45761,
+            0.05608,
+            0.48921,
+            0.10274
+          ]
+        },
+        {
+          "sample_index": 13,
+          "bbox": [
+            0.45644,
+            0.05671,
+            0.48783,
+            0.10364
+          ]
+        },
+        {
+          "sample_index": 14,
+          "bbox": [
+            0.45385,
+            0.05644,
+            0.4863,
+            0.10556
+          ]
+        },
+        {
+          "sample_index": 15,
+          "bbox": [
+            0.45198,
+            0.05611,
+            0.48544,
+            0.10705
+          ]
+        },
+        {
+          "sample_index": 16,
+          "bbox": [
+            0.44974,
+            0.05655,
+            0.48339,
+            0.10816
+          ]
+        },
+        {
+          "sample_index": 17,
+          "bbox": [
+            0.44782,
+            0.05686,
+            0.48226,
+            0.10891
+          ]
+        },
+        {
+          "sample_index": 18,
+          "bbox": [
+            0.44929,
+            0.05784,
+            0.48123,
+            0.11148
+          ]
+        },
+        {
+          "sample_index": 19,
+          "bbox": [
+            0.44778,
+            0.05823,
+            0.48085,
+            0.11112
+          ]
+        },
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.4464,
+            0.05992,
+            0.47939,
+            0.1122
+          ]
+        },
+        {
+          "sample_index": 21,
+          "bbox": [
+            0.44576,
+            0.06142,
+            0.47793,
+            0.11362
+          ]
+        },
+        {
+          "sample_index": 22,
+          "bbox": [
+            0.44511,
+            0.06186,
+            0.47729,
+            0.11469
+          ]
+        },
+        {
+          "sample_index": 23,
+          "bbox": [
+            0.44342,
+            0.06136,
+            0.47668,
+            0.11606
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": "left",
+      "motion_confidence": 0.79,
+      "observations": [
+        {
+          "sample_index": 10,
+          "bbox": [
+            0.13856,
+            0.17761,
+            0.16428,
+            0.22927
+          ]
+        },
+        {
+          "sample_index": 11,
+          "bbox": [
+            0.11305,
+            0.18423,
+            0.13815,
+            0.23684
+          ]
+        },
+        {
+          "sample_index": 12,
+          "bbox": [
+            0.05408,
+            0.18838,
+            0.08221,
+            0.25277
+          ]
+        },
+        {
+          "sample_index": 13,
+          "bbox": [
+            0.02148,
+            0.2021,
+            0.05245,
+            0.25997
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 11,
+          "bbox": [
+            0.63654,
+            0.45547,
+            0.68754,
+            0.61643
+          ]
+        },
+        {
+          "sample_index": 12,
+          "bbox": [
+            0.63665,
+            0.40638,
+            0.68167,
+            0.54175
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": "up",
+      "motion_confidence": 1.0,
+      "observations": [
+        {
+          "sample_index": 14,
+          "bbox": [
+            0.63409,
+            0.35667,
+            0.6734,
+            0.47075
+          ]
+        },
+        {
+          "sample_index": 15,
+          "bbox": [
+            0.63329,
+            0.3309,
+            0.66991,
+            0.44548
+          ]
+        },
+        {
+          "sample_index": 16,
+          "bbox": [
+            0.63262,
+            0.30589,
+            0.6653,
+            0.41302
+          ]
+        },
+        {
+          "sample_index": 17,
+          "bbox": [
+            0.6308,
+            0.29072,
+            0.66392,
+            0.3965
+          ]
+        },
+        {
+          "sample_index": 18,
+          "bbox": [
+            0.62883,
+            0.274,
+            0.66016,
+            0.36513
+          ]
+        },
+        {
+          "sample_index": 19,
+          "bbox": [
+            0.62862,
+            0.26239,
+            0.65792,
+            0.35108
+          ]
+        },
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.62821,
+            0.24259,
+            0.65637,
+            0.32883
+          ]
+        },
+        {
+          "sample_index": 21,
+          "bbox": [
+            0.62955,
+            0.22996,
+            0.65474,
+            0.30749
+          ]
+        },
+        {
+          "sample_index": 22,
+          "bbox": [
+            0.62972,
+            0.22117,
+            0.65373,
+            0.29541
+          ]
+        },
+        {
+          "sample_index": 23,
+          "bbox": [
+            0.63025,
+            0.2056,
+            0.65375,
+            0.27744
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "motorbike",
+      "direction": "right",
+      "motion_confidence": 1.0,
+      "observations": [
+        {
+          "sample_index": 19,
+          "bbox": [
+            0.0,
+            0.2962,
+            0.03592,
+            0.40215
+          ]
+        },
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.03602,
+            0.28806,
+            0.08729,
+            0.38002
+          ]
+        },
+        {
+          "sample_index": 21,
+          "bbox": [
+            0.0913,
+            0.27154,
+            0.13903,
+            0.36301
+          ]
+        },
+        {
+          "sample_index": 22,
+          "bbox": [
+            0.12539,
+            0.26216,
+            0.17287,
+            0.35031
+          ]
+        },
+        {
+          "sample_index": 23,
+          "bbox": [
+            0.17534,
+            0.24856,
+            0.21871,
+            0.33406
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "car",
+      "direction": null,
+      "motion_confidence": 0.0,
+      "observations": [
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.43614,
+            0.07469,
+            0.46361,
+            0.12103
+          ]
+        }
+      ]
+    }
+  ],
+  "approaches": [],
+  "pedestrian_crossing_clusters": [],
+  "target_corridors": [],
+  "corridor_directions": [
+    {
+      "corridor_id": "corridor_left_01",
+      "corridor_role": "noise_or_insufficient",
+      "direction": "left",
+      "direction_label": "left",
+      "direction_vector": null,
+      "direction_vector_norm": null,
+      "vector_consistency": 0.0,
+      "confidence": 0.837,
+      "lane_confidence": 0.85,
+      "track_count": 2,
+      "frame_count": 12,
+      "corridor_agreement": 1.0,
+      "agreement": 1.0,
+      "competing_tracks_in_corridor": 0,
+      "opposing_tracks_in_corridor": 0,
+      "crossing_branch_tracks": 0,
+      "status": "pending",
+      "is_primary_corridor": false,
+      "spatial_region": [
+        28,
+        115,
+        273,
+        104,
+        273,
+        131,
+        28,
+        171
+      ],
+      "polygon_norm": [
+        0.03697,
+        0.19922,
+        0.35608,
+        0.18,
+        0.35608,
+        0.22817,
+        0.03697,
+        0.29758
+      ],
+      "polygon_px": [
+        28,
+        115,
+        273,
+        104,
+        273,
+        131,
+        28,
+        171
+      ],
+      "vehicle_classes": [
+        "motorbike"
+      ],
+      "stop_line_search_region": [
+        67,
+        113,
+        263,
+        104,
+        263,
+        133,
+        67,
+        165
+      ],
+      "post_line_violation_region": null,
+      "warning_region": null
+    },
+    {
+      "corridor_id": "corridor_up_01",
+      "corridor_role": "noise_or_insufficient",
+      "direction": "up",
+      "direction_label": "up",
+      "direction_vector": null,
+      "direction_vector_norm": null,
+      "vector_consistency": 0.0,
+      "confidence": 0.812,
+      "lane_confidence": 0.775,
+      "track_count": 1,
+      "frame_count": 10,
+      "corridor_agreement": 1.0,
+      "agreement": 1.0,
+      "competing_tracks_in_corridor": 0,
+      "opposing_tracks_in_corridor": 0,
+      "crossing_branch_tracks": 0,
+      "status": "pending",
+      "is_primary_corridor": false,
+      "spatial_region": [
+        474,
+        160,
+        512,
+        160,
+        521,
+        271,
+        479,
+        271
+      ],
+      "polygon_norm": [
+        0.61672,
+        0.27744,
+        0.66729,
+        0.27744,
+        0.67875,
+        0.47075,
+        0.62396,
+        0.47075
+      ],
+      "polygon_px": [
+        474,
+        160,
+        512,
+        160,
+        521,
+        271,
+        479,
+        271
+      ],
+      "vehicle_classes": [
+        "motorbike"
+      ],
+      "stop_line_search_region": [
+        475,
+        178,
+        513,
+        178,
+        521,
+        268,
+        479,
+        268
+      ],
+      "post_line_violation_region": null,
+      "warning_region": null
+    },
+    {
+      "corridor_id": "corridor_right_01",
+      "corridor_role": "noise_or_insufficient",
+      "direction": "right",
+      "direction_label": "right",
+      "direction_vector": null,
+      "direction_vector_norm": null,
+      "vector_consistency": 0.0,
+      "confidence": 0.637,
+      "lane_confidence": 0.775,
+      "track_count": 1,
+      "frame_count": 5,
+      "corridor_agreement": 0.5,
+      "agreement": 0.5,
+      "competing_tracks_in_corridor": 1,
+      "opposing_tracks_in_corridor": 1,
+      "crossing_branch_tracks": 0,
+      "status": "pending",
+      "is_primary_corridor": false,
+      "spatial_region": [
+        14,
+        182,
+        151,
+        160,
+        151,
+        234,
+        14,
+        269
+      ],
+      "polygon_norm": [
+        0.01796,
+        0.3157,
+        0.19702,
+        0.27763,
+        0.19702,
+        0.40675,
+        0.01796,
+        0.46648
+      ],
+      "polygon_px": [
+        14,
+        182,
+        151,
+        160,
+        151,
+        234,
+        14,
+        269
+      ],
+      "vehicle_classes": [
+        "motorbike"
+      ],
+      "stop_line_search_region": [
+        19,
+        181,
+        129,
+        164,
+        129,
+        240,
+        19,
+        268
+      ],
+      "post_line_violation_region": null,
+      "warning_region": null
+    }
+  ],
+  "signal_clusters": [
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.86762,
+        0.12645,
+        0.92031,
+        0.37779
+      ],
+      "roi_px": [
+        666,
+        73,
+        707,
+        218
+      ],
+      "support_frames": 24,
+      "detection_count": 48,
+      "presence_ratio": 1.0,
+      "confidence": 0.968,
+      "signal_quality_score": 0.968,
+      "position_stability": 0.982,
+      "observed_classes": {
+        "red": 48
+      },
+      "observed_states": [
+        "red"
+      ],
+      "geometry_status": "validated",
+      "status": "validated",
+      "rejection_reasons": [],
+      "associated_corridor_ids": [],
+      "corridor_association_status": "unlinked_no_corridor",
+      "evidence": {
+        "temporal_support": 1.0,
+        "detector_confidence": 0.487,
+        "vehicle_region_association": 0.562,
+        "position_stability": 0.982,
+        "state_stability": 1.0,
+        "size_position_plausibility": 1.0,
+        "independent_signal_quality": 0.968,
+        "cluster_separation": 1.0,
+        "ambiguous_competing_clusters": false,
+        "independent_signal_quality_passed": true,
+        "independent_validation_used": true
+      },
+      "signal_id": "signal_01",
+      "signal_cluster_id": "signal_01"
+    }
+  ],
+  "road_y_min_ratio": 0.3978,
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "geometry_source": "auto_geometry",
+  "road_roi": [
+    0,
+    0,
+    576,
+    576
+  ],
+  "road_roi_status": "candidate",
+  "roi_definitions": {
+    "road_roi": "coarse vehicle-activity bounding envelope (candidate only; not a lane polygon)",
+    "lane_roi": "perspective road-surface polygon derived from continuous multi-frame trajectory footpoints",
+    "vehicle_detection_roi": "detection filter region enforced ONLY when decision_state is AUTO_CONFIRMED or ADMIN_CONFIRMED"
+  },
+  "decision_state": "NEEDS_CONFIRMATION",
+  "is_violation_ready": false,
+  "geometry_decision": {
+    "decision_state": "NEEDS_CONFIRMATION",
+    "geometry_confirmed": false,
+    "confirmation_source": "unconfirmed",
+    "is_violation_ready": false,
+    "signal_roi_confirmed": false,
+    "detection_roi_enforced": false,
+    "lane_roi_enforced": false,
+    "stop_line_ready": false,
+    "direction_ready": false,
+    "component_statuses": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "unknown",
+      "allowed_direction": "candidate",
+      "stop_line": "candidate"
+    },
+    "blocking_reasons": [
+      "geometry_not_confirmed",
+      "missing_or_unvalidated_lane_roi",
+      "missing_or_unvalidated_stop_line",
+      "missing_or_unvalidated_direction"
+    ]
+  },
+  "spatial_model": {
+    "applicable_source_id": "cctv_6s_h264.mp4",
+    "frame_width": 768,
+    "frame_height": 576,
+    "decision_state": "NEEDS_CONFIRMATION",
+    "geometry_confirmed": false,
+    "has_enforcement_ready_corridor": false,
+    "road_roi": {
+      "region_type": "road_roi",
+      "region_id": "road_roi_01",
+      "geometry": [
+        0,
+        229,
+        576,
+        229,
+        576,
+        576,
+        0,
+        576
+      ],
+      "source": "auto_geometry",
+      "status": "candidate",
+      "confidence": 1.0,
+      "confirmation_state": "NEEDS_CONFIRMATION",
+      "applicable_source_id": "cctv_6s_h264.mp4",
+      "associated_corridor_id": null,
+      "timestamp": "2026-11-24T15:16:40.056511+00:00",
+      "config_version": 1
+    },
+    "enforcement_corridors": [],
+    "detection_support_region": {
+      "region_type": "detection_support_region",
+      "region_id": "detection_support_01",
+      "geometry": [
+        0,
+        0,
+        605,
+        576
+      ],
+      "source": "auto_geometry",
+      "status": "validated",
+      "confidence": 1.0,
+      "confirmation_state": "NEEDS_CONFIRMATION",
+      "applicable_source_id": "cctv_6s_h264.mp4",
+      "associated_corridor_id": null,
+      "timestamp": "2026-11-24T15:16:40.056511+00:00",
+      "config_version": 1
+    },
+    "confirmed_enforcement_region": null,
+    "corridor_bindings": [],
+    "timestamp": "2026-11-24T15:16:40.056511+00:00",
+    "config_version": 1
+  },
+  "confirmation_metadata": {
+    "decision_state": "NEEDS_CONFIRMATION",
+    "geometry_source": "auto_geometry",
+    "confirmed_by": null,
+    "confirmed_at": null
+  },
+  "source_video": "d:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\datasets\\test_videos\\cctv_6s_h264.mp4",
+  "artifact_kind": "upload_geometry"
+}

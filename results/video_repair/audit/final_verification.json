@@ -1,0 +1,188 @@
+{
+  "unittest_command": [
+    "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "unittest_exit_code": 0,
+  "unittest_count": 59,
+  "unittest_log": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\audit\\unittest.log",
+  "cases": [
+    {
+      "name": "final_4k",
+      "job_status": "done",
+      "frames_reported": 497,
+      "frames_decoded": 497,
+      "all_frames_decoded": true,
+      "result_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\final_4k\\outputs\\2f255e59dd244aa3a6fe192918c6eeda_real_traffic_8s_result.mp4",
+      "detection_counts": {
+        "plate": 541,
+        "signal": 0,
+        "vehicle": 5898
+      },
+      "signal_state_counts": {
+        "unknown": 497
+      },
+      "total_seconds": 206.628,
+      "transcode_seconds": 18.769,
+      "timings": {
+        "decode_seconds": 11.5352,
+        "ocr_calls": 13,
+        "ocr_seconds": 32.1234,
+        "plate_analysis_calls": 497,
+        "plate_detection_seconds": 29.5541,
+        "signal_detection_seconds": 29.5347,
+        "vehicle_detection_tracking_seconds": 37.487,
+        "vehicle_model_internal_seconds": 33.2058,
+        "video_write_seconds": 40.5456
+      },
+      "range_response": {
+        "status": 206,
+        "mimetype": "video/mp4",
+        "bytes": 1024,
+        "content_range": "bytes 0-1023/27306777"
+      }
+    },
+    {
+      "name": "final_h264",
+      "job_status": "done",
+      "frames_reported": 96,
+      "frames_decoded": 96,
+      "all_frames_decoded": true,
+      "result_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\final_h264\\outputs\\47d7b1eaca1a4f22b5b52b94528a6744_real_traffic_8s_result.mp4",
+      "detection_counts": {
+        "plate": 223,
+        "signal": 0,
+        "vehicle": 304
+      },
+      "signal_state_counts": {
+        "unknown": 96
+      },
+      "total_seconds": 81.579,
+      "transcode_seconds": 0.266,
+      "timings": {
+        "decode_seconds": 0.1704,
+        "ocr_calls": 23,
+        "ocr_seconds": 55.3641,
+        "plate_analysis_calls": 96,
+        "plate_detection_seconds": 7.7383,
+        "signal_detection_seconds": 7.7198,
+        "vehicle_detection_tracking_seconds": 9.7235,
+        "vehicle_model_internal_seconds": 7.4488,
+        "video_write_seconds": 0.3451
+      },
+      "range_response": {
+        "status": 206,
+        "mimetype": "video/mp4",
+        "bytes": 1024,
+        "content_range": "bytes 0-1023/358757"
+      }
+    },
+    {
+      "name": "empty_output",
+      "job_status": "done",
+      "frames_reported": 300,
+      "frames_decoded": 300,
+      "all_frames_decoded": true,
+      "result_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\empty_output\\outputs\\d007f82c6bb94ee8bf90c34b91f401b1_real_sky_5s_result.mp4",
+      "detection_counts": {
+        "plate": 0,
+        "signal": 0,
+        "vehicle": 0
+      },
+      "signal_state_counts": {
+        "unknown": 300
+      },
+      "total_seconds": 63.368,
+      "transcode_seconds": 0.43,
+      "timings": {
+        "decode_seconds": 0.1641,
+        "plate_analysis_calls": 300,
+        "plate_detection_seconds": 19.5462,
+        "signal_detection_seconds": 19.4556,
+        "vehicle_detection_tracking_seconds": 23.2056,
+        "vehicle_model_internal_seconds": 19.8109,
+        "video_write_seconds": 0.4103
+      },
+      "range_response": {
+        "status": 206,
+        "mimetype": "video/mp4",
+        "bytes": 1024,
+        "content_range": "bytes 0-1023/109779"
+      }
+    },
+    {
+      "name": "acceptance",
+      "job_status": "done",
+      "frames_reported": 96,
+      "frames_decoded": 96,
+      "all_frames_decoded": true,
+      "result_path": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\results\\video_repair\\acceptance\\outputs\\1fbe6679959940f6b84cf1c1435b8b34_cctv_6s_h264_result.mp4",
+      "detection_counts": {
+        "plate": 223,
+        "signal": 0,
+        "vehicle": 304
+      },
+      "signal_state_counts": {
+        "unknown": 96
+      },
+      "total_seconds": 70.76,
+      "transcode_seconds": 0.247,
+      "timings": {
+        "decode_seconds": 0.1441,
+        "ocr_calls": 23,
+        "ocr_seconds": 46.9846,
+        "plate_analysis_calls": 96,
+        "plate_detection_seconds": 6.6657,
+        "signal_detection_seconds": 6.6806,
+        "vehicle_detection_tracking_seconds": 9.4133,
+        "vehicle_model_internal_seconds": 6.5928,
+        "video_write_seconds": 0.3542
+      },
+      "range_response": {
+        "status": 206,
+        "mimetype": "video/mp4",
+        "bytes": 1024,
+        "content_range": "bytes 0-1023/358757"
+      }
+    }
+  ],
+  "production_db_counts": {
+    "violations": 3,
+    "camera_zones": 130,
+    "admin_accounts": 1
+  },
+  "production_db_integrity": "ok",
+  "protected_unchanged_since_baseline": true,
+  "protected_unchanged_during_audit": true,
+  "protected_hashes": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "python": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\.venv\\Scripts\\python.exe",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "Flask": "3.1.3",
+    "opencv-python": "5.0.0.93",
+    "torch": "2.15.0",
+    "numpy": "2.4.6",
+    "ultralytics": "8.4.208",
+    "pytesseract": "0.3.13"
+  },
+  "ffmpeg": "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+  "tesseract": "5.5.3.20260724",
+  "device": "cpu"
+}

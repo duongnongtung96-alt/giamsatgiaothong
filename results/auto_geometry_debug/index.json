@@ -1,0 +1,1628 @@
+[
+  {
+    "input": "results\\video_repair\\inputs\\cctv_6s_h264.mp4",
+    "width": 768,
+    "height": 576,
+    "debug_width": 768,
+    "debug_height": 576,
+    "fps": 16.0,
+    "frame_count": 96,
+    "processed_frames": 96,
+    "runtime_seconds": 16.04,
+    "debug_video": "results\\auto_geometry_debug\\cctv_6s_h264_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\cctv_6s_h264_contact_sheet.jpg",
+    "context": {
+      "source_path": "cctv_6s_h264.mp4",
+      "width": 768,
+      "height": 576,
+      "fps": 16.0,
+      "frame_count": 96,
+      "vehicle_detection_roi": [
+        0,
+        0,
+        576,
+        576
+      ],
+      "lane_roi": null,
+      "signal_roi": [
+        665,
+        73,
+        707,
+        216
+      ],
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "ready_for_detection_only",
+      "limitations": [
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 78,
+      "signal_samples": 48,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 1.0,
+        "signal_roi": 1.0,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "estimated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "candidate"
+      },
+      "stop_line_candidates": [
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        [
+          20,
+          36,
+          100,
+          36
+        ],
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        [
+          480,
+          468,
+          580,
+          468
+        ],
+        [
+          20,
+          24,
+          100,
+          36
+        ]
+      ]
+    },
+    "signal_state_frames": {
+      "red": 95,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 1
+    },
+    "track_ids": 9,
+    "track_directions": {
+      "1": "pending",
+      "2": "left",
+      "3": "left",
+      "4": "pending",
+      "5": "pending",
+      "9": "left",
+      "10": "up",
+      "12": "right",
+      "13": "pending"
+    },
+    "track_observation_counts": {
+      "1": 96,
+      "2": 32,
+      "3": 91,
+      "4": 6,
+      "5": 1,
+      "9": 18,
+      "10": 40,
+      "12": 19,
+      "13": 1
+    },
+    "hough_horizontal_candidates": [
+      [
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        92
+      ],
+      [
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        86
+      ],
+      [
+        [
+          20,
+          36,
+          100,
+          36
+        ],
+        50
+      ],
+      [
+        [
+          480,
+          468,
+          580,
+          468
+        ],
+        35
+      ],
+      [
+        [
+          200,
+          60,
+          320,
+          60
+        ],
+        33
+      ],
+      [
+        [
+          20,
+          24,
+          100,
+          36
+        ],
+        28
+      ],
+      [
+        [
+          480,
+          204,
+          580,
+          216
+        ],
+        27
+      ],
+      [
+        [
+          20,
+          24,
+          140,
+          36
+        ],
+        21
+      ],
+      [
+        [
+          0,
+          84,
+          100,
+          84
+        ],
+        20
+      ],
+      [
+        [
+          20,
+          36,
+          120,
+          36
+        ],
+        18
+      ],
+      [
+        [
+          240,
+          0,
+          360,
+          0
+        ],
+        15
+      ],
+      [
+        [
+          360,
+          156,
+          540,
+          168
+        ],
+        13
+      ],
+      [
+        [
+          400,
+          456,
+          500,
+          468
+        ],
+        13
+      ],
+      [
+        [
+          0,
+          192,
+          100,
+          204
+        ],
+        13
+      ],
+      [
+        [
+          20,
+          36,
+          140,
+          36
+        ],
+        12
+      ]
+    ],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  },
+  {
+    "input": "results\\video_repair\\inputs\\real_sky_5s.mp4",
+    "width": 640,
+    "height": 240,
+    "debug_width": 640,
+    "debug_height": 240,
+    "fps": 59.94005994005994,
+    "frame_count": 300,
+    "processed_frames": 300,
+    "runtime_seconds": 26.02,
+    "debug_video": "results\\auto_geometry_debug\\real_sky_5s_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\real_sky_5s_contact_sheet.jpg",
+    "context": {
+      "source_path": "real_sky_5s.mp4",
+      "width": 640,
+      "height": 240,
+      "fps": 59.94,
+      "frame_count": 300,
+      "vehicle_detection_roi": null,
+      "lane_roi": null,
+      "signal_roi": null,
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "incomplete",
+      "limitations": [
+        "Không đủ detection ổn định để ước lượng vehicle detection ROI; dùng toàn khung hình.",
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "Không đủ detection đèn qua frame mẫu để ước lượng signal ROI; signal state là UNKNOWN."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 1,
+      "signal_samples": 3,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 0.0,
+        "signal_roi": 0.0,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "unknown",
+        "signal_roi": "unknown",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "unknown"
+      },
+      "stop_line_candidates": []
+    },
+    "signal_state_frames": {
+      "red": 0,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 300
+    },
+    "track_ids": 1,
+    "track_directions": {
+      "3": "left"
+    },
+    "track_observation_counts": {
+      "3": 5
+    },
+    "hough_horizontal_candidates": [],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  },
+  {
+    "input": "results\\video_repair\\inputs\\cctv_6s.mp4",
+    "width": 768,
+    "height": 576,
+    "debug_width": 768,
+    "debug_height": 576,
+    "fps": 16.0,
+    "frame_count": 96,
+    "processed_frames": 96,
+    "runtime_seconds": 13.41,
+    "debug_video": "results\\auto_geometry_debug\\cctv_6s_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\cctv_6s_contact_sheet.jpg",
+    "context": {
+      "source_path": "cctv_6s.mp4",
+      "width": 768,
+      "height": 576,
+      "fps": 16.0,
+      "frame_count": 96,
+      "vehicle_detection_roi": [
+        0,
+        0,
+        577,
+        576
+      ],
+      "lane_roi": null,
+      "signal_roi": [
+        665,
+        72,
+        707,
+        219
+      ],
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "ready_for_detection_only",
+      "limitations": [
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 80,
+      "signal_samples": 48,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 1.0,
+        "signal_roi": 1.0,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "estimated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "candidate"
+      },
+      "stop_line_candidates": [
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        [
+          20,
+          24,
+          100,
+          36
+        ],
+        [
+          480,
+          204,
+          580,
+          216
+        ],
+        [
+          200,
+          60,
+          320,
+          60
+        ]
+      ]
+    },
+    "signal_state_frames": {
+      "red": 95,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 1
+    },
+    "track_ids": 10,
+    "track_directions": {
+      "1": "pending",
+      "2": "left",
+      "3": "left",
+      "4": "pending",
+      "5": "pending",
+      "8": "up",
+      "10": "left",
+      "12": "pending",
+      "13": "right",
+      "15": "pending"
+    },
+    "track_observation_counts": {
+      "1": 96,
+      "2": 32,
+      "3": 90,
+      "4": 6,
+      "5": 1,
+      "8": 45,
+      "10": 18,
+      "12": 1,
+      "13": 19,
+      "15": 2
+    },
+    "hough_horizontal_candidates": [
+      [
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        102
+      ],
+      [
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        83
+      ],
+      [
+        [
+          20,
+          24,
+          100,
+          36
+        ],
+        44
+      ],
+      [
+        [
+          200,
+          60,
+          320,
+          60
+        ],
+        38
+      ],
+      [
+        [
+          480,
+          204,
+          580,
+          216
+        ],
+        32
+      ],
+      [
+        [
+          20,
+          36,
+          100,
+          36
+        ],
+        31
+      ],
+      [
+        [
+          480,
+          468,
+          580,
+          468
+        ],
+        24
+      ],
+      [
+        [
+          0,
+          84,
+          100,
+          84
+        ],
+        22
+      ],
+      [
+        [
+          20,
+          36,
+          140,
+          36
+        ],
+        22
+      ],
+      [
+        [
+          60,
+          36,
+          160,
+          36
+        ],
+        17
+      ],
+      [
+        [
+          400,
+          456,
+          500,
+          468
+        ],
+        15
+      ],
+      [
+        [
+          240,
+          0,
+          360,
+          0
+        ],
+        15
+      ],
+      [
+        [
+          0,
+          192,
+          120,
+          204
+        ],
+        15
+      ],
+      [
+        [
+          280,
+          0,
+          380,
+          0
+        ],
+        14
+      ],
+      [
+        [
+          0,
+          24,
+          100,
+          36
+        ],
+        13
+      ]
+    ],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  },
+  {
+    "input": "uploads\\03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+    "width": 768,
+    "height": 576,
+    "debug_width": 768,
+    "debug_height": 576,
+    "fps": 16.0,
+    "frame_count": 281,
+    "processed_frames": 281,
+    "runtime_seconds": 38.78,
+    "debug_video": "results\\auto_geometry_debug\\03f9a57f860c4a179c6def130c5f275b_videoTest (1)_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\03f9a57f860c4a179c6def130c5f275b_videoTest (1)_contact_sheet.jpg",
+    "context": {
+      "source_path": "03f9a57f860c4a179c6def130c5f275b_videoTest (1).mp4",
+      "width": 768,
+      "height": 576,
+      "fps": 16.0,
+      "frame_count": 281,
+      "vehicle_detection_roi": [
+        0,
+        0,
+        576,
+        576
+      ],
+      "lane_roi": null,
+      "signal_roi": [
+        665,
+        72,
+        707,
+        219
+      ],
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "ready_for_detection_only",
+      "limitations": [
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 127,
+      "signal_samples": 48,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 1.0,
+        "signal_roi": 1.0,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "estimated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "candidate"
+      },
+      "stop_line_candidates": [
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        [
+          200,
+          60,
+          320,
+          60
+        ],
+        [
+          480,
+          468,
+          580,
+          468
+        ],
+        [
+          20,
+          36,
+          100,
+          36
+        ]
+      ]
+    },
+    "signal_state_frames": {
+      "red": 280,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 1
+    },
+    "track_ids": 31,
+    "track_directions": {
+      "1": "pending",
+      "2": "left",
+      "3": "left",
+      "4": "pending",
+      "5": "up",
+      "7": "left",
+      "8": "pending",
+      "10": "pending",
+      "11": "right",
+      "12": "pending",
+      "13": "right",
+      "14": "right",
+      "17": "pending",
+      "18": "right",
+      "20": "up",
+      "21": "left",
+      "24": "pending",
+      "26": "left",
+      "27": "right",
+      "30": "right",
+      "33": "pending",
+      "44": "right",
+      "46": "pending",
+      "48": "pending",
+      "49": "pending",
+      "50": "pending",
+      "53": "pending",
+      "54": "pending",
+      "55": "pending",
+      "56": "pending",
+      "57": "right"
+    },
+    "track_observation_counts": {
+      "1": 281,
+      "2": 36,
+      "3": 278,
+      "4": 6,
+      "5": 145,
+      "7": 18,
+      "8": 3,
+      "10": 1,
+      "11": 150,
+      "12": 4,
+      "13": 9,
+      "14": 54,
+      "17": 4,
+      "18": 44,
+      "20": 146,
+      "21": 10,
+      "24": 5,
+      "26": 13,
+      "27": 60,
+      "30": 85,
+      "33": 1,
+      "44": 69,
+      "46": 2,
+      "48": 4,
+      "49": 1,
+      "50": 36,
+      "53": 5,
+      "54": 2,
+      "55": 6,
+      "56": 2,
+      "57": 14
+    },
+    "hough_horizontal_candidates": [
+      [
+        [
+          0,
+          24,
+          100,
+          24
+        ],
+        281
+      ],
+      [
+        [
+          20,
+          24,
+          100,
+          24
+        ],
+        190
+      ],
+      [
+        [
+          200,
+          60,
+          320,
+          60
+        ],
+        158
+      ],
+      [
+        [
+          480,
+          468,
+          580,
+          468
+        ],
+        120
+      ],
+      [
+        [
+          480,
+          204,
+          580,
+          216
+        ],
+        117
+      ],
+      [
+        [
+          20,
+          36,
+          100,
+          36
+        ],
+        102
+      ],
+      [
+        [
+          20,
+          36,
+          140,
+          36
+        ],
+        93
+      ],
+      [
+        [
+          420,
+          456,
+          540,
+          468
+        ],
+        83
+      ],
+      [
+        [
+          0,
+          84,
+          100,
+          84
+        ],
+        75
+      ],
+      [
+        [
+          20,
+          24,
+          100,
+          36
+        ],
+        75
+      ],
+      [
+        [
+          0,
+          24,
+          100,
+          36
+        ],
+        58
+      ],
+      [
+        [
+          20,
+          24,
+          140,
+          36
+        ],
+        44
+      ],
+      [
+        [
+          440,
+          456,
+          540,
+          468
+        ],
+        30
+      ],
+      [
+        [
+          0,
+          192,
+          120,
+          204
+        ],
+        29
+      ],
+      [
+        [
+          540,
+          96,
+          620,
+          96
+        ],
+        28
+      ]
+    ],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  },
+  {
+    "input": "uploads\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+    "width": 552,
+    "height": 466,
+    "debug_width": 552,
+    "debug_height": 466,
+    "fps": 30.0,
+    "frame_count": 52,
+    "processed_frames": 52,
+    "runtime_seconds": 10.75,
+    "debug_video": "results\\auto_geometry_debug\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu_contact_sheet.jpg",
+    "context": {
+      "source_path": "21c58a5a1fd5410985043322b051fbf8_giao_thong_nga_tu.mp4",
+      "width": 552,
+      "height": 466,
+      "fps": 30.0,
+      "frame_count": 52,
+      "vehicle_detection_roi": null,
+      "lane_roi": null,
+      "signal_roi": [
+        487,
+        0,
+        550,
+        145
+      ],
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "ready_for_detection_only",
+      "limitations": [
+        "Không đủ detection ổn định để ước lượng vehicle detection ROI; dùng toàn khung hình.",
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 284,
+      "signal_samples": 28,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 0.0,
+        "signal_roi": 1.0,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "unknown",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "candidate"
+      },
+      "stop_line_candidates": [
+        [
+          180,
+          432,
+          280,
+          432
+        ],
+        [
+          120,
+          48,
+          220,
+          48
+        ],
+        [
+          100,
+          420,
+          240,
+          420
+        ],
+        [
+          240,
+          432,
+          400,
+          432
+        ],
+        [
+          40,
+          36,
+          120,
+          36
+        ]
+      ]
+    },
+    "signal_state_frames": {
+      "red": 51,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 1
+    },
+    "track_ids": 22,
+    "track_directions": {
+      "1": "pending",
+      "2": "pending",
+      "3": "up",
+      "4": "pending",
+      "5": "pending",
+      "6": "pending",
+      "7": "pending",
+      "8": "pending",
+      "9": "pending",
+      "10": "pending",
+      "11": "pending",
+      "12": "pending",
+      "13": "pending",
+      "14": "pending",
+      "15": "left",
+      "16": "pending",
+      "17": "pending",
+      "18": "pending",
+      "19": "pending",
+      "21": "pending",
+      "22": "pending",
+      "23": "pending"
+    },
+    "track_observation_counts": {
+      "1": 26,
+      "2": 17,
+      "3": 51,
+      "4": 52,
+      "5": 52,
+      "6": 52,
+      "7": 52,
+      "8": 52,
+      "9": 52,
+      "10": 26,
+      "11": 43,
+      "12": 24,
+      "13": 15,
+      "14": 7,
+      "15": 17,
+      "16": 8,
+      "17": 16,
+      "18": 8,
+      "19": 8,
+      "21": 7,
+      "22": 7,
+      "23": 7
+    },
+    "hough_horizontal_candidates": [
+      [
+        [
+          180,
+          432,
+          280,
+          432
+        ],
+        17
+      ],
+      [
+        [
+          100,
+          420,
+          240,
+          420
+        ],
+        17
+      ],
+      [
+        [
+          240,
+          432,
+          400,
+          432
+        ],
+        17
+      ],
+      [
+        [
+          120,
+          48,
+          220,
+          48
+        ],
+        16
+      ],
+      [
+        [
+          40,
+          36,
+          120,
+          36
+        ],
+        14
+      ],
+      [
+        [
+          100,
+          432,
+          160,
+          432
+        ],
+        13
+      ],
+      [
+        [
+          120,
+          108,
+          180,
+          108
+        ],
+        11
+      ],
+      [
+        [
+          360,
+          12,
+          440,
+          12
+        ],
+        11
+      ],
+      [
+        [
+          20,
+          48,
+          100,
+          48
+        ],
+        10
+      ],
+      [
+        [
+          140,
+          432,
+          300,
+          444
+        ],
+        10
+      ],
+      [
+        [
+          120,
+          48,
+          240,
+          48
+        ],
+        10
+      ],
+      [
+        [
+          140,
+          48,
+          220,
+          48
+        ],
+        10
+      ],
+      [
+        [
+          160,
+          36,
+          240,
+          48
+        ],
+        9
+      ],
+      [
+        [
+          100,
+          420,
+          220,
+          420
+        ],
+        9
+      ],
+      [
+        [
+          220,
+          432,
+          380,
+          432
+        ],
+        9
+      ]
+    ],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  },
+  {
+    "input": "uploads\\a318bd55486641cb86584443d7e4532a_15300802_3840_2160_60fps.mp4",
+    "width": 3840,
+    "height": 2160,
+    "debug_width": 1280,
+    "debug_height": 720,
+    "fps": 59.94005994005994,
+    "frame_count": 497,
+    "processed_frames": 497,
+    "runtime_seconds": 110.06,
+    "debug_video": "results\\auto_geometry_debug\\a318bd55486641cb86584443d7e4532a_15300802_3840_2160_60fps_debug.mp4",
+    "contact_sheet": "results\\auto_geometry_debug\\a318bd55486641cb86584443d7e4532a_15300802_3840_2160_60fps_contact_sheet.jpg",
+    "context": {
+      "source_path": "a318bd55486641cb86584443d7e4532a_15300802_3840_2160_60fps.mp4",
+      "width": 3840,
+      "height": 2160,
+      "fps": 59.94,
+      "frame_count": 497,
+      "vehicle_detection_roi": [
+        0,
+        1424,
+        3840,
+        2160
+      ],
+      "lane_roi": null,
+      "signal_roi": [
+        2355,
+        1075,
+        2620,
+        1319
+      ],
+      "stop_line": null,
+      "allowed_direction": null,
+      "status": "ready_for_detection_only",
+      "limitations": [
+        "Không xác định được lane ROI đủ tin cậy từ các detection thưa.",
+        "Không xác định được hướng cho phép theo ngữ nghĩa giao thông.",
+        "Không xác định được stop line; ViolationEngine bị khóa an toàn.",
+        "OpenCV tìm thấy ứng viên vạch ngang; chưa xác nhận được liên hệ với làn và hướng xe."
+      ],
+      "sampled_frames": 24,
+      "vehicle_samples": 291,
+      "signal_samples": 13,
+      "geometry_confidence": {
+        "vehicle_detection_roi": 1.0,
+        "signal_roi": 0.125,
+        "lane_roi": 0.0,
+        "allowed_direction": 0.0,
+        "stop_line": 0.0
+      },
+      "geometry_status": {
+        "vehicle_detection_roi": "estimated",
+        "signal_roi": "estimated",
+        "lane_roi": "unknown",
+        "allowed_direction": "unknown",
+        "stop_line": "candidate"
+      },
+      "stop_line_candidates": [
+        [
+          1320,
+          1596,
+          3140,
+          1596
+        ],
+        [
+          1420,
+          1596,
+          1900,
+          1596
+        ],
+        [
+          2380,
+          1260,
+          2860,
+          1272
+        ],
+        [
+          1680,
+          1536,
+          2260,
+          1560
+        ],
+        [
+          2340,
+          1272,
+          2840,
+          1284
+        ]
+      ]
+    },
+    "signal_state_frames": {
+      "red": 0,
+      "green": 0,
+      "yellow": 0,
+      "unknown": 497
+    },
+    "track_ids": 110,
+    "track_directions": {
+      "1": "right",
+      "2": "right",
+      "3": "pending",
+      "4": "right",
+      "5": "down",
+      "6": "down",
+      "7": "pending",
+      "8": "right",
+      "10": "up",
+      "11": "right",
+      "13": "pending",
+      "16": "pending",
+      "17": "down",
+      "18": "left",
+      "19": "left",
+      "21": "left",
+      "22": "right",
+      "24": "pending",
+      "25": "pending",
+      "26": "left",
+      "27": "right",
+      "28": "left",
+      "29": "left",
+      "30": "pending",
+      "35": "pending",
+      "38": "down",
+      "39": "pending",
+      "40": "pending",
+      "41": "right",
+      "42": "pending",
+      "43": "left",
+      "44": "pending",
+      "45": "left",
+      "46": "right",
+      "47": "right",
+      "48": "pending",
+      "51": "pending",
+      "57": "pending",
+      "58": "right",
+      "59": "pending",
+      "60": "pending",
+      "61": "pending",
+      "63": "right",
+      "64": "pending",
+      "66": "pending",
+      "67": "pending",
+      "69": "pending",
+      "71": "pending",
+      "75": "pending",
+      "78": "left",
+      "80": "pending",
+      "86": "right",
+      "87": "right",
+      "88": "right",
+      "89": "up",
+      "90": "pending",
+      "91": "right",
+      "94": "pending",
+      "95": "left",
+      "98": "pending",
+      "101": "pending",
+      "102": "pending",
+      "103": "up",
+      "104": "right",
+      "105": "pending",
+      "106": "right",
+      "107": "pending",
+      "108": "pending",
+      "109": "right",
+      "114": "right",
+      "115": "pending",
+      "116": "pending",
+      "119": "right",
+      "121": "right",
+      "122": "left",
+      "123": "right",
+      "126": "pending",
+      "129": "pending",
+      "130": "pending",
+      "131": "pending",
+      "132": "right",
+      "139": "pending",
+      "140": "left",
+      "141": "pending",
+      "142": "right",
+      "143": "pending",
+      "148": "left",
+      "150": "down",
+      "151": "right",
+      "154": "pending",
+      "157": "pending",
+      "159": "right",
+      "160": "pending",
+      "161": "pending",
+      "162": "down",
+      "163": "pending",
+      "164": "pending",
+      "165": "right",
+      "167": "right",
+      "168": "right",
+      "171": "right",
+      "172": "pending",
+      "174": "pending",
+      "176": "pending",
+      "178": "right",
+      "180": "pending",
+      "182": "right",
+      "183": "pending",
+      "185": "pending",
+      "186": "pending"
+    },
+    "track_observation_counts": {
+      "1": 123,
+      "2": 60,
+      "3": 23,
+      "4": 27,
+      "5": 72,
+      "6": 61,
+      "7": 1,
+      "8": 62,
+      "10": 297,
+      "11": 19,
+      "13": 1,
+      "16": 2,
+      "17": 86,
+      "18": 9,
+      "19": 448,
+      "21": 69,
+      "22": 342,
+      "24": 34,
+      "25": 2,
+      "26": 19,
+      "27": 39,
+      "28": 40,
+      "29": 15,
+      "30": 3,
+      "35": 3,
+      "38": 64,
+      "39": 7,
+      "40": 1,
+      "41": 152,
+      "42": 10,
+      "43": 74,
+      "44": 2,
+      "45": 29,
+      "46": 68,
+      "47": 66,
+      "48": 2,
+      "51": 2,
+      "57": 6,
+      "58": 227,
+      "59": 103,
+      "60": 3,
+      "61": 40,
+      "63": 24,
+      "64": 60,
+      "66": 20,
+      "67": 3,
+      "69": 4,
+      "71": 4,
+      "75": 1,
+      "78": 212,
+      "80": 2,
+      "86": 118,
+      "87": 108,
+      "88": 203,
+      "89": 88,
+      "90": 2,
+      "91": 69,
+      "94": 10,
+      "95": 262,
+      "98": 9,
+      "101": 3,
+      "102": 25,
+      "103": 36,
+      "104": 170,
+      "105": 11,
+      "106": 15,
+      "107": 2,
+      "108": 19,
+      "109": 62,
+      "114": 67,
+      "115": 7,
+      "116": 9,
+      "119": 196,
+      "121": 23,
+      "122": 69,
+      "123": 7,
+      "126": 2,
+      "129": 91,
+      "130": 3,
+      "131": 21,
+      "132": 137,
+      "139": 28,
+      "140": 117,
+      "141": 9,
+      "142": 8,
+      "143": 1,
+      "148": 32,
+      "150": 16,
+      "151": 94,
+      "154": 2,
+      "157": 2,
+      "159": 92,
+      "160": 1,
+      "161": 2,
+      "162": 67,
+      "163": 2,
+      "164": 12,
+      "165": 21,
+      "167": 20,
+      "168": 53,
+      "171": 38,
+      "172": 41,
+      "174": 33,
+      "176": 32,
+      "178": 24,
+      "180": 8,
+      "182": 6,
+      "183": 2,
+      "185": 4,
+      "186": 4
+    },
+    "hough_horizontal_candidates": [
+      [
+        [
+          560,
+          516,
+          760,
+          528
+        ],
+        47
+      ],
+      [
+        [
+          780,
+          420,
+          940,
+          420
+        ],
+        40
+      ],
+      [
+        [
+          960,
+          480,
+          1140,
+          492
+        ],
+        38
+      ],
+      [
+        [
+          820,
+          552,
+          1000,
+          552
+        ],
+        35
+      ],
+      [
+        [
+          780,
+          432,
+          940,
+          432
+        ],
+        35
+      ],
+      [
+        [
+          560,
+          504,
+          720,
+          516
+        ],
+        34
+      ],
+      [
+        [
+          160,
+          408,
+          400,
+          420
+        ],
+        34
+      ],
+      [
+        [
+          100,
+          396,
+          260,
+          408
+        ],
+        33
+      ],
+      [
+        [
+          980,
+          456,
+          1180,
+          480
+        ],
+        31
+      ],
+      [
+        [
+          40,
+          468,
+          240,
+          480
+        ],
+        30
+      ],
+      [
+        [
+          560,
+          516,
+          740,
+          528
+        ],
+        28
+      ],
+      [
+        [
+          760,
+          480,
+          920,
+          492
+        ],
+        28
+      ],
+      [
+        [
+          720,
+          528,
+          880,
+          528
+        ],
+        27
+      ],
+      [
+        [
+          560,
+          528,
+          720,
+          540
+        ],
+        27
+      ],
+      [
+        [
+          160,
+          420,
+          400,
+          432
+        ],
+        27
+      ]
+    ],
+    "violation_events": "not evaluated or persisted by diagnostic harness"
+  }
+]

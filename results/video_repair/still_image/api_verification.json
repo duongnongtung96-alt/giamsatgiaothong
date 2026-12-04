@@ -1,0 +1,216 @@
+{
+  "source": "results\\integration_three_models\\yolo_b_diagnostics\\frame_0000_manual_signal_crop.jpg",
+  "source_sha256": "2a9e7ee2ee87687ddbc63cd11b9b10bd7eddb4f3ba99eb801a4a0ce760276d01",
+  "upload_status": 200,
+  "upload_response": {
+    "job_id": "b87e60fbd28a4aef823a54db299d4495",
+    "mode": "analysis",
+    "status": "queued"
+  },
+  "job": {
+    "message": "Xử lý ảnh hoàn tất.",
+    "progress": 100,
+    "result_url": "/results/fad5d44800e54156854f0eed5584e409_frame_0000_manual_signal_crop_result.png",
+    "source_url": "/uploads/fad5d44800e54156854f0eed5584e409_frame_0000_manual_signal_crop.jpg",
+    "stats": {
+      "fps": "N/A",
+      "frame_metadata": {
+        "detections": [
+          {
+            "bbox": [
+              293.88470458984375,
+              0.0,
+              600.0,
+              335.83807373046875
+            ],
+            "class_id": 0,
+            "class_name": "license_plate",
+            "confidence": 0.4470866024494171,
+            "coordinate_space": "source_frame_pixels_xyxy",
+            "frame_index": 0,
+            "model_type": "plate_detector",
+            "raw_class_name": "license_plate",
+            "source_id": "fad5d44800e54156854f0eed5584e409_frame_0000_manual_signal_crop.jpg",
+            "timestamp": null,
+            "track_id": null
+          }
+        ],
+        "plate_detections": 1,
+        "raw_signal_state": "unknown",
+        "signal_detections": 0,
+        "signal_state": "unknown",
+        "vehicle_detections": 0
+      },
+      "height": 400,
+      "models": {
+        "device": "cpu",
+        "mode": "three_models",
+        "ocr": "Tesseract",
+        "roles": {
+          "plate_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+            "classes": [
+              "license_plate"
+            ]
+          },
+          "traffic_light_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+            "classes": [
+              "do",
+              "unknown",
+              "vang",
+              "xanh"
+            ]
+          },
+          "vehicle_detector": {
+            "checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+            "classes": [
+              "bus",
+              "car",
+              "motorbike",
+              "truck"
+            ]
+          }
+        }
+      },
+      "ocr_results": [
+        {
+          "agreement_count": 1,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 0,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "ocr_source_bbox": [
+            293.88470458984375,
+            0.0,
+            600.0,
+            335.83807373046875
+          ],
+          "ocr_source_frame_index": 0,
+          "ocr_source_timestamp_seconds": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            293.88,
+            0.0,
+            600.0,
+            335.84
+          ],
+          "plate_detection_confidence": 0.447,
+          "raw_ocr": "I 37",
+          "recognition_status": "unverified",
+          "source_id": "fad5d44800e54156854f0eed5584e409_frame_0000_manual_signal_crop.jpg",
+          "timestamp": null,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "unverified",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        }
+      ],
+      "recognition_results": [
+        {
+          "agreement_count": 1,
+          "detection_status": "plate_detected_unassigned",
+          "frame_index": 0,
+          "normalized_ocr": "UNKNOWN",
+          "ocr_confidence": null,
+          "ocr_source_bbox": [
+            293.88470458984375,
+            0.0,
+            600.0,
+            335.83807373046875
+          ],
+          "ocr_source_frame_index": 0,
+          "ocr_source_timestamp_seconds": null,
+          "plate": "UNKNOWN",
+          "plate_bbox": [
+            293.88,
+            0.0,
+            600.0,
+            335.84
+          ],
+          "plate_detection_confidence": 0.447,
+          "raw_ocr": "I 37",
+          "recognition_status": "unverified",
+          "source_id": "fad5d44800e54156854f0eed5584e409_frame_0000_manual_signal_crop.jpg",
+          "timestamp": null,
+          "track_id": null,
+          "tracking_status": "not_tracked",
+          "validation_status": "unverified",
+          "vehicle_detection_confidence": null,
+          "vehicle_type": "unknown"
+        }
+      ],
+      "temporal_evidence": false,
+      "violation_events": [],
+      "width": 600
+    },
+    "status": "done"
+  },
+  "history": [
+    {
+      "elapsed_s": 0.045,
+      "stage": [
+        "processing",
+        5,
+        "Đang kiểm tra tệp và nạp mô hình..."
+      ]
+    },
+    {
+      "elapsed_s": 5.061,
+      "stage": [
+        "done",
+        100,
+        "Xử lý ảnh hoàn tất."
+      ]
+    }
+  ],
+  "elapsed_s": 5.175,
+  "range_response": {
+    "status": 206,
+    "mimetype": "image/png",
+    "bytes": 1024,
+    "content_range": "bytes 0-1023/162804"
+  },
+  "production_schema": [
+    {
+      "name": "violations",
+      "sql": "CREATE TABLE violations (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                plate TEXT,\n                vehicle_type TEXT,\n                camera_id TEXT,\n                location TEXT,\n                violation_time TEXT,\n                reason TEXT,\n                light_state TEXT,\n                confidence REAL,\n                source_path TEXT,\n                result_path TEXT,\n                status TEXT DEFAULT 'pending',\n                raw_metadata TEXT,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , session_id TEXT, frame_index INTEGER, source_timestamp_seconds REAL, track_id INTEGER, evidence_path TEXT, vehicle_crop_path TEXT, plate_crop_path TEXT, test_only INTEGER NOT NULL DEFAULT 0, demo_event_code TEXT)"
+    },
+    {
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "name": "camera_zones",
+      "sql": "CREATE TABLE camera_zones (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                camera_id TEXT NOT NULL,\n                stop_line_ratio REAL NOT NULL DEFAULT 0.74,\n                stop_line_x1 INTEGER NOT NULL DEFAULT 0,\n                stop_line_x2 INTEGER NOT NULL DEFAULT 0,\n                direction TEXT DEFAULT 'straight',\n                location TEXT,\n                established_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))\n            , signal_roi_json TEXT, lane_roi_json TEXT, reference_width INTEGER, reference_height INTEGER, stop_line_configured INTEGER NOT NULL DEFAULT 0, stop_line_y1 INTEGER, stop_line_y2 INTEGER)"
+    },
+    {
+      "name": "admin_accounts",
+      "sql": "CREATE TABLE admin_accounts (\n                username TEXT PRIMARY KEY,\n                password_hash TEXT NOT NULL,\n                role TEXT NOT NULL DEFAULT 'admin',\n                is_active INTEGER NOT NULL DEFAULT 1,\n                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),\n                last_login_at TEXT\n            )"
+    }
+  ],
+  "protected_before": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_after": {
+    "data\\traffic_evidence.db": "e6d76baf07321eedef3e42a38ab76a2ef5dac4117a2d8af688ba7a7269dfc33a",
+    "models\\yolo-A\\best.pt": "d3bf314ba06428b11f96c41d4b821ab33fd48867bc3cc26f0d71a97c93887e12",
+    "models\\yolo-A\\last.pt": "63e0619181c67bf2a925d3bc16623ca2e56e77118355177bb6bf1475649512a8",
+    "models\\yoloA\\best.pt": "576cabaf4dcc3db58b2a675999bce6552c31d5b14fe2ecc407186b03639e9cc7",
+    "models\\yoloA\\last.pt": "60eb7cdc51e24281217abe08ba6133f0e80a70d809d690956d00c9524f87603a",
+    "models\\yoloB\\best.pt": "90b8f439fa2d08bd485cd4713a58161876a9a1385de337f51308cca2a93f52b1",
+    "models\\yoloB\\last.pt": "3c95376d80ea61791bd97be2c6d239b4809b84f194ee954e8b71b92e15027db2",
+    "models\\yoloC\\best.pt": "41652fc8a0c83e675df6f29f60e3f63746fb841c0bba65f72bfcfd6045e9077d",
+    "models\\yoloC\\last.pt": "fa1e68a7386e6d3440c37f7d82d8fa6231007aa9e0640fed9b333134511959e7"
+  },
+  "protected_unchanged": true
+}

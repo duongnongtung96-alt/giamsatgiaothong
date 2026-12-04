@@ -1,0 +1,6 @@
+scenario,frames,yolo_c_calls,tesseract_calls,violations,temp_db_rows,dedup_run2_added,plate_result,evidence_readable,status,notes
+process_video:cctv_6s_h264.mp4 (y=470 ADMIN_CONFIRMED),96,4,0,1,1,0,UNKNOWN,True,PASS,"track_id=5, Tiny Crop Gate active, 0 false plate"
+process_video:giao_thong_nga_tu.mp4 (negative no-violation),52,0,0,0,0,0,N/A (no violation),True,PASS,Violation-Only OCR contract intact (0 YOLO-C/OCR calls)
+process_traffic_frame(analysis_mode):giao_thong_nga_tu.mp4 f=10,1,15,0,0,0,0,59K2-894.26,True,PASS,Associated vehicle_type context passed cleanly; plates_found=['59K2-894.26']
+POST /api/plate-ocr-test (S035),1,1,0,0,0,0,20A-155.46,True,PASS,"HTTP 200, conf=0.79, cls=CURRENT_STANDARD, warnings=['missing_vehicle_type', 'missing_plate_color', 'missing_registration_period']"
+POST /api/plate-ocr-test (S037),1,1,0,0,0,0,51A-175.56,True,PASS,"HTTP 200, conf=0.91, cls=CURRENT_STANDARD, warnings=['missing_vehicle_type', 'missing_plate_color', 'missing_registration_period']"

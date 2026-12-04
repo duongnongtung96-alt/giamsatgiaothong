@@ -1,0 +1,9 @@
+video,stop_line_id,detection_method,endpoints_px,orientation,orientation_deg,position_relative_to_corridor,frame_support,presence_ratio,temporal_consistency,crosswalk_likelihood,line_classification,confidence,sufficient_geometry_support,geometry_status,rejection_reasons
+cctv_6s_h264.mp4,stopline_01,opencv_hough,"[404, 470, 578, 470]",horizontal,0.0,unlinked_no_corridor,10,0.417,0.555,0.0,stop_line,0.662,False,candidate,none
+cctv_6s_h264.mp4,stopline_02,yoloD,"[632, 380, 733, 396]",horizontal,11.93,unlinked_no_corridor,3,0.125,0.561,0.0,shadow_or_texture_noise,0.0578,False,rejected,low_detector_confidence
+giao_thong_nga_tu.mp4,stopline_01,opencv_hough,"[91, 432, 480, 432]",horizontal,0.0,unlinked_no_corridor,24,1.0,0.976,0.0,stop_line,0.68,False,candidate,none
+giao_thong_nga_tu.mp4,stopline_02,yoloD,"[380, 428, 480, 422]",horizontal,-4.07,unlinked_no_corridor,4,0.167,0.58,0.0,shadow_or_texture_noise,0.0162,False,rejected,low_detector_confidence
+Download.mp4,stopline_01,opencv_hough,"[17, 508, 308, 508]",horizontal,0.0,partial_corridor_overlap,14,0.583,0.572,0.0,stop_line,0.385,False,candidate,none
+Download.mp4,stopline_02,opencv_hough,"[579, 556, 767, 556]",horizontal,0.0,outside_corridor,13,0.542,0.632,0.0,road_edge,0.268,False,rejected,outside_lane_roi
+Download.mp4,stopline_03,yoloD,"[80, 509, 227, 499]",horizontal,-5.18,outside_corridor,12,0.5,0.729,0.0,road_edge,0.5691,False,rejected,outside_lane_roi
+test_traffic.mp4,stopline_01,yoloD,"[2862, 2159, 3696, 2159]",horizontal,0.0,unlinked_no_corridor,3,0.125,0.561,0.0,road_edge,0.1496,False,rejected,frame_border_edge;low_detector_confidence

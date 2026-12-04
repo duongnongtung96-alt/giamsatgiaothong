@@ -1,0 +1,1539 @@
+{
+  "source_path": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 27.398,
+  "frame_count": 119,
+  "vehicle_detection_roi": [
+    219,
+    219,
+    670,
+    720
+  ],
+  "lane_roi": [
+    270,
+    245,
+    816,
+    245,
+    969,
+    720,
+    117,
+    720
+  ],
+  "signal_roi": [
+    588,
+    22,
+    715,
+    74
+  ],
+  "stop_line": [
+    219,
+    636,
+    867,
+    636
+  ],
+  "stop_line_geometry": {
+    "endpoints": [
+      722,
+      634,
+      928,
+      648
+    ],
+    "polygon": [
+      [
+        722,
+        634
+      ],
+      [
+        722,
+        652
+      ],
+      [
+        806,
+        652
+      ],
+      [
+        808,
+        650
+      ],
+      [
+        864,
+        650
+      ],
+      [
+        866,
+        652
+      ],
+      [
+        870,
+        652
+      ],
+      [
+        872,
+        650
+      ],
+      [
+        880,
+        650
+      ],
+      [
+        882,
+        652
+      ],
+      [
+        884,
+        650
+      ],
+      [
+        916,
+        650
+      ],
+      [
+        918,
+        648
+      ],
+      [
+        928,
+        648
+      ],
+      [
+        928,
+        634
+      ]
+    ],
+    "confidence": 0.0756,
+    "source": "yoloD",
+    "frame_width": 1280,
+    "frame_height": 720,
+    "status": "rejected_low_confidence",
+    "frame_index": 118,
+    "support_frames": 2,
+    "score": 0.0688,
+    "solidity": 0.9511,
+    "orientation_deg": 3.89,
+    "temporal_consistency": 1.0,
+    "normalized_endpoints": [
+      0.56406,
+      0.88056,
+      0.725,
+      0.9
+    ],
+    "geometry_valid": false,
+    "line_type": "candidate_line",
+    "rejection_reasons": [
+      "low_detector_confidence",
+      "insufficient_temporal_support"
+    ],
+    "evidence": {
+      "temporal_support": 0.083,
+      "position_stability": 0.5,
+      "orientation_stability": 1.0,
+      "lane_overlap": 0.0,
+      "vehicle_region_overlap": 0.0,
+      "trajectory_relation": 0.0,
+      "lane_position": 0.0,
+      "road_position": 0.685,
+      "direction_normal_alignment": 1.0,
+      "independent_visual_score": 0.418,
+      "solid_paint_score": 0.821,
+      "zebra_texture_score": 0.0,
+      "crosswalk_likelihood": 0.0
+    }
+  },
+  "stop_line_mask_count": 122,
+  "allowed_direction": "up",
+  "status": "ready_for_detection_only",
+  "limitations": [
+    "Không đủ quỹ đạo phương tiện độc lập, liên tục để tạo lane candidate.",
+    "Hướng chuyển động chưa đủ nhất quán hoặc có nhiều cách giải thích.",
+    "Không có stop-line candidate đủ hỗ trợ hình học trên mặt đường.",
+    "Confidence là điểm heuristic có breakdown, chưa được hiệu chuẩn trên tập dữ liệu gán nhãn.",
+    "Chưa đủ quỹ đạo độc lập để tách approach; geometry upload vẫn cần xác nhận."
+  ],
+  "sampled_frames": 24,
+  "vehicle_samples": 24,
+  "signal_samples": 91,
+  "geometry_confidence": {
+    "vehicle_detection_roi": 0.867,
+    "signal_roi": 0.999,
+    "lane_roi": 0.88,
+    "allowed_direction": 0.88,
+    "stop_line": 0.88
+  },
+  "geometry_status": {
+    "vehicle_detection_roi": "validated",
+    "signal_roi": "validated",
+    "lane_roi": "validated",
+    "allowed_direction": "validated",
+    "stop_line": "validated"
+  },
+  "stop_line_candidates": [
+    [
+      219,
+      636,
+      867,
+      636
+    ]
+  ],
+  "signal_candidates": [
+    [
+      588,
+      22,
+      715,
+      74
+    ],
+    [
+      1061,
+      193,
+      1118,
+      342
+    ],
+    [
+      270,
+      73,
+      356,
+      113
+    ]
+  ],
+  "direction_vector": [
+    543,
+    679,
+    543,
+    435
+  ],
+  "geometry_candidates": {
+    "lane_roi": [],
+    "allowed_direction": [
+      {
+        "direction": "up",
+        "track_count": 1,
+        "primary_corridor_tracks": 1,
+        "frame_count": 24,
+        "confidence": 0.812,
+        "corridor_status": "pending",
+        "direction_vector": null,
+        "evidence": {
+          "direction_agreement": 1.0,
+          "corridor_agreement": 1.0,
+          "global_direction_share": 1.0,
+          "independent_tracks": 0.25,
+          "track_continuity": 1.0,
+          "normalized_motion": 1.0
+        }
+      }
+    ],
+    "stop_line": [
+      {
+        "source": "yoloD",
+        "detection_method": "yoloD",
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.56406,
+          0.88056,
+          0.725,
+          0.9
+        ],
+        "orientation_deg": 6.89,
+        "orientation": "horizontal",
+        "position_relative_to_corridor": "unlinked_no_corridor",
+        "support_frames": 2,
+        "frame_support": 2,
+        "presence_ratio": 0.083,
+        "temporal_consistency": 0.438,
+        "crosswalk_likelihood": 0.0,
+        "line_classification": "shadow_or_texture_noise",
+        "confidence": 0.0756,
+        "sufficient_geometry_support": false,
+        "ambiguous": false,
+        "line_type": "candidate_line",
+        "geometry_status": "rejected",
+        "merged_double_edge": false,
+        "partial_corridor_overlap": false,
+        "rejection_reasons": [
+          "low_detector_confidence",
+          "insufficient_temporal_support"
+        ],
+        "evidence": {
+          "temporal_support": 0.083,
+          "position_stability": 0.5,
+          "orientation_stability": 1.0,
+          "lane_overlap": 0.0,
+          "vehicle_region_overlap": 0.0,
+          "trajectory_relation": 0.0,
+          "lane_position": 0.0,
+          "road_position": 0.685,
+          "direction_normal_alignment": 1.0,
+          "independent_visual_score": 0.418,
+          "solid_paint_score": 0.821,
+          "zebra_texture_score": 0.0,
+          "crosswalk_likelihood": 0.0
+        },
+        "stop_line_id": "stopline_01",
+        "endpoints_px": [
+          722,
+          634,
+          928,
+          648
+        ],
+        "start_point": [
+          722,
+          634
+        ],
+        "end_point": [
+          928,
+          648
+        ],
+        "status": "rejected",
+        "temporal_support": 0.0833,
+        "evidence_frames": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          56
+        ],
+        "surface_line_class": "shadow_or_texture_noise",
+        "corridor_id": null,
+        "in_stop_line_search_region": false
+      }
+    ],
+    "signal_roi": [
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.4593,
+          0.03114,
+          0.55845,
+          0.1032
+        ],
+        "roi_px": [
+          588,
+          22,
+          715,
+          74
+        ],
+        "support_frames": 24,
+        "detection_count": 25,
+        "presence_ratio": 1.0,
+        "confidence": 0.999,
+        "signal_quality_score": 0.999,
+        "position_stability": 0.994,
+        "observed_classes": {
+          "red": 25
+        },
+        "observed_states": [
+          "red"
+        ],
+        "geometry_status": "validated",
+        "status": "validated",
+        "rejection_reasons": [],
+        "associated_corridor_ids": [
+          "corridor_up_01"
+        ],
+        "corridor_association_status": "linked",
+        "evidence": {
+          "temporal_support": 1.0,
+          "detector_confidence": 0.817,
+          "vehicle_region_association": 0.388,
+          "position_stability": 0.994,
+          "state_stability": 1.0,
+          "size_position_plausibility": 1.0,
+          "independent_signal_quality": 0.999,
+          "cluster_separation": 0.032,
+          "ambiguous_competing_clusters": false,
+          "independent_signal_quality_passed": true,
+          "independent_validation_used": true
+        },
+        "signal_id": "signal_01",
+        "signal_cluster_id": "signal_01"
+      },
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.82888,
+          0.26783,
+          0.87342,
+          0.47457
+        ],
+        "roi_px": [
+          1061,
+          193,
+          1118,
+          342
+        ],
+        "support_frames": 24,
+        "detection_count": 37,
+        "presence_ratio": 1.0,
+        "confidence": 0.991,
+        "signal_quality_score": 0.991,
+        "position_stability": 0.954,
+        "observed_classes": {
+          "red": 37
+        },
+        "observed_states": [
+          "red"
+        ],
+        "geometry_status": "validated",
+        "status": "validated",
+        "rejection_reasons": [],
+        "associated_corridor_ids": [],
+        "corridor_association_status": "unlinked_no_corridor",
+        "evidence": {
+          "temporal_support": 1.0,
+          "detector_confidence": 0.564,
+          "vehicle_region_association": 0.27,
+          "position_stability": 0.954,
+          "state_stability": 1.0,
+          "size_position_plausibility": 1.0,
+          "independent_signal_quality": 0.991,
+          "independent_signal_quality_passed": true
+        },
+        "signal_id": "signal_02",
+        "signal_cluster_id": "signal_02"
+      },
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.21101,
+          0.10138,
+          0.27837,
+          0.157
+        ],
+        "roi_px": [
+          270,
+          73,
+          356,
+          113
+        ],
+        "support_frames": 24,
+        "detection_count": 24,
+        "presence_ratio": 1.0,
+        "confidence": 0.968,
+        "signal_quality_score": 0.968,
+        "position_stability": 0.993,
+        "observed_classes": {
+          "red": 24
+        },
+        "observed_states": [
+          "red"
+        ],
+        "geometry_status": "validated",
+        "status": "validated",
+        "rejection_reasons": [],
+        "associated_corridor_ids": [],
+        "corridor_association_status": "unlinked_no_corridor",
+        "evidence": {
+          "temporal_support": 1.0,
+          "detector_confidence": 0.483,
+          "vehicle_region_association": 0.497,
+          "position_stability": 0.993,
+          "state_stability": 1.0,
+          "size_position_plausibility": 1.0,
+          "independent_signal_quality": 0.968,
+          "independent_signal_quality_passed": true
+        },
+        "signal_id": "signal_03",
+        "signal_cluster_id": "signal_03"
+      },
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.48895,
+          0.69962,
+          0.57562,
+          0.97027
+        ],
+        "roi_px": [
+          626,
+          504,
+          737,
+          699
+        ],
+        "support_frames": 4,
+        "detection_count": 4,
+        "presence_ratio": 0.167,
+        "confidence": 0.35,
+        "signal_quality_score": 0.359,
+        "position_stability": 0.903,
+        "observed_classes": {
+          "yellow": 4
+        },
+        "observed_states": [
+          "yellow"
+        ],
+        "geometry_status": "rejected",
+        "status": "rejected",
+        "rejection_reasons": [
+          "implausible_size_or_position"
+        ],
+        "associated_corridor_ids": [],
+        "corridor_association_status": "unlinked_no_corridor",
+        "evidence": {
+          "temporal_support": 0.167,
+          "detector_confidence": 0.402,
+          "vehicle_region_association": 0.965,
+          "position_stability": 0.903,
+          "state_stability": 1.0,
+          "size_position_plausibility": 0.3,
+          "independent_signal_quality": 0.359
+        },
+        "signal_id": "signal_04",
+        "signal_cluster_id": "signal_04"
+      },
+      {
+        "coordinate_space": "normalized_0_1",
+        "coordinates": [
+          0.27868,
+          0.09027,
+          0.35504,
+          0.16839
+        ],
+        "roi_px": [
+          357,
+          65,
+          454,
+          121
+        ],
+        "support_frames": 1,
+        "detection_count": 1,
+        "presence_ratio": 0.042,
+        "confidence": 0.35,
+        "signal_quality_score": 0.621,
+        "position_stability": 1.0,
+        "observed_classes": {
+          "red": 1
+        },
+        "observed_states": [
+          "red"
+        ],
+        "geometry_status": "rejected",
+        "status": "rejected",
+        "rejection_reasons": [
+          "insufficient_temporal_support"
+        ],
+        "associated_corridor_ids": [],
+        "corridor_association_status": "unlinked_no_corridor",
+        "evidence": {
+          "temporal_support": 0.042,
+          "detector_confidence": 0.455,
+          "vehicle_region_association": 0.497,
+          "position_stability": 1.0,
+          "state_stability": 1.0,
+          "size_position_plausibility": 1.0,
+          "independent_signal_quality": 0.621
+        },
+        "signal_id": "signal_05",
+        "signal_cluster_id": "signal_05"
+      }
+    ]
+  },
+  "confidence_breakdown": {
+    "vehicle_detection_roi": {
+      "temporal_support": 1.0,
+      "detection_density": 0.5,
+      "roi_coverage_plausibility": 0.981,
+      "road_y_min_ratio": 0.4715,
+      "road_surface_fallback_used": false
+    },
+    "signal_roi": {
+      "temporal_support": 1.0,
+      "detector_confidence": 0.817,
+      "vehicle_region_association": 0.388,
+      "position_stability": 0.994,
+      "state_stability": 1.0,
+      "size_position_plausibility": 1.0,
+      "independent_signal_quality": 0.999,
+      "cluster_separation": 0.032,
+      "ambiguous_competing_clusters": false,
+      "independent_signal_quality_passed": true,
+      "independent_validation_used": true,
+      "observed_classes": {
+        "red": 25
+      },
+      "valid_cluster_count": 3,
+      "rejected_cluster_count": 2
+    },
+    "lane_roi": {},
+    "allowed_direction": {
+      "direction_agreement": 1.0,
+      "corridor_agreement": 1.0,
+      "global_direction_share": 1.0,
+      "independent_tracks": 0.25,
+      "track_continuity": 1.0,
+      "normalized_motion": 1.0,
+      "direction_vector_px": [
+        543,
+        679,
+        543,
+        435
+      ],
+      "direction_vector_unit": [
+        0.0,
+        -1.0
+      ],
+      "direction_vector_consistency": 0.9
+    },
+    "stop_line": {
+      "active_source": "background_paint_sparse_approach",
+      "hough_fallback_used": true,
+      "yolo_d_enabled": true,
+      "yolo_d_confidence": 0.0756,
+      "yolo_d_status": "rejected_low_confidence",
+      "yolo_d_rejection_reasons": [
+        "low_detector_confidence",
+        "insufficient_temporal_support"
+      ]
+    }
+  },
+  "evidence_frames": [
+    0,
+    5,
+    10,
+    15,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    62,
+    67,
+    72,
+    77,
+    82,
+    87,
+    92,
+    97,
+    103,
+    108,
+    113,
+    118
+  ],
+  "geometry_methods": {
+    "vehicle_detection_roi": "YOLO-A temporal detection envelope; not a road polygon",
+    "signal_roi": "YOLO-B per-frame deduplicated temporal spatial clustering with independent validation & corridor association",
+    "lane_roi": "YOLO-A trajectories plus OpenCV line support",
+    "allowed_direction": "YOLO-A multi-frame bottom-center trajectories",
+    "stop_line": "OpenCV Canny/Hough fallback (after YOLO-D unavailable or rejected) with double-edge merge and multi-feature crosswalk rejection",
+    "approaches": "trajectory clustering by observed direction and spatial corridor; no permitted-direction inference",
+    "pedestrian_crossing": "multi-feature transverse-marking cluster, periodic zebra texture, and solid paint distinction"
+  },
+  "vehicle_trajectories": [
+    {
+      "class_name": "car",
+      "direction": "up",
+      "motion_confidence": 1.0,
+      "observations": [
+        {
+          "sample_index": 0,
+          "bbox": [
+            0.19577,
+            0.73145,
+            0.39075,
+            0.99467
+          ]
+        },
+        {
+          "sample_index": 1,
+          "bbox": [
+            0.22857,
+            0.68369,
+            0.40693,
+            0.96271
+          ]
+        },
+        {
+          "sample_index": 2,
+          "bbox": [
+            0.24796,
+            0.65365,
+            0.41639,
+            0.90623
+          ]
+        },
+        {
+          "sample_index": 3,
+          "bbox": [
+            0.26046,
+            0.63021,
+            0.42153,
+            0.87574
+          ]
+        },
+        {
+          "sample_index": 4,
+          "bbox": [
+            0.28422,
+            0.58884,
+            0.43257,
+            0.81601
+          ]
+        },
+        {
+          "sample_index": 5,
+          "bbox": [
+            0.29397,
+            0.57459,
+            0.43718,
+            0.78954
+          ]
+        },
+        {
+          "sample_index": 6,
+          "bbox": [
+            0.31208,
+            0.54168,
+            0.44638,
+            0.7439
+          ]
+        },
+        {
+          "sample_index": 7,
+          "bbox": [
+            0.31984,
+            0.52718,
+            0.44931,
+            0.72528
+          ]
+        },
+        {
+          "sample_index": 8,
+          "bbox": [
+            0.33666,
+            0.49603,
+            0.45807,
+            0.68893
+          ]
+        },
+        {
+          "sample_index": 9,
+          "bbox": [
+            0.34253,
+            0.48663,
+            0.45996,
+            0.67387
+          ]
+        },
+        {
+          "sample_index": 10,
+          "bbox": [
+            0.35308,
+            0.46674,
+            0.46656,
+            0.64573
+          ]
+        },
+        {
+          "sample_index": 11,
+          "bbox": [
+            0.35783,
+            0.45642,
+            0.46857,
+            0.63196
+          ]
+        },
+        {
+          "sample_index": 12,
+          "bbox": [
+            0.36652,
+            0.4399,
+            0.47301,
+            0.60854
+          ]
+        },
+        {
+          "sample_index": 13,
+          "bbox": [
+            0.36648,
+            0.43983,
+            0.47301,
+            0.6086
+          ]
+        },
+        {
+          "sample_index": 14,
+          "bbox": [
+            0.3754,
+            0.42415,
+            0.47805,
+            0.58578
+          ]
+        },
+        {
+          "sample_index": 15,
+          "bbox": [
+            0.37936,
+            0.41857,
+            0.48006,
+            0.57683
+          ]
+        },
+        {
+          "sample_index": 16,
+          "bbox": [
+            0.38538,
+            0.40663,
+            0.48373,
+            0.56045
+          ]
+        },
+        {
+          "sample_index": 17,
+          "bbox": [
+            0.38895,
+            0.40064,
+            0.48515,
+            0.55579
+          ]
+        },
+        {
+          "sample_index": 18,
+          "bbox": [
+            0.39398,
+            0.39218,
+            0.48896,
+            0.53805
+          ]
+        },
+        {
+          "sample_index": 19,
+          "bbox": [
+            0.39819,
+            0.38696,
+            0.49113,
+            0.52896
+          ]
+        },
+        {
+          "sample_index": 20,
+          "bbox": [
+            0.40253,
+            0.37726,
+            0.49346,
+            0.51542
+          ]
+        },
+        {
+          "sample_index": 21,
+          "bbox": [
+            0.40575,
+            0.37209,
+            0.49473,
+            0.51147
+          ]
+        },
+        {
+          "sample_index": 22,
+          "bbox": [
+            0.41089,
+            0.36297,
+            0.49743,
+            0.4997
+          ]
+        },
+        {
+          "sample_index": 23,
+          "bbox": [
+            0.41545,
+            0.35476,
+            0.4997,
+            0.49062
+          ]
+        }
+      ]
+    }
+  ],
+  "approaches": [],
+  "pedestrian_crossing_clusters": [],
+  "target_corridors": [],
+  "corridor_directions": [
+    {
+      "corridor_id": "corridor_up_01",
+      "direction": "up",
+      "corridor_role": "primary",
+      "is_primary_corridor": true,
+      "direction_status": "validated",
+      "eligible_lane_candidate": true,
+      "track_count": 1,
+      "confidence": 0.88,
+      "direction_confidence": 0.88,
+      "polygon_px": [
+        270,
+        245,
+        816,
+        245,
+        969,
+        720,
+        117,
+        720
+      ],
+      "polygon_norm": [
+        0.2109,
+        0.3403,
+        0.6375,
+        0.3403,
+        0.757,
+        1.0,
+        0.0914,
+        1.0
+      ],
+      "spatial_region": [
+        270,
+        245,
+        816,
+        245,
+        969,
+        720,
+        117,
+        720
+      ],
+      "associated_signal_id": "signal_01",
+      "signal_status": "validated",
+      "associated_stop_line": {
+        "endpoints_px": [
+          219,
+          636,
+          867,
+          636
+        ],
+        "confidence": 0.88,
+        "support_frames": 24,
+        "lane_overlap": 1.0
+      },
+      "post_line_violation_region": [
+        219,
+        636,
+        867,
+        636,
+        867,
+        541,
+        219,
+        541
+      ],
+      "warning_region": [
+        219,
+        541,
+        867,
+        541,
+        867,
+        446,
+        219,
+        446
+      ]
+    },
+    {
+      "corridor_id": "corridor_up_01",
+      "corridor_role": "noise_or_insufficient",
+      "direction": "up",
+      "direction_label": "up",
+      "direction_vector": null,
+      "direction_vector_norm": null,
+      "vector_consistency": 0.0,
+      "confidence": 0.812,
+      "lane_confidence": 0.775,
+      "track_count": 1,
+      "frame_count": 24,
+      "corridor_agreement": 1.0,
+      "agreement": 1.0,
+      "competing_tracks_in_corridor": 0,
+      "opposing_tracks_in_corridor": 0,
+      "crossing_branch_tracks": 0,
+      "status": "pending",
+      "is_primary_corridor": false,
+      "spatial_region": [
+        446,
+        353,
+        664,
+        353,
+        581,
+        716,
+        231,
+        716
+      ],
+      "polygon_norm": [
+        0.34879,
+        0.49062,
+        0.51859,
+        0.49062,
+        0.4537,
+        0.99467,
+        0.18056,
+        0.99467
+      ],
+      "polygon_px": [
+        446,
+        353,
+        664,
+        353,
+        581,
+        716,
+        231,
+        716
+      ],
+      "vehicle_classes": [
+        "car"
+      ],
+      "stop_line_search_region": [
+        412,
+        411,
+        651,
+        411,
+        584,
+        705,
+        238,
+        705
+      ],
+      "post_line_violation_region": null,
+      "warning_region": null
+    }
+  ],
+  "signal_clusters": [
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.4593,
+        0.03114,
+        0.55845,
+        0.1032
+      ],
+      "roi_px": [
+        588,
+        22,
+        715,
+        74
+      ],
+      "support_frames": 24,
+      "detection_count": 25,
+      "presence_ratio": 1.0,
+      "confidence": 0.999,
+      "signal_quality_score": 0.999,
+      "position_stability": 0.994,
+      "observed_classes": {
+        "red": 25
+      },
+      "observed_states": [
+        "red"
+      ],
+      "geometry_status": "validated",
+      "status": "validated",
+      "rejection_reasons": [],
+      "associated_corridor_ids": [
+        "corridor_up_01"
+      ],
+      "corridor_association_status": "linked",
+      "evidence": {
+        "temporal_support": 1.0,
+        "detector_confidence": 0.817,
+        "vehicle_region_association": 0.388,
+        "position_stability": 0.994,
+        "state_stability": 1.0,
+        "size_position_plausibility": 1.0,
+        "independent_signal_quality": 0.999,
+        "cluster_separation": 0.032,
+        "ambiguous_competing_clusters": false,
+        "independent_signal_quality_passed": true,
+        "independent_validation_used": true
+      },
+      "signal_id": "signal_01",
+      "signal_cluster_id": "signal_01"
+    },
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.82888,
+        0.26783,
+        0.87342,
+        0.47457
+      ],
+      "roi_px": [
+        1061,
+        193,
+        1118,
+        342
+      ],
+      "support_frames": 24,
+      "detection_count": 37,
+      "presence_ratio": 1.0,
+      "confidence": 0.991,
+      "signal_quality_score": 0.991,
+      "position_stability": 0.954,
+      "observed_classes": {
+        "red": 37
+      },
+      "observed_states": [
+        "red"
+      ],
+      "geometry_status": "validated",
+      "status": "validated",
+      "rejection_reasons": [],
+      "associated_corridor_ids": [],
+      "corridor_association_status": "unlinked_no_corridor",
+      "evidence": {
+        "temporal_support": 1.0,
+        "detector_confidence": 0.564,
+        "vehicle_region_association": 0.27,
+        "position_stability": 0.954,
+        "state_stability": 1.0,
+        "size_position_plausibility": 1.0,
+        "independent_signal_quality": 0.991,
+        "independent_signal_quality_passed": true
+      },
+      "signal_id": "signal_02",
+      "signal_cluster_id": "signal_02"
+    },
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.21101,
+        0.10138,
+        0.27837,
+        0.157
+      ],
+      "roi_px": [
+        270,
+        73,
+        356,
+        113
+      ],
+      "support_frames": 24,
+      "detection_count": 24,
+      "presence_ratio": 1.0,
+      "confidence": 0.968,
+      "signal_quality_score": 0.968,
+      "position_stability": 0.993,
+      "observed_classes": {
+        "red": 24
+      },
+      "observed_states": [
+        "red"
+      ],
+      "geometry_status": "validated",
+      "status": "validated",
+      "rejection_reasons": [],
+      "associated_corridor_ids": [],
+      "corridor_association_status": "unlinked_no_corridor",
+      "evidence": {
+        "temporal_support": 1.0,
+        "detector_confidence": 0.483,
+        "vehicle_region_association": 0.497,
+        "position_stability": 0.993,
+        "state_stability": 1.0,
+        "size_position_plausibility": 1.0,
+        "independent_signal_quality": 0.968,
+        "independent_signal_quality_passed": true
+      },
+      "signal_id": "signal_03",
+      "signal_cluster_id": "signal_03"
+    },
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.48895,
+        0.69962,
+        0.57562,
+        0.97027
+      ],
+      "roi_px": [
+        626,
+        504,
+        737,
+        699
+      ],
+      "support_frames": 4,
+      "detection_count": 4,
+      "presence_ratio": 0.167,
+      "confidence": 0.35,
+      "signal_quality_score": 0.359,
+      "position_stability": 0.903,
+      "observed_classes": {
+        "yellow": 4
+      },
+      "observed_states": [
+        "yellow"
+      ],
+      "geometry_status": "rejected",
+      "status": "rejected",
+      "rejection_reasons": [
+        "implausible_size_or_position"
+      ],
+      "associated_corridor_ids": [],
+      "corridor_association_status": "unlinked_no_corridor",
+      "evidence": {
+        "temporal_support": 0.167,
+        "detector_confidence": 0.402,
+        "vehicle_region_association": 0.965,
+        "position_stability": 0.903,
+        "state_stability": 1.0,
+        "size_position_plausibility": 0.3,
+        "independent_signal_quality": 0.359
+      },
+      "signal_id": "signal_04",
+      "signal_cluster_id": "signal_04"
+    },
+    {
+      "coordinate_space": "normalized_0_1",
+      "coordinates": [
+        0.27868,
+        0.09027,
+        0.35504,
+        0.16839
+      ],
+      "roi_px": [
+        357,
+        65,
+        454,
+        121
+      ],
+      "support_frames": 1,
+      "detection_count": 1,
+      "presence_ratio": 0.042,
+      "confidence": 0.35,
+      "signal_quality_score": 0.621,
+      "position_stability": 1.0,
+      "observed_classes": {
+        "red": 1
+      },
+      "observed_states": [
+        "red"
+      ],
+      "geometry_status": "rejected",
+      "status": "rejected",
+      "rejection_reasons": [
+        "insufficient_temporal_support"
+      ],
+      "associated_corridor_ids": [],
+      "corridor_association_status": "unlinked_no_corridor",
+      "evidence": {
+        "temporal_support": 0.042,
+        "detector_confidence": 0.455,
+        "vehicle_region_association": 0.497,
+        "position_stability": 1.0,
+        "state_stability": 1.0,
+        "size_position_plausibility": 1.0,
+        "independent_signal_quality": 0.621
+      },
+      "signal_id": "signal_05",
+      "signal_cluster_id": "signal_05"
+    }
+  ],
+  "road_y_min_ratio": 0.4715,
+  "road_topology": "one_way",
+  "active_content_bbox": [
+    145,
+    0,
+    1135,
+    720
+  ],
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "geometry_source": "auto_geometry",
+  "road_roi": [
+    219,
+    219,
+    670,
+    720
+  ],
+  "road_roi_status": "candidate",
+  "roi_definitions": {
+    "road_roi": "coarse vehicle-activity bounding envelope (candidate only; not a lane polygon)",
+    "lane_roi": "perspective road-surface polygon derived from continuous multi-frame trajectory footpoints",
+    "vehicle_detection_roi": "detection filter region enforced ONLY when decision_state is AUTO_CONFIRMED or ADMIN_CONFIRMED"
+  },
+  "decision_state": "AUTO_CONFIRMED",
+  "is_violation_ready": true,
+  "geometry_decision": {
+    "decision_state": "AUTO_CONFIRMED",
+    "geometry_confirmed": true,
+    "confirmation_source": "auto_geometry",
+    "is_violation_ready": true,
+    "signal_roi_confirmed": true,
+    "detection_roi_enforced": true,
+    "lane_roi_enforced": true,
+    "stop_line_ready": true,
+    "direction_ready": true,
+    "component_statuses": {
+      "vehicle_detection_roi": "validated",
+      "signal_roi": "validated",
+      "lane_roi": "validated",
+      "allowed_direction": "validated",
+      "stop_line": "validated"
+    },
+    "blocking_reasons": []
+  },
+  "spatial_model": {
+    "applicable_source_id": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+    "frame_width": 1280,
+    "frame_height": 720,
+    "decision_state": "AUTO_CONFIRMED",
+    "geometry_confirmed": true,
+    "has_enforcement_ready_corridor": true,
+    "road_roi": {
+      "region_type": "road_roi",
+      "region_id": "road_roi_01",
+      "geometry": [
+        145,
+        216,
+        1028,
+        216,
+        1028,
+        720,
+        145,
+        720
+      ],
+      "source": "auto_geometry",
+      "status": "estimated",
+      "confidence": 0.88,
+      "confirmation_state": "AUTO_CONFIRMED",
+      "applicable_source_id": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+      "associated_corridor_id": null,
+      "timestamp": "2026-12-04T15:48:37.258548+00:00",
+      "config_version": 1
+    },
+    "enforcement_corridors": [
+      {
+        "region_type": "enforcement_corridor",
+        "region_id": "corridor_up_01",
+        "geometry": [
+          270,
+          245,
+          816,
+          245,
+          969,
+          720,
+          117,
+          720
+        ],
+        "source": "auto_geometry",
+        "status": "candidate",
+        "confidence": 0.88,
+        "confirmation_state": "AUTO_CONFIRMED",
+        "applicable_source_id": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+        "associated_corridor_id": "corridor_up_01",
+        "timestamp": "2026-12-04T15:48:37.258548+00:00",
+        "config_version": 1
+      }
+    ],
+    "detection_support_region": {
+      "region_type": "detection_support_region",
+      "region_id": "detection_support_01",
+      "geometry": [
+        196,
+        194,
+        693,
+        720
+      ],
+      "source": "auto_geometry",
+      "status": "validated",
+      "confidence": 0.867,
+      "confirmation_state": "AUTO_CONFIRMED",
+      "applicable_source_id": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+      "associated_corridor_id": "corridor_up_01",
+      "timestamp": "2026-12-04T15:48:37.258548+00:00",
+      "config_version": 1
+    },
+    "confirmed_enforcement_region": {
+      "region_type": "confirmed_enforcement_region",
+      "region_id": "confirmed_enforcement_01",
+      "geometry": [
+        270,
+        245,
+        816,
+        245,
+        969,
+        720,
+        117,
+        720
+      ],
+      "source": "auto_geometry",
+      "status": "validated",
+      "confidence": 0.88,
+      "confirmation_state": "AUTO_CONFIRMED",
+      "applicable_source_id": "02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+      "associated_corridor_id": "corridor_up_01",
+      "timestamp": "2026-12-04T15:48:37.258548+00:00",
+      "config_version": 1
+    },
+    "corridor_bindings": [
+      {
+        "corridor_id": "corridor_up_01",
+        "corridor_role": "primary",
+        "corridor_polygon": [
+          270,
+          245,
+          816,
+          245,
+          969,
+          720,
+          117,
+          720
+        ],
+        "road_roi": [
+          145,
+          216,
+          1028,
+          216,
+          1028,
+          720,
+          145,
+          720
+        ],
+        "lane_roi": [
+          270,
+          245,
+          816,
+          245,
+          969,
+          720,
+          117,
+          720
+        ],
+        "detection_corridor": [
+          270,
+          245,
+          816,
+          245,
+          969,
+          720,
+          117,
+          720
+        ],
+        "allowed_direction": "up",
+        "signal_cluster_id": "signal_01",
+        "signal_roi": [
+          588,
+          22,
+          715,
+          74
+        ],
+        "signal_status": "validated",
+        "signal_association_status": "linked",
+        "stop_line_id": "stopline_confirmed_01",
+        "stop_line_endpoints": [
+          219,
+          636,
+          867,
+          636
+        ],
+        "stop_line_segment": [
+          219,
+          636,
+          867,
+          636
+        ],
+        "stop_line_status": "validated",
+        "stop_line_association_status": "linked",
+        "stop_line_search_region": [
+          246,
+          321,
+          840,
+          321,
+          964,
+          706,
+          122,
+          706
+        ],
+        "post_line_violation_region": [
+          219,
+          636,
+          867,
+          636,
+          867,
+          541,
+          219,
+          541
+        ],
+        "warning_region": [
+          219,
+          541,
+          867,
+          541,
+          867,
+          446,
+          219,
+          446
+        ],
+        "association_status": "linked",
+        "geometry_status": "candidate",
+        "confidence": 0.88,
+        "source": "auto_geometry",
+        "evidence_frames": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          56,
+          62,
+          67,
+          72,
+          77,
+          82,
+          87,
+          92,
+          97,
+          103,
+          108,
+          113,
+          118
+        ],
+        "enforcement_ready": true,
+        "blocking_reasons": []
+      }
+    ],
+    "road_topology": "one_way",
+    "candidate_stop_line": null,
+    "candidate_post_line_region": null,
+    "timestamp": "2026-12-04T15:48:37.258548+00:00",
+    "config_version": 1
+  },
+  "confirmation_metadata": {
+    "decision_state": "AUTO_CONFIRMED",
+    "geometry_source": "auto_geometry",
+    "confirmed_by": null,
+    "confirmed_at": null
+  },
+  "source_video": "D:\\ADMIN\\Documents\\Giamsatgiaothong\\uploads\\02a8198b269747a792f0153e9776bd1e_1795532625388_213613169602811173_4786259612591525823.mp4",
+  "artifact_kind": "upload_geometry",
+  "component_summary": {
+    "vehicle_detection_roi": {
+      "status": "validated",
+      "confidence": 0.867
+    },
+    "signal_roi": {
+      "status": "validated",
+      "confidence": 0.999
+    },
+    "lane_roi": {
+      "status": "validated",
+      "confidence": 0.88
+    },
+    "allowed_direction": {
+      "status": "validated",
+      "confidence": 0.88
+    },
+    "stop_line": {
+      "status": "validated",
+      "confidence": 0.88
+    }
+  },
+  "decision_summary": {
+    "decision_state": "AUTO_CONFIRMED",
+    "is_violation_ready": true,
+    "blocking_reasons": []
+  }
+}

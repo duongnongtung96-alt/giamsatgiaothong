@@ -1,0 +1,837 @@
+{
+  "graph_audit": {
+    "load_all_4_models_sec": 0.255,
+    "YOLO-A": {
+      "model": "YOLO-A",
+      "task": "detect",
+      "model_class": "DetectionModel",
+      "num_layers": 25,
+      "total_params": 2594878,
+      "names": {
+        "0": "bus",
+        "1": "car",
+        "2": "motorbike",
+        "3": "truck"
+      },
+      "detect_head_inputs": [
+        17,
+        20,
+        23
+      ],
+      "attention_layers": [
+        {
+          "layer_idx": 17,
+          "module_class": "CBAM",
+          "attention_submodules": [
+            "CBAM",
+            "ChannelAttention",
+            "SpatialAttention"
+          ],
+          "from": -1,
+          "params": 4258
+        }
+      ],
+      "attention_hook_executed": [
+        {
+          "layer_idx": 17,
+          "module": "CBAM",
+          "in_shape": [
+            1,
+            64,
+            80,
+            80
+          ],
+          "out_shape": [
+            1,
+            64,
+            80,
+            80
+          ]
+        }
+      ],
+      "dummy_input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "raw_output_shapes": [
+        [
+          1,
+          8,
+          8400
+        ],
+        "dict"
+      ]
+    },
+    "YOLO-B": {
+      "model": "YOLO-B",
+      "task": "detect",
+      "model_class": "DetectionModel",
+      "num_layers": 25,
+      "total_params": 2594683,
+      "names": {
+        "0": "green",
+        "1": "red",
+        "2": "yellow"
+      },
+      "detect_head_inputs": [
+        17,
+        20,
+        23
+      ],
+      "attention_layers": [
+        {
+          "layer_idx": 17,
+          "module_class": "CBAM",
+          "attention_submodules": [
+            "CBAM",
+            "ChannelAttention",
+            "SpatialAttention"
+          ],
+          "from": -1,
+          "params": 4258
+        }
+      ],
+      "attention_hook_executed": [
+        {
+          "layer_idx": 17,
+          "module": "CBAM",
+          "in_shape": [
+            1,
+            64,
+            80,
+            80
+          ],
+          "out_shape": [
+            1,
+            64,
+            80,
+            80
+          ]
+        }
+      ],
+      "dummy_input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "raw_output_shapes": [
+        [
+          1,
+          7,
+          8400
+        ],
+        "dict"
+      ]
+    },
+    "YOLO-C": {
+      "model": "YOLO-C",
+      "task": "detect",
+      "model_class": "DetectionModel",
+      "num_layers": 25,
+      "total_params": 2594293,
+      "names": {
+        "0": "license_plate"
+      },
+      "detect_head_inputs": [
+        17,
+        20,
+        23
+      ],
+      "attention_layers": [
+        {
+          "layer_idx": 17,
+          "module_class": "CBAM",
+          "attention_submodules": [
+            "CBAM",
+            "ChannelAttention",
+            "SpatialAttention"
+          ],
+          "from": -1,
+          "params": 4258
+        }
+      ],
+      "attention_hook_executed": [
+        {
+          "layer_idx": 17,
+          "module": "CBAM",
+          "in_shape": [
+            1,
+            64,
+            80,
+            80
+          ],
+          "out_shape": [
+            1,
+            64,
+            80,
+            80
+          ]
+        }
+      ],
+      "dummy_input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "raw_output_shapes": [
+        [
+          1,
+          5,
+          8400
+        ],
+        "dict"
+      ]
+    },
+    "YOLO-D": {
+      "model": "YOLO-D",
+      "task": "segment",
+      "model_class": "SegmentationModel",
+      "num_layers": 25,
+      "total_params": 2847061,
+      "names": {
+        "0": "stop_line"
+      },
+      "detect_head_inputs": [
+        17,
+        20,
+        23
+      ],
+      "attention_layers": [
+        {
+          "layer_idx": 17,
+          "module_class": "CBAM",
+          "attention_submodules": [
+            "CBAM",
+            "ChannelAttention",
+            "SpatialAttention"
+          ],
+          "from": -1,
+          "params": 4258
+        }
+      ],
+      "attention_hook_executed": [
+        {
+          "layer_idx": 17,
+          "module": "CBAM",
+          "in_shape": [
+            1,
+            64,
+            80,
+            80
+          ],
+          "out_shape": [
+            1,
+            64,
+            80,
+            80
+          ]
+        }
+      ],
+      "dummy_input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "raw_output_shapes": [
+        "tuple",
+        "dict"
+      ]
+    }
+  },
+  "training_csv_audit": {
+    "YOLO-A": {
+      "epochs_logged": 30,
+      "best_epoch": 26,
+      "precision_B": 0.6484,
+      "recall_B": 0.6238,
+      "f1_B": 0.6359,
+      "mAP50_B": 0.6593,
+      "mAP50_95_B": 0.4755
+    },
+    "YOLO-B_V1": {
+      "epochs_logged": 40,
+      "best_epoch": 40,
+      "precision_B": 0.9991,
+      "recall_B": 1.0,
+      "f1_B": 0.9995,
+      "mAP50_B": 0.995,
+      "mAP50_95_B": 0.8077
+    },
+    "YOLO-B_V2": {
+      "epochs_logged": 30,
+      "best_epoch": 30,
+      "precision_B": 0.9469,
+      "recall_B": 0.9154,
+      "f1_B": 0.9309,
+      "mAP50_B": 0.9526,
+      "mAP50_95_B": 0.715
+    },
+    "YOLO-C": {
+      "epochs_logged": 30,
+      "best_epoch": 23,
+      "precision_B": 0.9945,
+      "recall_B": 0.9882,
+      "f1_B": 0.9913,
+      "mAP50_B": 0.9948,
+      "mAP50_95_B": 0.702
+    },
+    "YOLO-D": {
+      "epochs_logged": 40,
+      "best_epoch": 39,
+      "precision_B": 0.7634,
+      "recall_B": 0.7722,
+      "f1_B": 0.7678,
+      "mAP50_B": 0.8249,
+      "mAP50_95_B": 0.4854,
+      "mAP50_M": 0.6763,
+      "mAP50_95_M": 0.2665
+    }
+  },
+  "standalone_new_images": [
+    {
+      "sample": "frame_398_f70",
+      "shape": [
+        720,
+        1280,
+        3
+      ],
+      "models": {
+        "YOLO-A": {
+          "latency_ms": 90.47,
+          "count": 7,
+          "detections": [
+            {
+              "class": "car",
+              "conf": 0.919,
+              "bbox": [
+                353.1,
+                463.0,
+                615.6,
+                665.4
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.848,
+              "bbox": [
+                273.5,
+                480.7,
+                337.6,
+                641.9
+              ]
+            },
+            {
+              "class": "car",
+              "conf": 0.836,
+              "bbox": [
+                154.5,
+                289.0,
+                190.5,
+                334.0
+              ]
+            },
+            {
+              "class": "car",
+              "conf": 0.827,
+              "bbox": [
+                625.4,
+                82.5,
+                666.4,
+                131.4
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.809,
+              "bbox": [
+                435.7,
+                205.6,
+                481.9,
+                273.9
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.758,
+              "bbox": [
+                519.9,
+                204.8,
+                545.9,
+                268.6
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.284,
+              "bbox": [
+                373.0,
+                213.2,
+                403.9,
+                260.4
+              ]
+            }
+          ]
+        },
+        "YOLO-B": {
+          "latency_ms": 47.21,
+          "count": 2,
+          "detections": [
+            {
+              "class": "red_light",
+              "raw": "red",
+              "conf": 0.362,
+              "bbox": [
+                1054.4,
+                223.2,
+                1081.9,
+                286.4
+              ]
+            },
+            {
+              "class": "red_light",
+              "raw": "red",
+              "conf": 0.266,
+              "bbox": [
+                1053.4,
+                236.3,
+                1085.9,
+                332.9
+              ]
+            }
+          ]
+        },
+        "YOLO-C": {
+          "latency_ms": 43.98,
+          "count": 0,
+          "detections": []
+        },
+        "YOLO-D": {
+          "latency_ms": 67.36,
+          "count": 0,
+          "has_masks": false,
+          "detections": []
+        }
+      },
+      "visual_output": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task27_hybrid_models\\vis_frame_398_f70.jpg"
+    },
+    {
+      "sample": "frame_Download_f90",
+      "shape": [
+        576,
+        768,
+        3
+      ],
+      "models": {
+        "YOLO-A": {
+          "latency_ms": 96.86,
+          "count": 18,
+          "detections": [
+            {
+              "class": "truck",
+              "conf": 0.86,
+              "bbox": [
+                97.4,
+                221.8,
+                302.6,
+                536.3
+              ]
+            },
+            {
+              "class": "truck",
+              "conf": 0.855,
+              "bbox": [
+                480.4,
+                129.9,
+                761.8,
+                369.5
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.829,
+              "bbox": [
+                538.2,
+                396.1,
+                591.2,
+                509.8
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.807,
+              "bbox": [
+                450.0,
+                155.9,
+                465.9,
+                195.7
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.78,
+              "bbox": [
+                457.5,
+                376.9,
+                511.6,
+                507.1
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.756,
+              "bbox": [
+                365.7,
+                323.0,
+                411.1,
+                427.8
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.752,
+              "bbox": [
+                294.2,
+                151.4,
+                307.1,
+                196.0
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.747,
+              "bbox": [
+                366.5,
+                151.8,
+                378.1,
+                187.3
+              ]
+            },
+            {
+              "class": "car",
+              "conf": 0.745,
+              "bbox": [
+                179.3,
+                140.3,
+                218.6,
+                169.5
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.742,
+              "bbox": [
+                387.4,
+                243.1,
+                439.9,
+                322.6
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.74,
+              "bbox": [
+                322.5,
+                153.7,
+                340.2,
+                201.1
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.717,
+              "bbox": [
+                421.9,
+                155.5,
+                439.0,
+                197.3
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.689,
+              "bbox": [
+                393.3,
+                145.8,
+                411.4,
+                186.0
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.629,
+              "bbox": [
+                300.1,
+                242.8,
+                353.2,
+                313.8
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.587,
+              "bbox": [
+                248.2,
+                151.2,
+                264.1,
+                199.8
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.519,
+              "bbox": [
+                270.5,
+                143.5,
+                284.4,
+                179.9
+              ]
+            },
+            {
+              "class": "car",
+              "conf": 0.371,
+              "bbox": [
+                142.9,
+                134.4,
+                175.9,
+                162.7
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.256,
+              "bbox": [
+                284.5,
+                147.1,
+                296.8,
+                178.1
+              ]
+            }
+          ]
+        },
+        "YOLO-B": {
+          "latency_ms": 54.37,
+          "count": 0,
+          "detections": []
+        },
+        "YOLO-C": {
+          "latency_ms": 52.83,
+          "count": 0,
+          "detections": []
+        },
+        "YOLO-D": {
+          "latency_ms": 75.54,
+          "count": 1,
+          "has_masks": true,
+          "detections": [
+            {
+              "class": "stop_line",
+              "conf": 0.18,
+              "bbox": [
+                55,
+                288,
+                89,
+                299
+              ]
+            }
+          ]
+        }
+      },
+      "visual_output": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task27_hybrid_models\\vis_frame_Download_f90.jpg"
+    },
+    {
+      "sample": "plate_IMG05_20A15546",
+      "shape": [
+        977,
+        1609,
+        3
+      ],
+      "models": {
+        "YOLO-A": {
+          "latency_ms": 87.13,
+          "count": 0,
+          "detections": []
+        },
+        "YOLO-B": {
+          "latency_ms": 46.5,
+          "count": 1,
+          "detections": [
+            {
+              "class": "yellow_light",
+              "raw": "yellow",
+              "conf": 0.872,
+              "bbox": [
+                1462.5,
+                478.4,
+                1545.6,
+                615.0
+              ]
+            }
+          ]
+        },
+        "YOLO-C": {
+          "latency_ms": 44.72,
+          "count": 1,
+          "detections": [
+            {
+              "conf": 0.274,
+              "bbox": [
+                847,
+                413,
+                1609,
+                661
+              ],
+              "raw_ocr": "20A-155.46",
+              "plate": "20A-155.46",
+              "ocr_conf": 0.79
+            }
+          ]
+        },
+        "YOLO-D": {
+          "latency_ms": 63.11,
+          "count": 0,
+          "has_masks": false,
+          "detections": []
+        }
+      },
+      "visual_output": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task27_hybrid_models\\vis_plate_IMG05_20A15546.jpg"
+    },
+    {
+      "sample": "recent_upload_bien_so",
+      "shape": [
+        524,
+        869,
+        3
+      ],
+      "models": {
+        "YOLO-A": {
+          "latency_ms": 47.59,
+          "count": 4,
+          "detections": [
+            {
+              "class": "car",
+              "conf": 0.922,
+              "bbox": [
+                107.1,
+                284.5,
+                371.6,
+                512.4
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.876,
+              "bbox": [
+                5.3,
+                114.1,
+                109.8,
+                235.0
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.847,
+              "bbox": [
+                99.6,
+                106.8,
+                201.4,
+                223.4
+              ]
+            },
+            {
+              "class": "motorcycle",
+              "conf": 0.734,
+              "bbox": [
+                559.2,
+                129.9,
+                710.3,
+                253.5
+              ]
+            }
+          ]
+        },
+        "YOLO-B": {
+          "latency_ms": 46.31,
+          "count": 1,
+          "detections": [
+            {
+              "class": "green_light",
+              "raw": "green",
+              "conf": 0.26,
+              "bbox": [
+                824.3,
+                72.0,
+                869.0,
+                253.3
+              ]
+            }
+          ]
+        },
+        "YOLO-C": {
+          "latency_ms": 45.41,
+          "count": 0,
+          "detections": []
+        },
+        "YOLO-D": {
+          "latency_ms": 58.58,
+          "count": 1,
+          "has_masks": true,
+          "detections": [
+            {
+              "class": "stop_line",
+              "conf": 0.364,
+              "bbox": [
+                373,
+                490,
+                573,
+                507
+              ]
+            }
+          ]
+        }
+      },
+      "visual_output": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\reports\\task27_hybrid_models\\vis_recent_upload_bien_so.jpg"
+    }
+  ],
+  "violation_8_scenarios": {
+    "1_drive_on_green": {
+      "violations": 0,
+      "pass": true
+    },
+    "2_stop_before_line_on_red": {
+      "violations": 0,
+      "pass": true
+    },
+    "3_cross_on_red": {
+      "violations": 1,
+      "pass": true
+    },
+    "4_cross_on_green_then_red": {
+      "violations": 0,
+      "pass": true
+    },
+    "5_opposite_direction": {
+      "violations": 0,
+      "pass": true
+    },
+    "6_outside_corridor": {
+      "violations": 0,
+      "pass": true
+    },
+    "7_signal_unknown": {
+      "violations": 0,
+      "pass": true
+    },
+    "8_multi_vehicle_scene": {
+      "violated_track_ids": [
+        1
+      ],
+      "pass": true
+    },
+    "all_8_passed": true
+  }
+}

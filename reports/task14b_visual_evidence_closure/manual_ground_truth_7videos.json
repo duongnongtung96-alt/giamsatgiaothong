@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "task": "TASK 14B",
+    "method": "Independent human visual inspection of pixel-grid frames across the official 7-video set in datasets/test_videos/. Never copied from model output.",
+    "video_count": 7
+  },
+  "videos": {
+    "1795532625388_213613169602811173_4786259612591525823.mp4": {
+      "width": 1280, "height": 720, "active_bbox": [145, 0, 1135, 720],
+      "pillarbox_bars": {"left": 145, "right": 145, "top": 0, "bottom": 0},
+      "road_roi": [145, 220, 1135, 220, 1135, 720, 145, 720],
+      "lane_roi": [250, 260, 820, 260, 1020, 720, 165, 720],
+      "allowed_direction": "up",
+      "signal_roi": [1072, 185, 1126, 325],
+      "stop_line": [230, 628, 975, 628],
+      "crosswalk_roi": [165, 520, 970, 595],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "car",
+      "notes": "Dak Lak CCTV: White Lexus SUV crosses UP through RED (19->16); motorbike on right stays stopped before stop-line."
+    },
+    "1795532625398_213613169602811173_4786259612591525823.mp4": {
+      "width": 1280, "height": 720, "active_bbox": [126, 0, 1154, 720],
+      "pillarbox_bars": {"left": 126, "right": 126, "top": 0, "bottom": 0},
+      "road_roi": [126, 220, 1154, 220, 1154, 720, 126, 720],
+      "lane_roi": [535, 250, 870, 250, 1020, 720, 490, 720],
+      "allowed_direction": "up",
+      "signal_roi": [1055, 210, 1112, 355],
+      "stop_line": [500, 660, 995, 660],
+      "crosswalk_roi": [280, 515, 920, 565],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "car",
+      "notes": "Dak Lak CCTV: White Kia Carnival MPV crosses UP through RED (22->18); opposing motorbike moves DOWN on left lane."
+    },
+    "1795532625410_213613169602811173_4786259612591525823.mp4": {
+      "width": 1280, "height": 720, "active_bbox": [138, 0, 1134, 720],
+      "pillarbox_bars": {"left": 138, "right": 146, "top": 0, "bottom": 0},
+      "road_roi": [138, 175, 1134, 175, 1134, 720, 138, 720],
+      "lane_roi": [640, 200, 930, 200, 1045, 720, 595, 720],
+      "allowed_direction": "up",
+      "signal_roi": [680, 10, 818, 56],
+      "stop_line": [610, 645, 1030, 645],
+      "crosswalk_roi": [350, 495, 1020, 595],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "car",
+      "notes": "Dak Lak CCTV: White Toyota Vios TAP LAI sedan crosses UP through overhead horizontal RED (5->1)."
+    },
+    "1795532625420_213613169602811173_4786259612591525823.mp4": {
+      "width": 1280, "height": 720, "active_bbox": [129, 0, 1144, 720],
+      "pillarbox_bars": {"left": 129, "right": 136, "top": 0, "bottom": 0},
+      "road_roi": [129, 220, 1144, 220, 1144, 720, 129, 720],
+      "lane_roi": [540, 240, 880, 240, 1030, 720, 515, 720],
+      "allowed_direction": "up",
+      "signal_roi": [1055, 210, 1112, 355],
+      "stop_line": [525, 655, 1010, 655],
+      "crosswalk_roi": [280, 515, 920, 565],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "car",
+      "notes": "Dak Lak CCTV: Dark VinFast sedan crosses UP through RED (21->18); blue-shirt motorbike stops before line; green cross-traffic truck drives LEFT."
+    },
+    "1795532625428_213613169602811173_4786259612591525823.mp4": {
+      "width": 1280, "height": 720, "active_bbox": [138, 0, 1142, 720],
+      "pillarbox_bars": {"left": 138, "right": 138, "top": 0, "bottom": 0},
+      "road_roi": [138, 175, 1142, 175, 1142, 720, 138, 720],
+      "lane_roi": [635, 190, 920, 190, 1050, 720, 600, 720],
+      "allowed_direction": "up",
+      "signal_roi": [570, 0, 625, 100],
+      "stop_line": [615, 675, 1025, 675],
+      "crosswalk_roi": [220, 540, 1020, 615],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "car",
+      "notes": "Dak Lak CCTV: Silver Toyota Innova MPV crosses UP through vertical overhead RED (22->19); blue box truck moves DOWN on opposing left lane."
+    },
+    "cctv_6s_h264.mp4": {
+      "width": 768, "height": 576, "active_bbox": [0, 0, 768, 576],
+      "pillarbox_bars": {"left": 0, "right": 0, "top": 0, "bottom": 0},
+      "road_roi": [40, 140, 620, 140, 720, 576, 0, 576],
+      "lane_roi": [335, 250, 555, 250, 690, 576, 175, 576],
+      "allowed_direction": "up",
+      "signal_roi": [666, 73, 707, 218],
+      "stop_line": [270, 475, 635, 475],
+      "crosswalk_roi": [280, 240, 580, 272],
+      "has_genuine_red_light_crossing": true,
+      "violator_vehicle_type": "motorcycle",
+      "notes": "Inherited from Task 14A: Foreground motorbike crosses UP under RED (29->25); tree shadow causes frozen YOLO-A dropout f33-f37."
+    },
+    "Download.mp4": {
+      "width": 768, "height": 576, "active_bbox": [0, 0, 768, 576],
+      "pillarbox_bars": {"left": 0, "right": 0, "top": 0, "bottom": 0},
+      "road_roi": [0, 150, 740, 150, 768, 576, 40, 576],
+      "lane_roi": [200, 175, 530, 175, 710, 576, 70, 576],
+      "allowed_direction": "up",
+      "signal_roi": [500, 68, 582, 106],
+      "stop_line": [65, 512, 460, 512],
+      "crosswalk_roi": [65, 408, 695, 468],
+      "has_genuine_red_light_crossing": false,
+      "violator_vehicle_type": null,
+      "notes": "Inherited from Task 14A: Horizontal overhead gantry light missed by frozen YOLO-B; pink scooter & silver MPV stop at red."
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "full_yoloC_41x21": {
+    "orig_wh": [
+      41,
+      21
+    ],
+    "resized_4x_wh": [
+      164,
+      84
+    ],
+    "prod_ocr": {
+      "raw_ocr": "120",
+      "normalized_ocr": "UNKNOWN",
+      "ocr_confidence": 0.37,
+      "validation_status": "unverified",
+      "agreement_count": 4,
+      "ocr_reason": "invalid_vn_plate_format",
+      "plate_classification": "INVALID",
+      "plate_reason_code": "invalid_length_or_garbage",
+      "plate_format_family": "invalid",
+      "province_code": null,
+      "context_warnings": [
+        "missing_vehicle_type",
+        "missing_plate_color",
+        "missing_registration_period"
+      ],
+      "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+      "tesseract_calls": 20,
+      "early_exit": false,
+      "deskew_angle": 0.0,
+      "input_dimensions": [
+        41,
+        21
+      ],
+      "ocr_elapsed_ms": 2528.57
+    },
+    "methods": {
+      "original_crop": {
+        "psm6": "19275",
+        "psm7": "19275",
+        "psm8": "T",
+        "psm11": ""
+      },
+      "upscale_3x": {
+        "psm6": "",
+        "psm7": "",
+        "psm8": "ASD",
+        "psm11": ""
+      },
+      "upscale_4x": {
+        "psm6": "AAS",
+        "psm7": "AAS",
+        "psm8": "AAS",
+        "psm11": ""
+      },
+      "clahe_4x": {
+        "psm6": "192.75 J",
+        "psm7": "192.75 J",
+        "psm8": "RES",
+        "psm11": "192.75 J"
+      },
+      "sharpen_4x": {
+        "psm6": "192-75",
+        "psm7": "192-75",
+        "psm8": "RES",
+        "psm11": ""
+      },
+      "otsu_4x": {
+        "psm6": "192-75",
+        "psm7": "192-75",
+        "psm8": "LESS",
+        "psm11": ""
+      },
+      "adaptive_4x": {
+        "psm6": "WSKS ESE",
+        "psm7": "",
+        "psm8": "ES",
+        "psm11": "ISIK  31  402-"
+      },
+      "split_sharp4": {
+        "top_psm7": "",
+        "bot_psm7": "",
+        "combined": "",
+        "normalized": ""
+      },
+      "split_otsu4": {
+        "top_psm7": "",
+        "bot_psm7": "1102-754",
+        "combined": "1102-754",
+        "normalized": "1102754"
+      }
+    }
+  },
+  "vehicle_yoloC_52x24": {
+    "orig_wh": [
+      52,
+      24
+    ],
+    "resized_4x_wh": [
+      208,
+      96
+    ],
+    "prod_ocr": {
+      "raw_ocr": "19275",
+      "normalized_ocr": "UNKNOWN",
+      "ocr_confidence": 0.48,
+      "validation_status": "unverified",
+      "agreement_count": 1,
+      "ocr_reason": "invalid_vn_plate_format",
+      "plate_classification": "INVALID",
+      "plate_reason_code": "invalid_length_or_garbage",
+      "plate_format_family": "invalid",
+      "province_code": "19",
+      "context_warnings": [
+        "missing_vehicle_type",
+        "missing_plate_color",
+        "missing_registration_period"
+      ],
+      "ground_truth_status": "AI_UNVERIFIED_CANDIDATE",
+      "tesseract_calls": 20,
+      "early_exit": false,
+      "deskew_angle": 0.0,
+      "input_dimensions": [
+        52,
+        24
+      ],
+      "ocr_elapsed_ms": 2563.75
+    },
+    "methods": {
+      "original_crop": {
+        "psm6": "1302.75",
+        "psm7": "1302.75",
+        "psm8": "CS",
+        "psm11": ""
+      },
+      "upscale_3x": {
+        "psm6": "LS",
+        "psm7": "LS",
+        "psm8": "LS",
+        "psm11": "1102.75"
+      },
+      "upscale_4x": {
+        "psm6": "LS",
+        "psm7": "LS",
+        "psm8": "LS",
+        "psm11": "110275"
+      },
+      "clahe_4x": {
+        "psm6": "",
+        "psm7": "",
+        "psm8": "LW",
+        "psm11": ""
+      },
+      "sharpen_4x": {
+        "psm6": "",
+        "psm7": "",
+        "psm8": "CSI",
+        "psm11": ""
+      },
+      "otsu_4x": {
+        "psm6": "",
+        "psm7": "",
+        "psm8": "LT",
+        "psm11": ""
+      },
+      "adaptive_4x": {
+        "psm6": "FS B NF OSE",
+        "psm7": "",
+        "psm8": "S",
+        "psm11": "1SK  D  C  A"
+      },
+      "split_sharp4": {
+        "top_psm7": "",
+        "bot_psm7": "4192-75.24",
+        "combined": "4192-75.24",
+        "normalized": "41927524"
+      },
+      "split_otsu4": {
+        "top_psm7": "",
+        "bot_psm7": "1102-753.4",
+        "combined": "1102-753.4",
+        "normalized": "11027534"
+      }
+    }
+  }
+}

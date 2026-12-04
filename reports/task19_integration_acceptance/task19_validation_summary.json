@@ -1,0 +1,272 @@
+{
+  "model_audit": {
+    "vehicle_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloA\\best.pt",
+    "signal_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloB\\best.pt",
+    "plate_checkpoint": "D:\\ADMIN\\Documents\\Nhận dạng biển số xe vi phạm vượt đèn đỏ\\models\\yoloC\\best.pt",
+    "signal_names": {
+      "0": "green",
+      "1": "red",
+      "2": "yellow"
+    },
+    "core_ready": true,
+    "device": "cpu"
+  },
+  "ve_transition_sync": {
+    "case1_red_crossing_confirmed": true,
+    "case2_green_cross_then_red_rejected": true,
+    "case3_yellow_boundary_rejected": true,
+    "case4_post_yellow_to_red_confirmed": true,
+    "all_passed": true
+  },
+  "videos": [
+    {
+      "row": {
+        "video": "1795532625388_213613169602811173_4786259612591525823.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 119,
+        "fps": 5.23,
+        "elapsed_sec": 38.53,
+        "raw_vehicles": 864,
+        "filtered_vehicles": 357,
+        "signal_detections": 68,
+        "stable_red": 0,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 119,
+        "interval_count": 1,
+        "geometry_ready": false,
+        "stop_line_configured": false,
+        "unique_tracks": 3,
+        "confirmed_violations": 0,
+        "evidence_complete": 0
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 4.343333333333333
+        }
+      ],
+      "crossings": []
+    },
+    {
+      "row": {
+        "video": "1795532625398_213613169602811173_4786259612591525823.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 146,
+        "fps": 2.88,
+        "elapsed_sec": 65.71,
+        "raw_vehicles": 922,
+        "filtered_vehicles": 92,
+        "signal_detections": 146,
+        "stable_red": 145,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 1,
+        "interval_count": 2,
+        "geometry_ready": true,
+        "stop_line_configured": true,
+        "unique_tracks": 2,
+        "confirmed_violations": 1,
+        "evidence_complete": 1
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 0.03614155251141552
+        },
+        {
+          "state": "red",
+          "start": 0.03614155251141552,
+          "end": 5.276666666666666
+        }
+      ],
+      "crossings": [
+        {
+          "track_id": 5,
+          "frame": 70,
+          "ts": 2.50498478301866,
+          "sig": "red",
+          "plate": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "row": {
+        "video": "1795532625410_213613169602811173_4786259612591525823.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 133,
+        "fps": 3.93,
+        "elapsed_sec": 48.18,
+        "raw_vehicles": 582,
+        "filtered_vehicles": 133,
+        "signal_detections": 133,
+        "stable_red": 132,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 1,
+        "interval_count": 2,
+        "geometry_ready": true,
+        "stop_line_configured": true,
+        "unique_tracks": 1,
+        "confirmed_violations": 1,
+        "evidence_complete": 1
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 0.03508771929824561
+        },
+        {
+          "state": "red",
+          "start": 0.03508771929824561,
+          "end": 4.666666666666667
+        }
+      ],
+      "crossings": [
+        {
+          "track_id": 2,
+          "frame": 70,
+          "ts": 2.436780587090336,
+          "sig": "red",
+          "plate": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "row": {
+        "video": "1795532625420_213613169602811173_4786259612591525823.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 131,
+        "fps": 3.95,
+        "elapsed_sec": 55.49,
+        "raw_vehicles": 1090,
+        "filtered_vehicles": 389,
+        "signal_detections": 275,
+        "stable_red": 0,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 131,
+        "interval_count": 1,
+        "geometry_ready": false,
+        "stop_line_configured": false,
+        "unique_tracks": 9,
+        "confirmed_violations": 0,
+        "evidence_complete": 0
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 4.863333333333333
+        }
+      ],
+      "crossings": []
+    },
+    {
+      "row": {
+        "video": "1795532625428_213613169602811173_4786259612591525823.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 104,
+        "fps": 2.44,
+        "elapsed_sec": 55.3,
+        "raw_vehicles": 528,
+        "filtered_vehicles": 104,
+        "signal_detections": 104,
+        "stable_red": 103,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 1,
+        "interval_count": 2,
+        "geometry_ready": true,
+        "stop_line_configured": true,
+        "unique_tracks": 1,
+        "confirmed_violations": 1,
+        "evidence_complete": 1
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 0.03681089743589744
+        },
+        {
+          "state": "red",
+          "start": 0.03681089743589744,
+          "end": 3.828333333333333
+        }
+      ],
+      "crossings": [
+        {
+          "track_id": 1,
+          "frame": 13,
+          "ts": 0.44647333642225107,
+          "sig": "red",
+          "plate": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "row": {
+        "video": "cctv_6s_h264.mp4",
+        "gt_scope": "RED_ONLY",
+        "frames": 96,
+        "fps": 4.64,
+        "elapsed_sec": 34.62,
+        "raw_vehicles": 314,
+        "filtered_vehicles": 23,
+        "signal_detections": 192,
+        "stable_red": 0,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 96,
+        "interval_count": 1,
+        "geometry_ready": false,
+        "stop_line_configured": false,
+        "unique_tracks": 3,
+        "confirmed_violations": 0,
+        "evidence_complete": 0
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 6.0
+        }
+      ],
+      "crossings": []
+    },
+    {
+      "row": {
+        "video": "Download.mp4",
+        "gt_scope": "GREEN->YELLOW->RED",
+        "frames": 452,
+        "fps": 5.05,
+        "elapsed_sec": 104.98,
+        "raw_vehicles": 7218,
+        "filtered_vehicles": 5154,
+        "signal_detections": 10,
+        "stable_red": 0,
+        "stable_yellow": 0,
+        "stable_green": 0,
+        "stable_unknown": 452,
+        "interval_count": 1,
+        "geometry_ready": false,
+        "stop_line_configured": false,
+        "unique_tracks": 62,
+        "confirmed_violations": 0,
+        "evidence_complete": 0
+      },
+      "intervals": [
+        {
+          "state": "unknown",
+          "start": 0.0,
+          "end": 15.100000000000001
+        }
+      ],
+      "crossings": []
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "IMG_01",
+    "file": "0eff09e71fd14a17affc3e5fe4fd9fa2_179086149309",
+    "dims": "1043x591",
+    "ocr_only_raw": "AA AA",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.651,
+    "crop_dims": "36x24",
+    "e2e_raw": "4",
+    "e2e_norm": "UNKNOWN"
+  },
+  {
+    "id": "IMG_02",
+    "file": "20182c6906574207ba600d442e3b2a33_179375568174",
+    "dims": "721x833",
+    "ocr_only_raw": "Q 9 KS SS NS S HAI BI VW 67.3 PAS AO",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.908,
+    "crop_dims": "294x229",
+    "e2e_raw": "20-B1 267.39",
+    "e2e_norm": "UNKNOWN"
+  },
+  {
+    "id": "IMG_03",
+    "file": "24dd2d212dff4250a91ab905712048a1_179453440398",
+    "dims": "791x492",
+    "ocr_only_raw": "S - 1 XZ.",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": false,
+    "yolo_c_conf": 0.0,
+    "crop_dims": "0x0",
+    "e2e_raw": "NO_DET",
+    "e2e_norm": "UNKNOWN"
+  },
+  {
+    "id": "IMG_04",
+    "file": "3c4f27d75a1e4074ac0558d4c52d63ef_bien_so_xe.j",
+    "dims": "869x524",
+    "ocr_only_raw": "BY. . A 1",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": false,
+    "yolo_c_conf": 0.0,
+    "crop_dims": "0x0",
+    "e2e_raw": "NO_DET",
+    "e2e_norm": "UNKNOWN"
+  },
+  {
+    "id": "IMG_05",
+    "file": "61224cac9f25430da63f1a81e749c744_Biển số Việt",
+    "dims": "1609x977",
+    "ocr_only_raw": "20A-790.00 20A-155.4620A-155.46",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.274,
+    "crop_dims": "762x248",
+    "e2e_raw": "20A-155.46",
+    "e2e_norm": "20A-155.46"
+  },
+  {
+    "id": "IMG_06",
+    "file": "cf8be19d807e41c0ae53178b13a7f269_179375561015",
+    "dims": "727x825",
+    "ocr_only_raw": "4",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.873,
+    "crop_dims": "303x245",
+    "e2e_raw": "20-AK 025.57",
+    "e2e_norm": "20AK-025.57"
+  },
+  {
+    "id": "IMG_07",
+    "file": "e971d6c61b2348c8b7bc89cea025a334_images.jpg",
+    "dims": "515x388",
+    "ocr_only_raw": "LS . 51A-175.56 7",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.766,
+    "crop_dims": "159x55",
+    "e2e_raw": "51A-175.56",
+    "e2e_norm": "51A-175.56"
+  },
+  {
+    "id": "IMG_08",
+    "file": "plate_ocr_temp.png",
+    "dims": "133x96",
+    "ocr_only_raw": "CETS",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.383,
+    "crop_dims": "69x65",
+    "e2e_raw": "ZBL",
+    "e2e_norm": "UNKNOWN"
+  },
+  {
+    "id": "IMG_09",
+    "file": "ngatu_f15.jpg",
+    "dims": "552x466",
+    "ocr_only_raw": "6S AFW",
+    "ocr_only_norm": "UNKNOWN",
+    "yolo_c_detected": true,
+    "yolo_c_conf": 0.77,
+    "crop_dims": "48x42",
+    "e2e_raw": "59-K2 894.26",
+    "e2e_norm": "59K2-894.26"
+  }
+]
