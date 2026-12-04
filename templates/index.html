@@ -227,6 +227,22 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const norm = value => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const APP_CFG = (window.__TRAFFIC_AI_CONFIG__ && typeof window.__TRAFFIC_AI_CONFIG__ === 'object') ? window.__TRAFFIC_AI_CONFIG__ : {};
+  const API_BASE = String(APP_CFG.apiBaseUrl || '').trim().replace(/\/+$/, '');
+  const apiUrl = path => {
+    const s = String(path || '');
+    if (!API_BASE || /^https?:\/\//i.test(s) || s.startsWith('blob:') || s.startsWith('data:')) return s;
+    return API_BASE + (s.startsWith('/') ? s : '/' + s);
+  };
+  const _rawFetch = window.fetch.bind(window);
+  const fetch = (input, init = {}) => {
+    if (typeof input === 'string' && /^\/(api|uploads|results)\//.test(input)) {
+      const opts = Object.assign({}, init);
+      if (!opts.credentials) opts.credentials = API_BASE ? 'include' : 'same-origin';
+      return _rawFetch(apiUrl(input), opts);
+    }
+    return _rawFetch(input, init);
+  };
   const modal = $('#modal');
   const pageHash = {lookup:'tra-cuu',analysis:'nhan-dien-ai',cameras:'camera',guide:'huong-dan',admin:'admin'};
   const adminView = document.body.dataset.initialPage === 'admin';
@@ -327,7 +343,7 @@
     else if (parts[0]==='evidence' || parts[0]==='recognition_debug') {prefix='/results/';}
     else if (parts.length===1 && /\.(mp4|webm|jpg|jpeg|png|webp)$/i.test(parts[0])) {prefix='/results/';}
     if (!prefix || !relative.length) return null;
-    return prefix+relative.map(encodeURIComponent).join('/');
+    return apiUrl(prefix+relative.map(encodeURIComponent).join('/'));
   }
   function renderEvidence(record) {
     const img=$('#evidenceImage');const vid=$('#evidenceVideo');const empty=$('#evidenceEmpty');const tag=$('#evidenceTag');
@@ -930,7 +946,7 @@
           livePlaceholder.hidden=true;
           livePreview.hidden=false;
           if(!livePreview.getAttribute('src')||!livePreview.getAttribute('src').includes('/api/live-camera/stream')){
-            livePreview.src='/api/live-camera/stream?ts='+Date.now();
+            livePreview.src=apiUrl('/api/live-camera/stream?ts='+Date.now());
           }
         }else if(state==='connecting'){
           livePlaceholder.hidden=false;
@@ -1042,7 +1058,7 @@
           renderLiveUi(Object.assign({},data.status||{},{ui_state:'error',camera_id:cameraId,error_message:errMsg}),errMsg);
           return;
         }
-        if(livePreview){livePreview.src='/api/live-camera/stream?ts='+Date.now();}
+        if(livePreview){livePreview.src=apiUrl('/api/live-camera/stream?ts='+Date.now());}
         renderLiveUi(data.status||{ui_state:'active',camera_id:cameraId});
         if(liveStatusTimer)clearInterval(liveStatusTimer);
         liveStatusTimer=setInterval(refreshLiveStatus,1200);
@@ -1110,7 +1126,7 @@
           ${renderEvidenceCard('Ảnh crop biển số (Plate Crop)', v.plate_crop_path)}
         </div>
         ${v.violation_video_path||v.result_path?renderEvidenceCard('Video bằng chứng', v.violation_video_path||v.result_path, true):''}
-        <div class="action-row" style="margin-top:12px"><a class="button" href="/api/admin/violations/${encodeURIComponent(v.id)}/report.pdf" target="_blank" rel="noopener">Xuất biên bản PDF</a></div>
+        <div class="action-row" style="margin-top:12px"><a class="button" href="${apiUrl('/api/admin/violations/'+encodeURIComponent(v.id)+'/report.pdf')}" target="_blank" rel="noopener">Xuất biên bản PDF</a></div>
       `;
     } catch (error) {
       box.innerHTML=`<div class="dialog-error">${escapeHtml(error.message||'Lỗi tải chi tiết hồ sơ.')}</div>`;
@@ -1125,7 +1141,7 @@ $('#adminEvents').innerHTML=(data.violations||[]).filter(r=>!r.test_only).map(r=
  const status=r.status||'pending';
  const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
  const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
- const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified">Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected">Bác bỏ</button>';
+ const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified">Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected">Bác bỏ</button>';
  return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(status)}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
 }).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
     } catch(error) {$('#adminEvents').innerHTML=`<tr><td colspan="7">${escapeHtml(error.message||'Không tải được dữ liệu Admin.')}</td></tr>`;}

@@ -66,3 +66,7 @@ HUONG_DAN_AP_PATCH.txt
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Cloudflare Pages generated build output & Wrangler local cache
+cloudflare_pages_dist/
+.wrangler/

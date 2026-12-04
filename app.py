@@ -150,11 +150,51 @@ MAX_UPLOAD_MB = max(1, int(os.environ.get("TRAFFIC_AI_MAX_UPLOAD_MB", "100")))
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 app.secret_key = os.environ.get("TRAFFIC_AI_SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = os.environ.get("TRAFFIC_AI_COOKIE_SECURE", "0") == "1"
+_cookie_samesite = os.environ.get("TRAFFIC_AI_COOKIE_SAMESITE", "Lax").strip()
+if _cookie_samesite not in {"Lax", "Strict", "None"}:
+    _cookie_samesite = "Lax"
+app.config["SESSION_COOKIE_SAMESITE"] = _cookie_samesite
+app.config["SESSION_COOKIE_SECURE"] = (
+    os.environ.get("TRAFFIC_AI_COOKIE_SECURE", "0") == "1"
+    or _cookie_samesite == "None"
+)
 
 PUBLIC_UPLOAD_RATE_LOCK = threading.Lock()
 PUBLIC_UPLOAD_RATE_BUCKETS: dict[str, list[float]] = {}
+
+
+def _allowed_cors_origins() -> set[str]:
+    raw = os.environ.get("TRAFFIC_AI_CORS_ORIGINS", "").strip()
+    if not raw:
+        return set()
+    return {item.strip().rstrip("/") for item in raw.split(",") if item.strip()}
+
+
+@app.before_request
+def _handle_cors_preflight():
+    if request.method != "OPTIONS":
+        return None
+    origin = (request.headers.get("Origin") or "").strip().rstrip("/")
+    if not origin or origin not in _allowed_cors_origins():
+        return None
+    resp = Response(status=204)
+    resp.headers["Access-Control-Allow-Origin"] = origin
+    resp.headers["Access-Control-Allow-Credentials"] = "true"
+    resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Accept, Authorization"
+    resp.headers["Access-Control-Max-Age"] = "600"
+    resp.headers["Vary"] = "Origin"
+    return resp
+
+
+@app.after_request
+def _attach_cors_headers(response: Response) -> Response:
+    origin = (request.headers.get("Origin") or "").strip().rstrip("/")
+    if origin and origin in _allowed_cors_origins():
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Vary"] = "Origin"
+    return response
 
 JOB_STATUS: dict[str, dict[str, Any]] = {}
 JOB_STATUS_LOCK = threading.Lock()
@@ -6462,6 +6502,18 @@ def staff_login():
     if request.is_json:
         return jsonify({"error": "Sai tài khoản hoặc mật khẩu Admin."}), 401
     return redirect(url_for("index", admin_login="required", auth_error="1"))
+
+
+@app.route("/api/auth/status", methods=["GET"])
+def auth_status_api():
+    is_admin = admin_is_authenticated()
+    resp = jsonify({
+        "authenticated": is_admin,
+        "username": str(session.get("employee_code") or session.get("admin_username") or "") if is_admin else "",
+        "role": "admin" if is_admin else "guest",
+    })
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 @app.route("/api/logout")
