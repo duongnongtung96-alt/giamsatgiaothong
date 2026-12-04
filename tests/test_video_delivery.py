@@ -32,7 +32,7 @@ class VideoDeliveryTests(unittest.TestCase):
         with patch.dict(runtime.app.config, MAX_CONTENT_LENGTH=64):
             response = client.post('/api/upload', data={'source_file': (io.BytesIO(b'x' * 128), 'large.mp4')})
         self.assertEqual(response.status_code, 413)
-        self.assertIn('512', response.get_json()['error'])
+        self.assertIn('100', response.get_json()['error'])
 
     def test_uncertain_video_geometry_runs_auto_analysis_without_persisting_results(self):
         import cv2

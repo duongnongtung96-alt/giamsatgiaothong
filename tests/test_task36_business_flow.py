@@ -100,10 +100,10 @@ class Task36BusinessFlowTests(unittest.TestCase):
                 self.assertEqual(len(data["real"]), 1)
                 self.assertEqual(data["real"][0]["id"], rec["id"])
                 self.assertEqual(data["real"][0]["plate"], "12H-019.21")
-                # Public-safe fields only (internal metadata/paths/track_id redacted)
+                # Public-safe fields only (internal metadata/paths/track_id redacted or omitted)
                 self.assertEqual(data["real"][0]["metadata"], {})
-                self.assertIsNone(data["real"][0]["track_id"])
-                self.assertIsNone(data["real"][0]["source_path"])
+                self.assertIsNone(data["real"][0].get("track_id"))
+                self.assertIsNone(data["real"][0].get("source_path"))
 
         # Wrong vehicle type must return empty
         resp_moto = customer.get("/api/violations/search?plate=12H-019.21&vehicle_type=motorcycle")

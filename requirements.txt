@@ -5,3 +5,4 @@ ultralytics==8.4.208
 numpy==2.2.0
 lap>=0.5.12
 pytesseract>=0.3.10
+waitress>=3.0.0

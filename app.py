@@ -146,11 +146,15 @@ DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 LOGGER = logging.getLogger(__name__)
 
 app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "static"))
-app.config["MAX_CONTENT_LENGTH"] = 512 * 1024 * 1024
+MAX_UPLOAD_MB = max(1, int(os.environ.get("TRAFFIC_AI_MAX_UPLOAD_MB", "100")))
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 app.secret_key = os.environ.get("TRAFFIC_AI_SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.environ.get("TRAFFIC_AI_COOKIE_SECURE", "0") == "1"
+
+PUBLIC_UPLOAD_RATE_LOCK = threading.Lock()
+PUBLIC_UPLOAD_RATE_BUCKETS: dict[str, list[float]] = {}
 
 JOB_STATUS: dict[str, dict[str, Any]] = {}
 JOB_STATUS_LOCK = threading.Lock()
@@ -6405,7 +6409,7 @@ def serve_result(filename: str):
 
 @app.errorhandler(RequestEntityTooLarge)
 def upload_too_large(error: RequestEntityTooLarge):
-    return jsonify({"error": "Tệp vượt quá giới hạn tải lên 512 MiB."}), 413
+    return jsonify({"error": f"Tệp vượt quá giới hạn tải lên {MAX_UPLOAD_MB} MB."}), 413
 
 
 @app.errorhandler(404)
@@ -6472,6 +6476,35 @@ def staff_is_authenticated() -> bool:
     return admin_is_authenticated()
 
 
+def _public_upload_client_key() -> str:
+    cf_ip = (request.headers.get("CF-Connecting-IP") or "").strip()
+    if cf_ip:
+        return cf_ip[:64]
+    return str(request.remote_addr or "unknown")[:64]
+
+
+def _check_public_upload_rate_limit() -> tuple[bool, int]:
+    """Sliding-window rate limiter for unauthenticated /api/upload requests."""
+    limit = max(1, int(os.environ.get("TRAFFIC_AI_PUBLIC_UPLOAD_RATE_LIMIT", "5")))
+    window = max(1.0, float(os.environ.get("TRAFFIC_AI_PUBLIC_UPLOAD_RATE_WINDOW_SECONDS", "60")))
+    now = time.monotonic()
+    cutoff = now - window
+    client_key = _public_upload_client_key()
+    with PUBLIC_UPLOAD_RATE_LOCK:
+        bucket = [ts for ts in PUBLIC_UPLOAD_RATE_BUCKETS.get(client_key, []) if ts > cutoff]
+        if len(bucket) >= limit:
+            retry_after = max(1, int(math.ceil(bucket[0] + window - now)))
+            PUBLIC_UPLOAD_RATE_BUCKETS[client_key] = bucket
+            return False, retry_after
+        bucket.append(now)
+        PUBLIC_UPLOAD_RATE_BUCKETS[client_key] = bucket
+        if len(PUBLIC_UPLOAD_RATE_BUCKETS) > 1024:
+            stale_keys = [k for k, vals in PUBLIC_UPLOAD_RATE_BUCKETS.items() if not vals or vals[-1] <= cutoff]
+            for k in stale_keys:
+                PUBLIC_UPLOAD_RATE_BUCKETS.pop(k, None)
+    return True, 0
+
+
 @app.route("/api/upload", methods=["POST"])
 def upload_file():
     is_admin = admin_is_authenticated()
@@ -6480,6 +6513,15 @@ def upload_file():
         return jsonify({"error": "Chế độ xử lý không hợp lệ."}), 400
     if mode == "monitoring" and not is_admin:
         return jsonify({"error": "Cần xác thực cán bộ để chạy chế độ giám sát nghiệp vụ."}), 403
+    if not is_admin:
+        allowed, retry_after = _check_public_upload_rate_limit()
+        if not allowed:
+            resp = jsonify({
+                "error": f"Bạn gửi yêu cầu tải lên quá nhanh. Vui lòng thử lại sau {retry_after} giây.",
+                "retry_after_seconds": retry_after,
+            })
+            resp.headers["Retry-After"] = str(retry_after)
+            return resp, 429
     if LIVE_CAMERA_STREAM is not None:
         return jsonify({"error": "Đang giám sát camera trực tiếp; dừng nguồn camera trước khi chạy upload để không trộn ByteTrack."}), 409
     uploaded = request.files.get("source_file")
@@ -6803,19 +6845,45 @@ def cancel_upload_geometry(job_id: str):
     return jsonify({"ok": True, "status": "cancelled"})
 
 
+def _public_lookup_projection(item: dict[str, Any]) -> dict[str, Any]:
+    """Return only public-safe lookup fields, stripping internal AI/system metadata."""
+    return {
+        "id": item.get("id"),
+        "plate": item.get("plate"),
+        "vehicle_type": item.get("vehicle_type"),
+        "location": item.get("location"),
+        "violation_time": item.get("violation_time"),
+        "source_timestamp_seconds": item.get("source_timestamp_seconds"),
+        "reason": item.get("reason"),
+        "light_state": item.get("light_state"),
+        "status": item.get("status"),
+        "test_only": bool(item.get("test_only")),
+        "demo_event_code": item.get("demo_event_code"),
+        "demo_illustration_url": item.get("demo_illustration_url"),
+        "metadata": (
+            {"demo_illustration_url": item.get("demo_illustration_url")}
+            if item.get("demo_illustration_url")
+            else {}
+        ),
+        "evidence_path": None,
+        "source_path": None,
+    }
+
+
 @app.route("/api/violations/search")
 def violation_search():
     plate = request.args.get("plate", "").strip()
     vehicle_type = request.args.get("vehicle_type", "all").strip().lower()
     is_admin = admin_is_authenticated()
     if not plate:
-        violations = get_latest_violations(limit=10, include_admin_fields=is_admin)
         return jsonify({
-            "violations": violations,
-            "real": [item for item in violations if not item["test_only"]],
-            "simulated": [item for item in violations if item["test_only"]],
+            "violations": [],
+            "real": [],
+            "simulated": [],
+            "message": "Vui lòng nhập biển kiểm soát để tra cứu.",
         })
-    violations = get_violations_for_plate(plate, vehicle_type, include_admin_fields=is_admin)
+    raw_violations = get_violations_for_plate(plate, vehicle_type, include_admin_fields=is_admin)
+    violations = raw_violations if is_admin else [_public_lookup_projection(item) for item in raw_violations]
     return jsonify({
         "violations": violations,
         "real": [item for item in violations if not item["test_only"]],
@@ -6836,7 +6904,9 @@ def violations_api():
         except ValueError as exc:
             return jsonify({"error": str(exc)}), 400
         return jsonify({"ok": True, "violation": result}), 201
-    return jsonify({"violations": get_latest_violations(limit=20)})
+    if not admin_is_authenticated():
+        return jsonify({"error": "Chỉ Admin mới được truy xuất danh sách hồ sơ vi phạm."}), 403
+    return jsonify({"violations": get_latest_violations(limit=20, include_admin_fields=True)})
 
 
 @app.route("/api/camera-zones", methods=["GET", "POST"])

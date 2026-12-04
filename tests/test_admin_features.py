@@ -536,13 +536,16 @@ class AdminAndDemoTests(unittest.TestCase):
             self.assertEqual(guest_a.get(admin_job_json["result_url"]).status_code, 403)
 
             # Session job list is capped at MAX_PUBLIC_SESSION_JOBS (10).
-            for index in range(12):
-                resp = guest_b.post(
-                    "/api/upload",
-                    data={"source_file": (io.BytesIO(raw_png), f"cap_{index}.png"), "mode": "analysis"},
-                    content_type="multipart/form-data",
-                )
-                self.assertEqual(resp.status_code, 200)
+            with patch.dict(os.environ, {"TRAFFIC_AI_PUBLIC_UPLOAD_RATE_LIMIT": "50"}, clear=False):
+                for index in range(12):
+                    resp = guest_b.post(
+                        "/api/upload",
+                        data={"source_file": (io.BytesIO(raw_png), f"cap_{index}.png"), "mode": "analysis"},
+                        content_type="multipart/form-data",
+                    )
+                    self.assertEqual(resp.status_code, 200)
+            with app_module.PUBLIC_UPLOAD_RATE_LOCK:
+                app_module.PUBLIC_UPLOAD_RATE_BUCKETS.clear()
             with guest_b.session_transaction() as sess:
                 self.assertEqual(len(sess.get("public_job_ids", [])), app_module.MAX_PUBLIC_SESSION_JOBS)
 

@@ -408,17 +408,15 @@ class Task11AViolationEvidenceBackendTests(unittest.TestCase):
             r = guest.open(url, method=method, json={"status": "verified"} if method == "POST" else None)
             self.assertEqual(r.status_code, 403, f"{method} {url}")
 
-        # Public GET /api/violations exposes non-rejected records with internal paths redacted (Task 36).
-        pub_items = guest.get("/api/violations").get_json()["violations"]
-        self.assertTrue(any(item["id"] == rec_a["id"] for item in pub_items))
-        for item in pub_items:
-            if item["id"] == rec_a["id"]:
-                self.assertIsNone(item["evidence_path"])
-                self.assertIsNone(item["source_path"])
+        # Task 44: Guest GET /api/violations is strictly blocked (403); Admin is allowed.
+        self.assertEqual(guest.get("/api/violations").status_code, 403)
 
         # Admin filters: by camera_id, plate, status, time range
         admin = self.app.test_client()
         self._login_admin(admin)
+        admin_latest = admin.get("/api/violations")
+        self.assertEqual(admin_latest.status_code, 200)
+        self.assertTrue(any(item["id"] == rec_a["id"] for item in admin_latest.get_json()["violations"]))
         cam_a_list = admin.get("/api/admin/violations?camera_id=CAM-A&include_demo=0").get_json()["violations"]
         self.assertEqual([item["id"] for item in cam_a_list], [rec_a["id"]])
 
