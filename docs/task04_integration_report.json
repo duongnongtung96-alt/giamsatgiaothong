@@ -1,0 +1,1158 @@
+{
+  "task": "TASK 04 - INTEGRATION REGRESSION GATE: P0-1 + P0-2",
+  "generated_at": "2026-11-23T14:08:00+07:00",
+  "verdict": "PASS",
+  "source_diff_summary": {
+    "baseline_vs_current": {
+      "source/vehicle_zones.py": {
+        "vs": ".codex_backups/20261123_task02_p02_before/source/vehicle_zones.py",
+        "task04_delta": "+5/-1 lines"
+      },
+      "source/violation_engine.py": {
+        "vs": ".codex_backups/20261123_task02_p02_before/source/violation_engine.py",
+        "task04_delta": "+15/-6 lines"
+      },
+      "source/track_ledger.py": {
+        "vs": ".codex_backups/20261123_task03_p01_before/source/track_ledger.py",
+        "task04_delta": "unchanged in Task 04"
+      },
+      "app.py": {
+        "vs": ".codex_backups/20261123_task02_p02_before/app.py",
+        "task04_delta": "+23/-1 lines"
+      },
+      "tests/test_vehicle_tracking.py": {
+        "task04_delta": "+80/-0 lines (1 new integration test covering 3 seams)"
+      }
+    }
+  },
+  "integration_bugs_found_and_fixed": [
+    {
+      "id": "INT-1",
+      "category": "P0-1 + P0-2 integration",
+      "files": [
+        "source/vehicle_zones.py",
+        "app.py"
+      ],
+      "evidence": "Re-evaluating VehicleZoneFilter.update() after inherit_track() on the same frame appended a duplicate (frame_index, bx, by) entry into _points[tid] (e.g. [19,24,45,45]), left lane_filter_counts stale as direction_pending on cctv f=45, and failed to exclude post-inherit opposite_direction/cross_traffic tracks from eligible_entries & overlay.",
+      "fix": "Made VehicleZoneFilter._infer_direction() idempotent for same-frame updates; updated app.py post-inherit loop to reconcile lane_filter_counts and exclude non-display_eligible tracks.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "INT-2",
+      "category": "P0-2 direction_pending + ViolationEngine integration",
+      "files": [
+        "source/violation_engine.py"
+      ],
+      "evidence": "When direction_status == direction_pending (direction_allowed=False) on the exact crossing frame, crossing_consumed was prematurely set to True, permanently dropping valid red-light crossings when direction confirmed allowed_direction on the next frame (reproduced: (False, False, False)).",
+      "fix": "Deferred crossing_consumed while direction_status == direction_pending and not direction_allowed, keeping crossing_signal and crossing_timestamp frozen at the crossing moment so green-then-red can never leak retroactively while valid red crossings emit once upon direction confirmation.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "INT-3",
+      "category": "P0-1 minor live-camera consistency",
+      "files": [
+        "app.py"
+      ],
+      "evidence": "Live camera initialized VehicleTrackLedger() with default fps=30.0 while PreTrackByteTracker used frame_rate=25.0.",
+      "fix": "Aligned live camera to VehicleTrackLedger(fps=25.0).",
+      "status": "FIXED_AND_VERIFIED"
+    }
+  ],
+  "compatibility_audit": {
+    "A_roi_and_bbox": {
+      "shared_evaluator": true,
+      "center_bottom_overlap_consistent": true,
+      "edge_bbox_preserved": true,
+      "edge_grace_blocks_outside_violation": true,
+      "outside_track_handling_consistent": true,
+      "status": "PASS"
+    },
+    "B_direction": {
+      "direction_pending_preserves_real_signal": true,
+      "signal_preserved_upon_direction_confirmation": true,
+      "wrong_direction_blocks_violation": true,
+      "status": "PASS"
+    },
+    "C_reassociation": {
+      "maintains_journey_id_across_short_gaps": true,
+      "rejects_side_by_side_and_ambiguous_same_class": true,
+      "preserves_corridor_and_direction": true,
+      "no_stale_roi_or_crossing_restoration": true,
+      "no_fabricated_bbox_or_crossing": true,
+      "status": "PASS"
+    },
+    "D_violation_engine": {
+      "preserves_before_line_across_gap": true,
+      "signal_timeline_complete_and_consistent_in_gap": true,
+      "blocks_on_unknown_or_changed_signal_in_gap": true,
+      "no_duplicate_events_post_crossing": true,
+      "interpolated_metadata_honest_and_distinct": true,
+      "status": "PASS"
+    }
+  },
+  "full_regression": {
+    "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -p test_*.py -v",
+    "discovered_before_task04_fix": 177,
+    "discovered_after_task04_fix": 178,
+    "passed": 178,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 10.452,
+    "new_failures_from_task02_03_04": 0,
+    "pre_existing_failures": 0,
+    "modules": {
+      "test_admin_features": 15,
+      "test_app_basic": 4,
+      "test_camera_config": 9,
+      "test_evidence_persistence": 3,
+      "test_media_analysis_context": 26,
+      "test_phase4b_pipeline": 16,
+      "test_pipeline_components": 16,
+      "test_stop_line_geometry": 5,
+      "test_temporal_evidence": 14,
+      "test_three_model_runtime": 27,
+      "test_vehicle_tracking": 23,
+      "test_video_delivery": 11,
+      "test_violation_logic": 9
+    },
+    "unrun_scripts_note": "5 standalone CLI runner scripts under tests/integration_three_models/ (not unittest test_*.py cases) were not run by unittest discover; real 4-video E2E was executed directly in Section 5."
+  },
+  "e2e_videos": {
+    "cctv_6s_h264.mp4": {
+      "stop_line_y": 470,
+      "frames": 96,
+      "processing_fps": 6.31,
+      "diagnostic_events_count": 1,
+      "diagnostic_reassociations": 2,
+      "diagnostic_id_switch_merges": 2,
+      "gap_signal_timeline_f32_to_f45": {
+        "32": "red",
+        "33": "red",
+        "34": "red",
+        "35": "red",
+        "36": "red",
+        "37": "red",
+        "38": "red",
+        "39": "red",
+        "40": "red",
+        "41": "red",
+        "42": "red",
+        "43": "red",
+        "44": "red",
+        "45": "red"
+      },
+      "violation_events_count": 1,
+      "persisted_run1": 1,
+      "persisted_run2_dedup": 0,
+      "db_rows_count": 1,
+      "tracking_counts": {
+        "vehicle_detections_total": 20,
+        "unique_track_ids": 3,
+        "candidate_track_entities": 1,
+        "estimated_unique_vehicles": 1,
+        "unconfirmed_short_track_entities": 0,
+        "max_active_track_ids": 1,
+        "reappeared_track_ids": 3,
+        "possible_id_reuse_after_gap": 0,
+        "id_switch_merges": 2
+      },
+      "lane_filter_totals": {},
+      "detection_filter_totals": {},
+      "violation_events": [
+        {
+          "track_id": 5,
+          "vehicle_journey_id": 1,
+          "vehicle_type": "motorcycle",
+          "signal_state": "red",
+          "crossing_signal_state": "red",
+          "confidence": 0.3845975399017334,
+          "plate": "UNKNOWN",
+          "plate_confidence": 0.2678443491458893,
+          "ocr_details": {
+            "raw_ocr": "7",
+            "normalized_ocr": "UNKNOWN",
+            "ocr_confidence": null,
+            "validation_status": "unverified",
+            "agreement_count": 3,
+            "ocr_reason": "invalid_vn_plate_format",
+            "tesseract_calls": 15,
+            "early_exit": false,
+            "deskew_angle": 0.0,
+            "ocr_elapsed_ms": 2004.32
+          },
+          "best_crop_meta": {
+            "best_crop_frame_index": 24,
+            "best_crop_score": 2.2052,
+            "best_plate_score": 6.2656,
+            "evaluated_vehicle_crops": 4,
+            "detected_plate_crops": 1
+          },
+          "frame_index": 45,
+          "source_id": "task04-cctv-y470",
+          "timestamp": 2.8125,
+          "source_timestamp_seconds": 2.8125,
+          "crossing_timestamp_seconds": 2.051761996738835,
+          "confirmation_timestamp_seconds": 2.8125,
+          "crossing_frame_index": 45,
+          "confirmation_frame_index": 45,
+          "crossing_interpolated": true,
+          "crossing_gap_frames": 13,
+          "crossing_timestamp_basis": "interpolated_across_gap",
+          "x1": 488,
+          "y1": 262,
+          "x2": 528,
+          "y2": 355
+        }
+      ]
+    },
+    "giao_thong_nga_tu.mp4": {
+      "frames": 52,
+      "violation_events_count": 0,
+      "persisted_event_count": 0,
+      "tracking_counts": {
+        "vehicle_detections_total": 103,
+        "unique_track_ids": 2,
+        "candidate_track_entities": 2,
+        "estimated_unique_vehicles": 2,
+        "unconfirmed_short_track_entities": 0,
+        "max_active_track_ids": 2,
+        "reappeared_track_ids": 1,
+        "possible_id_reuse_after_gap": 0,
+        "id_switch_merges": 0
+      },
+      "lane_filter_totals": {}
+    },
+    "Download.mp4": {
+      "frames": 150,
+      "auto_decision": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "corridors": 3,
+      "multi_signal_verified": false,
+      "violation_events_count": 0,
+      "persisted_event_count": 0,
+      "tracking_counts": {
+        "vehicle_detections_total": 1520,
+        "unique_track_ids": 46,
+        "candidate_track_entities": 45,
+        "estimated_unique_vehicles": 39,
+        "unconfirmed_short_track_entities": 6,
+        "max_active_track_ids": 15,
+        "reappeared_track_ids": 33,
+        "possible_id_reuse_after_gap": 1,
+        "id_switch_merges": 2
+      },
+      "lane_filter_totals": {}
+    },
+    "test_traffic.mp4": {
+      "frames": 30,
+      "auto_decision": "NEEDS_CONFIRMATION",
+      "is_violation_ready": false,
+      "violation_events_count": 0,
+      "persisted_event_count": 0
+    }
+  },
+  "cctv_frame_table": [
+    {
+      "frame": 19,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        469,
+        482,
+        538,
+        576
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9481,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "approaching",
+      "zone_point_frames": [
+        19
+      ]
+    },
+    {
+      "frame": 20,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        468,
+        475,
+        537,
+        576
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9527,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20
+      ]
+    },
+    {
+      "frame": 21,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        467,
+        454,
+        534,
+        576
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9603,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "frame": 22,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        466,
+        439,
+        535,
+        576
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9634,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "frame": 23,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        467,
+        433,
+        535,
+        576
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9681,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "frame": 24,
+      "track_id": 1,
+      "journey_id": 1,
+      "bbox": [
+        467,
+        433,
+        535,
+        575
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.9686,
+      "roi_bottom_in": false,
+      "roi_center_in": true,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "frame": 25,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 26,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 27,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 28,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 29,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 30,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 31,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 32,
+      "track_id": 2,
+      "journey_id": 1,
+      "bbox": [
+        479,
+        341,
+        525,
+        478
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 1.0,
+      "roi_bottom_in": true,
+      "roi_center_in": true,
+      "direction_status": "allowed_direction",
+      "direction_allowed": true,
+      "lane_filter_counts": {
+        "allowed_direction": 1
+      },
+      "signal": "red",
+      "reassoc": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "crossing_event": false,
+      "engine_state": "before_line",
+      "zone_point_frames": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 33,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 34,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 35,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 36,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 37,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 38,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 39,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 40,
+      "track_id": 6,
+      "journey_id": 2,
+      "bbox": [
+        111,
+        99,
+        130,
+        131
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 0.1849,
+      "roi_bottom_in": true,
+      "roi_center_in": false,
+      "direction_status": "direction_pending",
+      "direction_allowed": false,
+      "lane_filter_counts": {
+        "direction_pending": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "after_line",
+      "zone_point_frames": [
+        40
+      ]
+    },
+    {
+      "frame": 41,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 42,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 43,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 44,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 45,
+      "track_id": 7,
+      "journey_id": 1,
+      "bbox": [
+        489,
+        262,
+        528,
+        355
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 1.0,
+      "roi_bottom_in": true,
+      "roi_center_in": true,
+      "direction_status": "allowed_direction",
+      "direction_allowed": true,
+      "lane_filter_counts": {
+        "allowed_direction": 1
+      },
+      "signal": "red",
+      "reassoc": [
+        [
+          2,
+          7,
+          1
+        ]
+      ],
+      "crossing_event": true,
+      "engine_state": "event_created",
+      "zone_point_frames": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        32,
+        45
+      ]
+    },
+    {
+      "frame": 46,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 47,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 48,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    },
+    {
+      "frame": 49,
+      "track_id": 7,
+      "journey_id": 1,
+      "bbox": [
+        490,
+        239,
+        524,
+        321
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 1.0,
+      "roi_bottom_in": true,
+      "roi_center_in": true,
+      "direction_status": "allowed_direction",
+      "direction_allowed": true,
+      "lane_filter_counts": {
+        "allowed_direction": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "after_line",
+      "zone_point_frames": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        32,
+        45,
+        49
+      ]
+    },
+    {
+      "frame": 50,
+      "track_id": 7,
+      "journey_id": 1,
+      "bbox": [
+        489,
+        234,
+        524,
+        312
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 1.0,
+      "roi_bottom_in": true,
+      "roi_center_in": true,
+      "direction_status": "allowed_direction",
+      "direction_allowed": true,
+      "lane_filter_counts": {
+        "allowed_direction": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "after_line",
+      "zone_point_frames": [
+        21,
+        22,
+        23,
+        24,
+        32,
+        45,
+        49,
+        50
+      ]
+    },
+    {
+      "frame": 51,
+      "track_id": 7,
+      "journey_id": 1,
+      "bbox": [
+        489,
+        233,
+        523,
+        313
+      ],
+      "roi_accepted": true,
+      "roi_overlap": 1.0,
+      "roi_bottom_in": true,
+      "roi_center_in": true,
+      "direction_status": "allowed_direction",
+      "direction_allowed": true,
+      "lane_filter_counts": {
+        "allowed_direction": 1
+      },
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": "after_line",
+      "zone_point_frames": [
+        22,
+        23,
+        24,
+        32,
+        45,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "frame": 52,
+      "track_id": null,
+      "journey_id": null,
+      "bbox": null,
+      "roi_accepted": null,
+      "roi_overlap": null,
+      "roi_bottom_in": null,
+      "roi_center_in": null,
+      "direction_status": null,
+      "direction_allowed": null,
+      "lane_filter_counts": {},
+      "signal": "red",
+      "reassoc": [],
+      "crossing_event": false,
+      "engine_state": null,
+      "zone_point_frames": []
+    }
+  ],
+  "summary_counts": {
+    "total_valid_violation_events": 1,
+    "total_false_positives": 0,
+    "total_mis_merges": 0,
+    "temp_db_total_rows": 1
+  },
+  "evidence_verification": {
+    "session_id": "task04-cctv-y470",
+    "persisted_run1": 1,
+    "persisted_run2_dedup": 0,
+    "db_rows_after_rerun": 1,
+    "dedup_ok": true,
+    "records": [
+      {
+        "db_id": 1,
+        "session_id": "task04-cctv-y470",
+        "track_id": 5,
+        "vehicle_journey_id": 1,
+        "vehicle_type": "motorcycle",
+        "light_state": "red",
+        "plate": "UNKNOWN",
+        "raw_ocr": "7",
+        "ocr_reason": "invalid_vn_plate_format",
+        "ocr_pass": false,
+        "plate_confidence": 0.2678443491458893,
+        "crossing_frame_index": 45,
+        "crossing_timestamp_seconds": 2.051761996738835,
+        "confirmation_frame_index": 45,
+        "crossing_interpolated": true,
+        "crossing_gap_frames": 13,
+        "crossing_timestamp_basis": "interpolated_across_gap",
+        "best_crop_frame_index": 24,
+        "best_crop_score": 2.2052,
+        "stop_line_coords": [
+          140,
+          470,
+          660,
+          470
+        ],
+        "evidence_image": {
+          "exists": true,
+          "readable": true,
+          "bytes": 143423,
+          "shape": [
+            576,
+            768,
+            3
+          ],
+          "path": "C:\\Users\\ADMIN\\.gemini\\antigravity\\brain\\73468518-fbe5-4614-b5d8-74798194bb7c\\scratch\\task04_integration\\outputs\\evidence\\task04-cctv-y470\\track_5_frame_45.jpg"
+        },
+        "vehicle_crop_image": {
+          "exists": true,
+          "readable": true,
+          "bytes": 5358,
+          "shape": [
+            142,
+            68,
+            3
+          ],
+          "path": "C:\\Users\\ADMIN\\.gemini\\antigravity\\brain\\73468518-fbe5-4614-b5d8-74798194bb7c\\scratch\\task04_integration\\outputs\\evidence\\task04-cctv-y470\\track_5_frame_45_vehicle.jpg"
+        },
+        "plate_crop_image": {
+          "exists": true,
+          "readable": true,
+          "bytes": 717,
+          "shape": [
+            9,
+            10,
+            3
+          ],
+          "path": "C:\\Users\\ADMIN\\.gemini\\antigravity\\brain\\73468518-fbe5-4614-b5d8-74798194bb7c\\scratch\\task04_integration\\outputs\\evidence\\task04-cctv-y470\\track_5_frame_45_plate.jpg"
+        }
+      }
+    ]
+  },
+  "known_limitations_and_unverified": [
+    "OCR on cctv_6s_h264.mp4 is NOT PASS: plate crop is 10x9 px at 768x576; Tesseract returned raw_ocr=7 and was honestly rejected to plate=UNKNOWN (invalid_vn_plate_format).",
+    "cctv_6s_h264.mp4 crossing timestamp (2.0518s) is transparently interpolated across a 13-frame tree-shadow detection gap (crossing_interpolated=true, crossing_timestamp_basis=interpolated_across_gap).",
+    "Download.mp4 multi-corridor to multi-signal mapping remains NOT VERIFIED (kept in NEEDS_CONFIRMATION; verified 0 false positives).",
+    "OpenH264 DLL (openh264-2.5.0-win64.dll) is absent on host, so OpenCV VideoWriter automatically falls back from avc1 to mp4v."
+  ],
+  "backup_dir": ".codex_backups/20261123_task04_integration_before",
+  "hashes": {
+    "targets_before": {
+      "source/vehicle_zones.py": "8B3C01CAC256185087C9160EFA9614A0FC6B6E802B18A437BB123D3F86D6A576",
+      "source/violation_engine.py": "6AA76AFDCA44B7C9938BF510AB716A6D8EDF016FC089ADDACBA04DE92DE1D3C3",
+      "app.py": "163AD0BAC10E9C21A2F89CB43CC375966CFD7F63126928F436DC4BE9B66FB585",
+      "tests/test_vehicle_tracking.py": "77A42B77184DDAA8AA0DD23012BC1BA5C5289F3F24BED03D050927371047836F"
+    },
+    "targets_after": {
+      "source/vehicle_zones.py": "AE57F0BA1D95D238C488FB561FB80DC037C7D39772793AA30CB511C84BDCC43A",
+      "source/violation_engine.py": "A3341FBA046DB034B74C61E583C17BBB3582D19E2C478933479AF12AB7B8327D",
+      "app.py": "9ABBE15570B8E64D20BED091B697CF3AF0E16B08E5B99AB56ABBFB6EF434BB45",
+      "tests/test_vehicle_tracking.py": "0EADF0E6531855EA2F4540FA1E18CADCD1103C07BD067CA29B4FA4626C48F555"
+    },
+    "backup_hashes": {
+      "source/vehicle_zones.py": "8B3C01CAC256185087C9160EFA9614A0FC6B6E802B18A437BB123D3F86D6A576",
+      "source/violation_engine.py": "6AA76AFDCA44B7C9938BF510AB716A6D8EDF016FC089ADDACBA04DE92DE1D3C3",
+      "app.py": "163AD0BAC10E9C21A2F89CB43CC375966CFD7F63126928F436DC4BE9B66FB585",
+      "tests/test_vehicle_tracking.py": "77A42B77184DDAA8AA0DD23012BC1BA5C5289F3F24BED03D050927371047836F"
+    },
+    "protected_before": {
+      "data/traffic_evidence.db": "FF6956BB55D5ED62B9E0C586E0020D0FE0792F66C13ABE989D7AF780D607CEF7",
+      "models/yoloA/best.pt": "576CABAF4DCC3DB58B2A675999BCE6552C31D5B14FE2ECC407186B03639E9CC7",
+      "models/yoloB/best.pt": "E1A3490112B73544AAAD8D0960C1C7D46185338B0A1FCAEED24D6CAA3A44C2F0",
+      "models/yoloC/best.pt": "41652FC8A0C83E675DF6F29F60E3F63746FB841C0BBA65F72BFCFD6045E9077D",
+      "models/yoloD/best.pt": "68575DF006A5D0A60693BD22418727D80735664545ECAFCFBA955F24E95AA066",
+      "source/track_ledger.py": "75DBEA1AFD9105B8EAF3F84677F1BE5F3908441D3CC262153D4B7ECF8367D35B"
+    },
+    "protected_after": {
+      "data/traffic_evidence.db": "FF6956BB55D5ED62B9E0C586E0020D0FE0792F66C13ABE989D7AF780D607CEF7",
+      "models/yoloA/best.pt": "576CABAF4DCC3DB58B2A675999BCE6552C31D5B14FE2ECC407186B03639E9CC7",
+      "models/yoloB/best.pt": "E1A3490112B73544AAAD8D0960C1C7D46185338B0A1FCAEED24D6CAA3A44C2F0",
+      "models/yoloC/best.pt": "41652FC8A0C83E675DF6F29F60E3F63746FB841C0BBA65F72BFCFD6045E9077D",
+      "models/yoloD/best.pt": "68575DF006A5D0A60693BD22418727D80735664545ECAFCFBA955F24E95AA066",
+      "source/track_ledger.py": "75DBEA1AFD9105B8EAF3F84677F1BE5F3908441D3CC262153D4B7ECF8367D35B"
+    },
+    "protected_unchanged": true
+  }
+}

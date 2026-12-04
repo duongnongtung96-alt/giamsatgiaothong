@@ -1,0 +1,18 @@
+{
+  "camera_id": "CAM-01",
+  "reference_width": 3840,
+  "reference_height": 2160,
+  "signal_roi": [2000, 700, 2380, 950],
+  "stop_line": {
+    "enabled": false,
+    "stop_line_ratio": 0.74,
+    "x1": 140,
+    "x2": 3200,
+    "direction": "down",
+    "hysteresis_px": 8
+  },
+  "ground_truth": {
+    "red_light_violation_verified": false,
+    "end_to_end_video_status": "NOT_RUN"
+  }
+}

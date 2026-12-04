@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hệ thống giám sát và tra cứu vi phạm giao thông đèn đỏ</title>
+  <!-- UI reference only. Use the existing Flask backend, API routes and real evidence data when integrating. -->
+<style>
+  [hidden]{display:none!important}
+  :root{--navy:#142b50;--navy-deep:#101a2f;--wine:#9c242c;--gold:#cb982f;--gold-light:#e4bd67;--ink:#182639;--muted:#627188;--border:#dce4ee;--background:#f8fafc;--cream:#fff5da}
+  *{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink);font:13px/1.55 Arial,"Helvetica Neue",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+  .site{min-height:100vh;display:flex;flex-direction:column}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+  /* Header đơn sắc, không có họa tiết trống đồng hoặc ảnh nền. */
+  .hero{position:relative;overflow:hidden;border-top:2px solid #c69a43;border-bottom:2px solid #c69a43;background:#fff3d5}
+  .hero-inner{min-height:156px;display:grid;place-items:center;padding:22px 20px;text-align:center}
+  .hero-eyebrow{font-family:Arial,"Helvetica Neue",sans-serif;font-size:11.5px;line-height:1.45;text-transform:uppercase;font-weight:600;color:#744e1b;letter-spacing:.045em}
+  .hero h1{font-family:Arial,"Helvetica Neue",sans-serif;font-size:clamp(21px,2.15vw,27px);line-height:1.35;max-width:1080px;margin:8px auto;color:#8f2027;font-weight:700;letter-spacing:0;text-transform:uppercase}
+  .hero-sub{font-family:Arial,"Helvetica Neue",sans-serif;font-size:12px;line-height:1.5;color:#66552b;font-weight:400;letter-spacing:0;margin-top:5px}
+  nav{background:var(--navy);border-bottom:3px solid var(--gold)}.nav-tabs{display:flex;align-items:stretch;gap:1px;overflow-x:auto;scrollbar-width:thin}.nav-tabs button,.nav-tabs a.nav-link{border:0;background:transparent;color:#fff;padding:14px 21px;font-size:12px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;display:inline-flex;align-items:center}.nav-tabs button:hover,.nav-tabs a.nav-link:hover{background:#203e6d}.nav-tabs button.active{background:var(--wine);border-bottom-color:var(--gold-light)}.nav-spacer{flex:1 1 auto}.nav-tabs a.nav-link.nav-admin{color:var(--gold-light)}
+  main{flex:1;padding:27px 0 36px}.page{display:none}.page.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:18px;padding:19px 21px}.heading{font-size:16px;color:var(--navy);font-weight:750;margin:0 0 17px;display:flex;gap:9px;align-items:center}.heading .symbol{color:var(--wine);font-size:20px}.field-grid{display:grid;grid-template-columns:1fr 2fr;gap:14px}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;height:38px;border:1px solid #c7d3e0;border-radius:4px;padding:7px 11px;color:#24354c;background:#fafcff}.action-row{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}.button{border:1px solid transparent;background:var(--navy);border-radius:4px;color:#fff;display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:9px 15px;min-height:36px;font-size:12px;font-weight:700;text-decoration:none}.button:hover{filter:brightness(.9)}.button.red{background:var(--wine)}.button.green{background:#14734e}.button.outline{background:white;border-color:#c8d2df;color:#2e4666}.button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
+  .section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:0 1px 12px;margin:19px 0 14px;border-bottom:1px solid #dbe3ee;font-size:14px;color:var(--navy);font-weight:750}.section-title small{font-size:11px;color:#718095;font-weight:400}
+  .record{padding:17px 18px}.evidence-photo{width:100%;aspect-ratio:2.15;position:relative;background:linear-gradient(145deg,#162a3c,#52636d);border:1px solid #d7e0e9;border-radius:4px;overflow:hidden}.evidence-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}.evidence-photo .tag{position:absolute;top:10px;left:10px;background:#a42a32;color:#fff;font-size:11px;padding:5px 8px;font-weight:700}.evidence-photo .unavailable{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#cdd5de}.evidence-photo:has(img:not([src])) .unavailable{display:flex}
+  .plate-row{margin-top:9px;padding:10px 12px;border:1px solid #9fb0c6;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:10px}.plate-row span{color:#536c8b;font-size:12px}.plate-row b{letter-spacing:.03em;color:#07182c;font-size:15px}
+  .record-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px 0 13px;padding-bottom:10px;border-bottom:1px solid #e9edf2}.pill{border:1px solid #c5d7f6;background:#edf4ff;color:#2b4785;padding:4px 8px;border-radius:3px;font-size:11px;font-weight:650}.pill.warn{background:#fff5e7;border-color:#e8d2a7;color:#8b5c22}.pill.done{background:#eef8f2;border-color:#b9ddc7;color:#24704c}
+  .offense{font-weight:750;color:#b12730;margin:0 0 15px;font-size:13px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:12px}.detail-grid strong{color:#26354b}.record-bottom{margin-top:18px;border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.record-bottom .fine{font-size:12px;color:#536780}.fine b{color:var(--wine);font-size:14px}.no-record{text-align:center;padding:37px 20px}.no-record h3{color:#23754e;margin:0 0 8px;font-size:16px}.no-record p{color:#6b788a;margin:0}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.media-card{border:1px solid #dce4ed;border-radius:4px;padding:9px;background:#fff}.media-card strong{display:block;margin:0 0 9px;font-size:12px}.screen{background:#192436;aspect-ratio:16/9;display:grid;place-items:center;color:#c8d2de;text-align:center;overflow:hidden;border-radius:3px}.screen video,.screen img{width:100%;height:100%;object-fit:contain}.upload-controls{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:15px}.upload-controls input{max-width:100%;font-size:12px}.help-copy{color:#617088;font-size:12px;margin:0 0 15px}.camera-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.camera-card{border:1px solid #dce3eb;border-radius:4px;overflow:hidden}.camera-art{background:#e4e9ef;aspect-ratio:16/10;display:grid;place-items:center;font-size:31px;color:#8493a4}.camera-content{padding:12px}.camera-content h3{font-size:13px;margin:0 0 6px}.camera-content p{margin:0 0 11px;font-size:12px;color:#6a7b8d}.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide-step{border:1px solid #dce3eb;padding:16px;border-radius:5px}.guide-step h3{margin:0 0 7px;color:var(--navy);font-size:13px}.guide-step p{margin:0;color:#6a788b;font-size:12px}
+  footer{background:var(--navy-deep);padding:19px 0;color:#eff3f9}footer .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer-title{font-size:12px;font-weight:800;text-transform:uppercase}.copyright{font-size:11px;color:#a0aac0;margin-top:4px}.contacts{display:flex;gap:16px;flex-wrap:wrap;color:#b6c1d2;margin-top:7px;font-size:11.5px}.contacts a{color:#d8dfeb;text-decoration:none}.contacts a:hover{text-decoration:underline}.officer-entry{border:0;background:none;color:#b8c7dc;display:flex;gap:7px;align-items:center;font-size:11.5px;text-decoration:underline;padding:6px 0}.officer-entry:hover{color:#fff}.lock{display:block;width:14px;height:14px;flex:none}
+  .modal-overlay{display:none;position:fixed;inset:0;background:#0b1627a6;align-items:center;justify-content:center;padding:16px;z-index:100}.modal-overlay.open{display:flex}.dialog{width:min(440px,100%);background:white;border:1px solid #dce2eb;border-radius:5px;box-shadow:0 20px 50px #0003;padding:21px 23px}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e4e9f0;padding-bottom:13px;margin-bottom:17px}.dialog h2{font-size:16px;color:var(--navy);margin:0}.dialog-head button{border:0;background:none;font-size:25px;color:#8592a6}.dialog p{margin:0 0 14px;color:#526278}.dialog input{width:100%;height:39px;padding:7px 10px;border:1px solid #c9d4e0;border-radius:4px;margin-bottom:13px}.dialog label{display:block;font-weight:650;font-size:12px;margin-bottom:6px}.dialog-error{color:#ad2c33;font-size:11px;margin-top:5px}
+  @media(max-width:700px){.hero-inner{min-height:145px;padding:20px 10px}.hero h1{font-size:19px;line-height:1.4}.container{width:min(100% - 24px,1120px)}.nav-tabs button{padding:12px 10px;font-size:11px}main{padding:16px 0 25px}.card{padding:15px}.field-grid,.media-grid,.camera-grid,.guide-grid,.detail-grid{grid-template-columns:1fr}.record{padding:12px}.evidence-photo{aspect-ratio:16/10}.footer-grid{align-items:flex-start!important;flex-direction:column}.section-title{align-items:flex-start;flex-direction:column;gap:4px}}
+
+  /* Flask integration: keeps the approved reference design intact. */
+  .status-text{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
+  .status-text.error{color:#a82430}.status-text.success{color:#14734e}
+  .progress-track{height:10px;border:1px solid var(--border);background:#eaf0f7;border-radius:5px;overflow:hidden;margin-top:11px}
+  .progress-fill{width:0%;height:100%;background:var(--navy);transition:width .25s}
+  .upload-controls .field{flex:1;min-width:210px}.upload-controls .button{align-self:end}
+  .screen video,.screen img{display:block;width:100%;height:100%;max-height:480px;object-fit:contain;background:#192436}
+  .screen{position:relative}.fullscreen-media-button{position:absolute;right:8px;bottom:8px;z-index:4;border:1px solid #ffffff55;background:#0b1627cc;color:#fff;border-radius:4px;padding:5px 8px;font-size:11px;cursor:pointer}.screen:fullscreen{display:flex;align-items:center;justify-content:center;background:#000}.screen:fullscreen video,.screen:fullscreen img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain}
+  .evidence-photo video{width:100%;height:100%;object-fit:contain;background:#192436}
+  .evidence-photo .unavailable{display:flex}
+  .evidence-photo:has(img:not([src])) .unavailable{display:flex}
+  .evidence-photo .tag.hidden{display:none!important}
+  .mini-note{font-size:11px;color:#64748b;margin-top:10px}
+  .alert-info{border-left:3px solid var(--gold);background:#fff9ec;padding:10px 12px;font-size:12px;color:#725628;margin:8px 0 12px}
+  .violation-alert{margin-top:12px;padding:14px 16px;background:#ffe5e5;color:#8f1420;border-left:5px solid #c62828;border-radius:4px;font-weight:700}
+  .camera-art{font-size:24px}.detail-grid .value{color:#1c2b43}
+  .dialog-error{white-space:pre-wrap}
+  .button:disabled{cursor:not-allowed;opacity:.56}
+  .page{min-height:290px}
+
+  .evidence-photo [hidden], .action-row[hidden] {display:none!important}
+  .roi-card{margin-top:15px;border:1px solid var(--border);border-radius:5px;padding:12px;background:#fff}
+  .roi-toolbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.roi-toolbar .field{min-width:170px;flex:1}.roi-canvas-wrap{margin-top:10px;background:#192436;border-radius:4px;overflow:auto;display:none}.roi-canvas-wrap.active{display:block}.roi-canvas{display:block;max-width:100%;height:auto;cursor:crosshair}
+  .ocr-result{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:#fff9ec;color:#725628;font-size:12px;min-height:18px}
+  .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.admin-stat{border:1px solid var(--border);border-radius:5px;background:#fff;padding:13px}.admin-stat small{display:block;color:var(--muted);font-size:11px}.admin-stat b{display:block;color:var(--navy);font-size:22px;margin-top:4px}.admin-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:5px}.admin-table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}.admin-table th,.admin-table td{padding:9px;border-bottom:1px solid #e8edf3;text-align:left;vertical-align:top}.admin-table th{background:#f3f6fa;color:var(--navy)}.admin-table a{color:var(--wine);font-weight:700}.admin-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-actions .button{min-height:28px;padding:5px 8px;font-size:10px}.admin-session{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .evidence-thumb{width:84px;height:52px;object-fit:cover;border-radius:3px;border:1px solid #cfd9e6;display:block;background:#192436;cursor:pointer}
+  .dialog.wide{width:min(920px,100%);max-height:90vh;overflow-y:auto}
+  .evidence-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+  .evidence-card{border:1px solid #dce4ee;border-radius:4px;padding:8px;background:#fafcff}
+  .evidence-card h4{margin:0 0 6px;font-size:12px;color:var(--navy)}
+  .evidence-card img,.evidence-card video{width:100%;max-height:240px;object-fit:contain;background:#192436;border-radius:3px;display:block}
+  .evidence-card .empty-ev{padding:26px 8px;text-align:center;color:var(--muted);font-size:11px;background:#f1f5f9;border-radius:3px}
+  .violation-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:10px 12px;margin-bottom:12px}
+  .live-status-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:5px;background:#f8fafc}
+  .live-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569}
+  .live-badge.connecting{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+  .live-badge.active{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+  .live-badge.error{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+  .live-preview-screen{width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;min-height:300px;max-height:540px}
+  .live-preview-screen img{display:block;width:100%;height:100%;max-height:540px;object-fit:contain;margin:0 auto}
+  .live-placeholder{padding:24px;color:#cbd5e1;font-size:13px;line-height:1.5;max-width:520px;margin:0 auto}
+  .alert-error{border-left:3px solid #c62828;background:#fef2f2;padding:10px 12px;font-size:12px;color:#991b1b;margin:8px 0 12px}
+  @media(max-width:700px){.evidence-gallery,.violation-meta-grid,.admin-grid{grid-template-columns:1fr}.live-preview-screen{min-height:220px}}
+  </style>
+</head>
+<body data-initial-page="{{ 'admin' if admin_view else 'lookup' }}" data-admin-login="{{ '1' if open_admin_login else '0' }}" data-auth-error="{{ '1' if auth_error else '0' }}">
+<div class="site">
+  <header class="hero">
+    <div class="container hero-inner">
+      <div><div class="hero-eyebrow">Thông tin giao thông</div>
+        <h1>HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</h1>
+        <div class="hero-sub">Tra cứu thông tin vi phạm và theo dõi tình hình giao thông</div>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Điều hướng chính"><div class="container nav-tabs">
+    <button type="button"{% if not admin_view %} class="active" aria-current="page"{% endif %} data-page="lookup">Tra cứu vi phạm</button>
+    <button type="button" data-page="analysis">Nhận diện AI</button>
+    {% if admin_view %}
+    <button type="button" data-page="cameras">Camera giao thông</button>
+    <button type="button" class="active" aria-current="page" data-page="admin">Hồ sơ vi phạm</button>
+    {% else %}
+    <button type="button" data-page="cameras">Camera công cộng</button>
+    {% endif %}
+    <button type="button" data-page="guide">Hướng dẫn</button>
+    {% if staff_authenticated %}
+    <span class="nav-spacer" aria-hidden="true"></span>
+    {% if admin_view %}
+    <a class="nav-link" id="publicHomeLink" href="{{ url_for('index') }}">Trang công khai</a>
+    {% else %}
+    <a class="nav-link nav-admin" id="adminDashboardLink" href="{{ url_for('admin_dashboard') }}">Hồ sơ vi phạm ({{ employee_code }})</a>
+    {% endif %}
+    <a class="nav-link" id="navLogoutLink" href="{{ url_for('staff_logout') }}">Đăng xuất</a>
+    {% endif %}
+  </div></nav>
+  <main class="container">
+    <section class="page{% if not admin_view %} active{% endif %}" id="lookup">
+      <div class="card"><h2 class="heading"><span class="symbol">⌕</span>Tra cứu phương tiện vi phạm giao thông qua biển kiểm soát</h2>
+      <form id="searchForm"><div class="field-grid">
+        <div class="field"><label for="vehicleType">Loại phương tiện:</label><select id="vehicleType"><option value="all">Tất cả loại xe (ô tô và xe máy)</option><option value="car">Ô tô</option><option value="motorcycle">Xe máy</option></select></div>
+        <div class="field"><label for="plateInput">Biển số xe cần kiểm tra:</label><input id="plateInput" value="" autocomplete="off" placeholder="Nhập biển kiểm soát" required></div>
+      </div><div class="action-row"><button class="button" type="submit">⌕ &nbsp; Tra cứu ngay</button></div></form></div>
+      <div class="section-title"><span>Bằng chứng và kết quả ghi nhận</span><small>Thông tin phương tiện</small></div>
+      <article class="card record hidden" id="record">
+        <div id="demoNotice" class="alert-info" hidden>HỒ SƠ MÔ PHỎNG — KHÔNG PHẢI HỒ SƠ XỬ PHẠT THỰC TẾ</div>
+        <div class="evidence-photo">
+          <img id="evidenceImage" alt="Ảnh chứng cứ ghi nhận từ hệ thống" hidden>
+          <video id="evidenceVideo" controls playsinline preload="metadata" hidden></video>
+          <div class="unavailable" id="evidenceEmpty">Chưa có tệp chứng cứ được liên kết</div>
+          <span class="tag hidden" id="evidenceTag">Hình ảnh camera ghi nhận</span>
+        </div>
+        <div class="plate-row"><span>Biển số nhận diện:</span><b id="plateValue">—</b></div>
+        <div class="record-meta"><span class="pill" id="recordId">Mã bản ghi: —</span><span class="pill warn" id="recordStatus">Trạng thái: —</span></div>
+        <p class="offense">⚠ Hành vi ghi nhận: Không chấp hành tín hiệu đèn đỏ</p>
+        <div class="detail-grid"><div><strong>Thời gian ghi nhận:</strong> <span id="recordTime">—</span></div><div><strong>Địa điểm ghi nhận:</strong> <span id="recordPlace">—</span></div><div><strong>Loại phương tiện:</strong> <span id="recordVehicle">—</span></div><div><strong>Tình trạng xử lý:</strong> <span id="processStatus">—</span></div></div>
+        <div class="record-bottom"><div class="fine" id="fineContainer">Tình trạng pháp lý: <b id="fineValue">Cần kiểm tra hồ sơ</b></div><div class="action-row" style="margin:0"><button type="button" class="button outline" id="feedbackButton">Gửi phản hồi / Kháng nghị</button><button type="button" class="button green" id="payButton" disabled title="Chỉ áp dụng với hồ sơ có quyết định xử phạt hợp lệ">Nộp phạt trực tuyến</button></div></div>
+      </article>
+      <div class="card no-record" id="noRecord"><h3 id="emptyHeading">Tra cứu theo biển kiểm soát</h3><p id="notFoundText">Nhập biển số và chọn Tra cứu ngay để kiểm tra dữ liệu hệ thống.</p></div>
+    </section>
+    <section class="page" id="analysis"><div class="card"><h2 class="heading">Nhận diện giao thông từ hình ảnh và video</h2><p class="help-copy">{% if admin_view %}Khu vực Admin cho phép phân tích ảnh và video bằng AI (chế độ phân tích, không tự động lưu thành hồ sơ vi phạm chính thức); hồ sơ chính thức chỉ được ghi từ camera giao thông trực tiếp.{% else %}Tải lên ảnh hoặc video để AI tự động phân tích phương tiện, trạng thái đèn và biển số (chế độ phân tích công khai, không ghi hồ sơ xử phạt chính thức).{% endif %}</p>
+      <div class="media-grid"><div class="media-card"><strong>Hình ảnh / video đầu vào</strong><div class="screen" id="inputScreen">Chưa chọn tệp đầu vào</div></div><div class="media-card"><strong>Hình ảnh / video sau nhận diện</strong><div class="screen" id="outputScreen">Chưa có kết quả</div></div></div>
+      <form id="uploadForm" enctype="multipart/form-data">
+        <div class="upload-controls"><div class="field"><label for="mediaFile">Chọn ảnh hoặc video:</label><input id="mediaFile" name="source_file" type="file" accept=".jpg,.jpe,.jpeg,.png,.webp,.bmp,.mp4,.avi,.mov,.mkv,.webm,image/*,video/*" required></div>{% if admin_view %}<input type="hidden" id="processingMode" name="mode" value="analysis"><label class="mini-note" style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;white-space:nowrap"><input type="checkbox" id="showAiOverlay" name="show_debug_overlay" value="1"> Hiển thị kết quả phân tích AI</label>{% else %}<input type="hidden" name="mode" value="analysis">{% endif %}<button class="button" type="submit" id="processButton" disabled>Xử lý</button></div>
+        <input type="hidden" name="conf_a" value="0.35"><input type="hidden" name="conf_b" value="0.25">
+        <input type="hidden" name="imgsz_a" value="640"><input type="hidden" name="imgsz_b" value="640">
+      </form>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ xử lý" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="status-text" id="uploadStatus" role="status" aria-live="polite">Chưa có tệp được xử lý.</div>
+      <div class="card" id="uploadGeometryReview" hidden style="margin-top:14px;border:1px solid #d7e2ea;background:#f9fcff">
+        <h3 class="heading" style="margin-top:0">Xác nhận hình học giám sát (Geometry Review)</h3>
+        <div class="mini-note" id="geomReviewMeta" style="margin-bottom:8px"></div>
+        <div class="roi-toolbar" style="margin-bottom:8px;flex-wrap:wrap;gap:8px">
+          <label for="geomDirectionSelect">Hướng lưu thông:</label>
+          <select id="geomDirectionSelect"><option value="up">Đi lên (up)</option><option value="down">Đi xuống (down)</option><option value="left">Sang trái (left)</option><option value="right">Sang phải (right)</option></select>
+          <label for="geomToolSelect">Thao tác trên khung hình:</label>
+          <select id="geomToolSelect"><option value="stop_line">Chỉnh 2 đầu mút Vạch dừng</option><option value="signal_roi">Kéo hộp Đèn tín hiệu</option></select>
+          <button type="button" class="button" id="confirmUploadGeometryBtn">Xác nhận hình học &amp; Chạy lại từ đầu</button>
+        </div>
+        <div class="roi-canvas-wrap" style="max-width:100%"><canvas class="roi-canvas" id="geometryReviewCanvas" width="960" height="540"></canvas></div>
+        <div class="mini-note" id="geomReviewStatus" style="margin-top:6px">Kéo 2 đầu mút vạch dừng màu cam (Đề xuất vạch dừng) hoặc chọn hộp đèn, sau đó nhấn Xác nhận để chạy lại video từ frame đầu.</div>
+      </div>
+      <h3 class="heading" id="resultSectionTitle" style="margin-top:16px">Kết quả nhận diện giao thông</h3>
+      <div class="ocr-result" id="ocrResult">Chưa có dữ liệu vi phạm vượt đèn đỏ.</div>
+      <div class="mini-note" id="analysisSummary"></div><div class="violation-alert" id="analysisViolationAlert" role="alert" hidden></div>
+      <div class="action-row" id="downloadRow" hidden><a class="button outline" id="downloadResult" download>Tải kết quả</a></div>
+      <button class="button outline" type="button" id="retryStatusButton" hidden>Kiểm tra lại tác vụ</button>
+
+    </div></section>
+    <section class="page" id="cameras"><div class="card">
+      {% if admin_view %}
+      <h2 class="heading">Camera giao thông</h2>
+      <div class="roi-toolbar">
+        <div class="field"><label for="liveCameraId">Tên / Mã camera</label><input id="liveCameraId" value="CAM-01" maxlength="64"></div>
+        <div class="field"><label for="liveSource">Loại nguồn</label><select id="liveSource"><option value="webcam">Camera laptop / Webcam USB</option><option value="rtsp">IP Camera RTSP</option></select></div>
+        <div class="field" id="liveDeviceField"><label for="liveDeviceIndex">Thiết bị webcam</label><select id="liveDeviceIndex"><option value="0">Đang quét thiết bị camera…</option></select></div>
+        <div class="field" id="liveRtspField" hidden><label for="liveRtspUrl">Địa chỉ RTSP</label><input id="liveRtspUrl" type="url" placeholder="rtsp://..."></div>
+        <button class="button outline" type="button" id="refreshLiveDevices">Quét thiết bị</button>
+        <button class="button green" type="button" id="liveStart">Bắt đầu camera</button>
+        <button class="button red" type="button" id="liveStop" disabled>Dừng camera</button>
+      </div>
+      <div class="live-status-bar">
+        <div><strong id="liveActiveInfo">Camera: CAM-01 · Thiết bị: Chưa chọn</strong></div>
+        <span class="live-badge" id="liveStateBadge">Chưa kết nối</span>
+      </div>
+      <div id="liveMetrics" class="alert-info">Chưa kết nối camera. Chọn thiết bị webcam và nhấn Bắt đầu camera.</div>
+      <div id="liveCalibrationWarning" class="alert-info" hidden></div>
+      <div class="media-card">
+        <strong>Khung hình camera trực tiếp (Trái: Khung gốc · Phải: Nhận diện AI)</strong>
+        <div class="screen live-preview-screen">
+          <div class="live-placeholder" id="livePlaceholder">Chưa có luồng hình ảnh. Chọn thiết bị camera ở trên và nhấn <strong>Bắt đầu camera</strong> để hiển thị trực tiếp.</div>
+          <img id="livePreview" alt="Luồng webcam và kết quả AI" hidden>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3 class="heading">Cấu hình camera và vùng giám sát</h3><p class="help-copy">Cấu hình được lưu riêng theo từng camera/approach (Road ROI, Lane ROI, Stop-line, Signal ROI, Vector hướng xe) sử dụng khung hình mới nhất từ camera làm ảnh tham chiếu.</p>
+        <div class="roi-toolbar"><div class="field"><label for="adminCameraId">Camera/source</label><input id="adminCameraId" value="CAM-01" maxlength="64"></div><div class="field"><label for="roiMode">Vùng cần hiệu chỉnh</label><select id="roiMode"><option value="stop_line">Vạch dừng (Stop-line)</option><option value="signal_roi">Vùng đèn tín hiệu (Signal ROI)</option><option value="vehicle_detection_roi">Vùng mặt đường (Road ROI)</option><option value="lane_roi">Đa giác làn (Lane ROI)</option><option value="direction_vector">Vector hướng lưu thông</option></select></div><div class="field"><label>Hướng xe từ vector</label><input type="hidden" id="allowedDirection"><span id="allowedDirectionLabel">Chưa hiệu chỉnh</span></div><button class="button outline" type="button" id="finishLaneButton">Hoàn tất đa giác</button><button class="button outline" type="button" id="undoRoiButton">Hoàn tác điểm</button><button class="button outline" type="button" id="loadZoneButton">Tải cấu hình</button><button class="button" type="button" id="saveZoneButton">Xem trước và lưu</button></div>
+        <p class="muted">Sự kiện vi phạm chỉ được xét khi đã cấu hình đủ ROI làn, vạch dừng, ROI đèn và vector hướng xe cho đúng camera.</p>
+        <div class="roi-toolbar"><button class="button outline" type="button" id="captureFrameButton">Lấy ảnh mới nhất từ camera</button><span class="mini-note" id="roiSourceStatus">Bật camera trực tiếp hoặc chọn video để nạp khung hình mới nhất.</span></div><p class="muted">Trên khung hình: kéo để vẽ Road ROI, Signal ROI, Stop-line và Vector hướng xe; bấm các đỉnh để tạo đa giác Lane ROI rồi chọn Hoàn tất.</p>
+        <div class="roi-canvas-wrap" id="roiCanvasWrap"><canvas class="roi-canvas" id="roiCanvas" width="960" height="540"></canvas></div><div class="mini-note" id="roiStatus">Chưa nạp khung hình tham chiếu để kẻ vùng.</div>
+      </div>
+      {% else %}
+      <h2 class="heading">Camera công cộng</h2>
+      <div class="card no-record" id="publicCameraEmpty">
+        <h3>Chưa có dữ liệu camera công cộng</h3>
+        <p>Hiện chưa có nguồn camera công cộng thực tế nào được kết nối. Khu vực này chỉ hiển thị ở chế độ xem công khai (chỉ đọc) khi có nguồn camera hợp lệ.</p>
+      </div>
+      {% if staff_authenticated %}<div class="mini-note">Bạn đang đăng nhập tài khoản Admin ({{ employee_code }}). Chuyển sang <a href="{{ url_for('admin_dashboard') }}#camera">Camera giao thông</a> để cấu hình và giám sát camera trực tiếp.</div>{% endif %}
+      {% endif %}
+    </div></section>
+    <section class="page" id="guide"><div class="card"><h2 class="heading">Hướng dẫn sử dụng</h2><div class="guide-grid">
+      <div class="guide-step"><h3>Tra cứu vi phạm</h3><p>Nhập biển kiểm soát và loại phương tiện, sau đó nhấn Tra cứu ngay.</p></div>
+      <div class="guide-step"><h3>Kiểm tra kết quả</h3><p>Xem thời gian, địa điểm, tình trạng hồ sơ và chứng cứ tương ứng.</p></div>
+      <div class="guide-step"><h3>Theo dõi giao thông</h3><p>Mục camera sẽ khả dụng khi được cấu hình nguồn hợp lệ và kết nối với backend.</p></div>
+    </div></div></section>
+    {% if admin_view %}
+    <section class="page active" id="admin">
+      <div class="admin-session"><div><h2 class="heading" style="margin:0">Hồ sơ vi phạm</h2><div class="mini-note">Tài khoản: {{ employee_code }} · Quản lý &amp; xác minh hồ sơ vi phạm</div></div></div>
+      <div class="admin-grid"><div class="admin-stat"><small>Vi phạm thực tế</small><b id="adminTotal">—</b></div><div class="admin-stat"><small>Chờ xác minh</small><b id="adminPending">—</b></div><div class="admin-stat"><small>Đã xác minh</small><b id="adminVerified">—</b></div></div>
+      <div class="card"><h3 class="heading">Danh sách sự kiện và hồ sơ vi phạm</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Ảnh chứng cứ</th><th>Mã / thời gian</th><th>Hành vi &amp; Biển số</th><th>Loại xe</th><th>Trạng thái</th><th>Chứng cứ / crop</th><th>Thao tác</th></tr></thead><tbody id="adminEvents"><tr><td colspan="7">Đang tải dữ liệu hồ sơ…</td></tr></tbody></table></div></div>
+    </section>
+    {% endif %}
+  </main>
+  <footer><div class="container footer-grid"><div>
+    <div class="footer-title">HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</div>
+    <div class="copyright">BẢN QUYỀN © 2026 HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</div>
+    <div class="contacts"><span>Hỗ trợ: <a href="tel:0866090605">0866090605</a></span><span>Email: <a href="mailto:dtc235200159@ictu.edu.vn">dtc235200159@ictu.edu.vn</a></span></div>
+  </div>{% if show_admin_login %}<button class="officer-entry" type="button" id="officerLogin"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Cổng xác thực cán bộ nghiệp vụ</span></button>{% elif staff_authenticated and not admin_view %}<a class="officer-entry" id="footerAdminLink" href="{{ url_for('admin_dashboard') }}"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Vào trang Hồ sơ vi phạm</span></a>{% endif %}</div></footer>
+</div>
+<div class="modal-overlay" id="modal" role="presentation"><div class="dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog-head"><h2 id="modalTitle">Thông báo</h2><button id="closeModal" aria-label="Đóng">×</button></div>
+  <div id="paymentBody" hidden><p>Bạn có muốn chuyển đến Cổng Dịch vụ công Quốc gia để tra cứu và nộp phạt trực tuyến không?</p><div class="action-row"><button class="button outline" data-close>Hủy</button><a class="button" href="https://dichvucong.gov.vn/" rel="noopener noreferrer" target="_blank">Đồng ý chuyển hướng</a></div></div>
+  <div id="authBody" hidden><div class="alert-info">Đăng nhập bằng tài khoản Admin nội bộ đã tạo qua lệnh CLI của project. Không có mật khẩu mặc định.</div><form method="post" action="{{ url_for('staff_login') }}" id="authForm"><label for="officerCode">Tên tài khoản Admin:</label><input id="officerCode" name="employeeCode" autocomplete="username" placeholder="admin_local" required><label for="officerPassword">Mật khẩu:</label><input id="officerPassword" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu Admin" required><div class="dialog-error{% if not auth_error %} hidden{% endif %}" id="authError" role="alert">{% if auth_error %}Sai tài khoản hoặc mật khẩu Admin.{% endif %}</div><div class="action-row"><button type="button" class="button outline" data-close>Hủy</button><button type="submit" class="button">Đăng nhập Admin</button></div></form></div>
+  <div id="messageBody" hidden><p id="messageText"></p><div class="action-row"><button class="button outline" data-close>Đóng</button></div></div>
+  <div id="violationDetailBody" hidden><div id="violationDetailContent">Đang tải chi tiết bằng chứng…</div><div class="action-row"><button class="button outline" data-close>Đóng</button></div></div>
+</div></div>
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const norm = value => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const modal = $('#modal');
+  const pageHash = {lookup:'tra-cuu',analysis:'nhan-dien-ai',cameras:'camera',guide:'huong-dan',admin:'admin'};
+  const adminView = document.body.dataset.initialPage === 'admin';
+  let localPreview = null;
+  let jobPollTimer = null;
+  let activeJob = 0;
+  let adminSourceFile = null;
+  let resumeUploadPoll = null;
+
+  function showPage(id, updateHash=true) {
+    if (!pageHash[id]) id = 'lookup';
+    // Public sessions can navigate to lookup, public AI analysis, read-only
+    // public cameras, and help; admin dashboard hash remains blocked.
+    if (!adminView && id === 'admin') id = 'lookup';
+    $$('.page').forEach(el => el.classList.toggle('active', el.id === id));
+    $$('[data-page]').forEach(el => {
+      const selected = el.dataset.page === id;
+      el.classList.toggle('active', selected);
+      if (selected) el.setAttribute('aria-current','page');
+      else el.removeAttribute('aria-current');
+    });
+    if (updateHash) history.replaceState(null, '', '#' + pageHash[id]);
+  }
+  $$('[data-page]').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+  const initialHash = decodeURIComponent(location.hash.slice(1));
+  const hashPage = Object.keys(pageHash).find(k => pageHash[k] === initialHash);
+  const initialPage = adminView ? (hashPage || 'admin') : hashPage;
+  if (initialPage) showPage(initialPage, false);
+
+  function showModal(kind, title, text='') {
+    $('#modalTitle').textContent = title;
+    const dlg = $('#modalDialog');
+    if (dlg) dlg.classList.toggle('wide', kind === 'violationDetail');
+    ['payment','auth','message','violationDetail'].forEach(k => {const el = $('#'+k+'Body'); if (el) el.hidden = (k !== kind);});
+    $('#messageText').textContent = text;
+    modal.classList.add('open');
+    $('#closeModal').focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    const dlg = $('#modalDialog');
+    if (dlg) dlg.classList.remove('wide');
+    $('#officerPassword').value='';
+    const authErrorEl=$('#authError');
+    if (authErrorEl) {authErrorEl.textContent=''; authErrorEl.classList.add('hidden');}
+  }
+  $('#closeModal').addEventListener('click',closeModal);
+  $$('[data-close]').forEach(b => b.addEventListener('click',closeModal));
+  modal.addEventListener('click',e=>{if (e.target===modal) closeModal();});
+  document.addEventListener('keydown',e=>{if (e.key==='Escape' && modal.classList.contains('open')) closeModal();});
+  const officerLoginButton=$('#officerLogin');
+  if(officerLoginButton)officerLoginButton.addEventListener('click',()=>showModal('auth','Xác thực cán bộ nghiệp vụ'));
+  if(document.body.dataset.adminLogin==='1'||document.body.dataset.authError==='1'){
+    const authErrorEl=$('#authError');
+    if(document.body.dataset.authError==='1'&&authErrorEl){
+      authErrorEl.textContent='Sai tài khoản hoặc mật khẩu Admin.';
+      authErrorEl.classList.remove('hidden');
+    }
+    showModal('auth','Xác thực cán bộ nghiệp vụ');
+  }
+  $('#feedbackButton').addEventListener('click',()=>showModal('message','Gửi phản hồi / Kháng nghị','Hồ sơ hiện chưa có kênh tiếp nhận phản hồi trực tuyến. Vui lòng sử dụng thông tin liên hệ của hệ thống.'));
+  $('#payButton').addEventListener('click',()=>{if (!$('#payButton').disabled) showModal('payment','Xác nhận chuyển trang');});
+
+  function showEmpty(text, heading='Chưa phát hiện vi phạm') {
+    $('#record').classList.add('hidden');
+    $('#noRecord').classList.remove('hidden');
+    $('#emptyHeading').textContent=heading;
+    $('#notFoundText').textContent=text;
+  }
+  function labelVehicle(v) {
+    return ({car:'Ô tô',truck:'Xe tải',bus:'Xe buýt',motorcycle:'Xe máy',motorbike:'Xe máy'})[String(v||'').toLowerCase()] || 'Chưa xác định';
+  }
+  function vehicleMatches(filter, actual) {
+    const v=String(actual||'').toLowerCase();
+    return filter==='all' || (filter==='motorcycle' && ['motorcycle','motorbike'].includes(v)) || (filter==='car' && ['car','truck','bus'].includes(v));
+  }
+  function publicRecordAllowed(record) {
+    const st = String(record.status||'pending').toLowerCase();
+    return Boolean(record.test_only) || !['rejected','deleted','cancelled','từ chối','tu choi'].includes(st);
+  }
+  function labelViolationStatus(status) {
+    const st = String(status||'pending').toLowerCase();
+    if (['verified','confirmed','approved','đã xác minh','da xac minh'].includes(st)) return 'Đã xác minh';
+    if (['rejected','từ chối','tu choi'].includes(st)) return 'Đã từ chối';
+    if (['pending','chờ xác minh','cho xac minh'].includes(st)) return 'Chờ xác minh';
+    return status || 'Chờ xác minh';
+  }
+  function evidenceUrl(path) {
+    if (!path || typeof path !== 'string') return null;
+    const normalized=path.replace(/\\/g,'/');
+    const parts=normalized.split('/').filter(Boolean);
+    if (!parts.length || parts.some(p=>p==='.' || p==='..')) return null;
+    let prefix=null, relative=parts;
+    const resultIndex=Math.max(parts.lastIndexOf('web_outputs'),parts.lastIndexOf('results'));
+    const uploadIndex=parts.lastIndexOf('uploads');
+    if (resultIndex>=0) {prefix='/results/';relative=parts.slice(resultIndex+1);}
+    else if (uploadIndex>=0) {prefix='/uploads/';relative=parts.slice(uploadIndex+1);}
+    else if (parts[0]==='evidence' || parts[0]==='recognition_debug') {prefix='/results/';}
+    else if (parts.length===1 && /\.(mp4|webm|jpg|jpeg|png|webp)$/i.test(parts[0])) {prefix='/results/';}
+    if (!prefix || !relative.length) return null;
+    return prefix+relative.map(encodeURIComponent).join('/');
+  }
+  function renderEvidence(record) {
+    const img=$('#evidenceImage');const vid=$('#evidenceVideo');const empty=$('#evidenceEmpty');const tag=$('#evidenceTag');
+    img.hidden=true; img.removeAttribute('src');vid.hidden=true;vid.pause();vid.removeAttribute('src');vid.load();
+    empty.hidden=false;tag.classList.add('hidden');
+     const url=(record.test_only&&record.demo_illustration_url)||evidenceUrl(record.evidence_path)||evidenceUrl(record.result_path)||evidenceUrl(record.source_path);
+    if (!url) return;
+     if (/\.(jpg|jpeg|png|bmp|webp|svg)$/i.test(url.split('?')[0])) {
+      img.onload=()=>{empty.hidden=true;img.hidden=false;tag.classList.remove('hidden');};
+      img.onerror=()=>{img.hidden=true;empty.hidden=false;tag.classList.add('hidden');};
+      img.src=url;
+    } else if (/\.(mp4|webm|mov|mkv|avi)$/i.test(url.split('?')[0])) {
+      vid.src=url;vid.hidden=false;empty.hidden=true;tag.classList.remove('hidden');
+      vid.onerror=()=>{vid.hidden=true;empty.hidden=false;tag.classList.add('hidden');};
+    }
+  }
+   function renderRecord(r) {
+    $('#demoNotice').hidden=!Boolean(r.test_only);
+    if (r.test_only) $('#demoNotice').textContent='HỒ SƠ MÔ PHỎNG — KHÔNG PHẢI HỒ SƠ XỬ PHẠT THỰC TẾ';
+    $('#noRecord').classList.add('hidden');$('#record').classList.remove('hidden');
+    $('#plateValue').textContent=r.plate || 'Chưa xác định';
+    $('#recordId').textContent='Mã bản ghi: '+(r.id ?? '—');
+    const demo=Boolean(r.test_only);const status=String(r.status||'pending');
+    const statusLabel=labelViolationStatus(status);
+    $('#recordStatus').textContent=demo?'VƯỢT ĐÈN ĐỎ · Mô phỏng':'Trạng thái: '+statusLabel;
+    $('#recordStatus').className=demo?'pill warn':(status.toLowerCase()==='verified'?'pill done':'pill warn');
+    $('#recordTime').textContent=r.source_timestamp_seconds!=null ? 'Video '+formatSourceTime(r.source_timestamp_seconds) : (r.violation_time ? new Date(r.violation_time).toLocaleString('vi-VN') : 'Chưa có dữ liệu');
+    $('#recordPlace').textContent=r.location || 'Chưa có dữ liệu';
+    $('#recordVehicle').textContent=labelVehicle(r.vehicle_type);
+    $('#processStatus').textContent=demo?'VƯỢT ĐÈN ĐỎ — Mô phỏng':statusLabel;
+    $('#fineValue').textContent='Chưa liên kết quyết định xử phạt';
+    $('#payButton').disabled=true;
+    let adminBtn=$('#lookupAdminDetailBtn');
+    if (adminView && !demo && r.id != null) {
+      if (!adminBtn) {
+        adminBtn=document.createElement('button');
+        adminBtn.type='button';
+        adminBtn.id='lookupAdminDetailBtn';
+        adminBtn.className='button outline';
+        adminBtn.textContent='Xem chi tiết hồ sơ';
+        $('#record .record-bottom .action-row').prepend(adminBtn);
+      }
+      adminBtn.hidden=false;
+      adminBtn.onclick=()=>openViolationDetailModal(r.id);
+    } else if (adminBtn) {
+      adminBtn.hidden=true;
+    }
+    renderEvidence(r);
+  }
+  $('#searchForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const plate=$('#plateInput').value.trim(), type=$('#vehicleType').value;
+    if (!plate) {showEmpty('Vui lòng nhập biển kiểm soát.','Nhập biển kiểm soát');return;}
+    showEmpty('Đang kiểm tra cơ sở dữ liệu…','Đang tra cứu');
+    try {
+      const response=await fetch('/api/violations/search?plate='+encodeURIComponent(plate)+'&vehicle_type='+encodeURIComponent(type),{headers:{Accept:'application/json'}});
+      const data=await response.json();
+      if (!response.ok) throw Error(data.error||'Không thể tra cứu dữ liệu.');
+      const allRecords=Array.isArray(data.violations)?data.violations:[];
+      const realRecords=Array.isArray(data.real)?data.real:[];
+      const simulatedRecords=Array.isArray(data.simulated)?data.simulated:[];
+      const record=(realRecords.find(r=>norm(r.plate)===norm(plate) && vehicleMatches(type,r.vehicle_type) && publicRecordAllowed(r)))
+        ||(simulatedRecords.find(r=>norm(r.plate)===norm(plate) && vehicleMatches(type,r.vehicle_type) && publicRecordAllowed(r)))
+        ||allRecords.find(r=>norm(r.plate)===norm(plate) && vehicleMatches(type,r.vehicle_type) && publicRecordAllowed(r));
+      if (record) renderRecord(record);
+      else showEmpty('Không có hồ sơ phù hợp trong dữ liệu công khai.');
+    } catch (error) {showEmpty(error.message||'Không thể kết nối tới máy chủ.','Tra cứu chưa thành công');}
+  });
+
+  function formatSourceTime(seconds) {
+    const total=Math.max(0,Math.round(Number(seconds||0)*1000));
+    const h=Math.floor(total/3600000),m=Math.floor((total%3600000)/60000),s=Math.floor((total%60000)/1000),ms=total%1000;
+    return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+'.'+String(ms).padStart(3,'0');
+  }
+
+  function isVideo(fileOrUrl, mime='') {
+    return String(mime).startsWith('video/') || /\.(mp4|mov|avi|mkv|wmv|webm)(\?.*)?$/i.test(String(fileOrUrl));
+  }
+  function setScreen(selector, url, video, label) {
+    const screen=$(selector);
+    screen.replaceChildren();
+    if (!url) {screen.textContent=label;return;}
+    let media=null;
+    if (video) {
+      const v=document.createElement('video');v.src=url;v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',label);
+      v.addEventListener('error',()=>{screen.textContent=selector==='#outputScreen'?'Đã xử lý xong nhưng trình duyệt không phát được codec này. Hãy tải kết quả bên dưới.':'Không xem trước được codec đầu vào; bạn vẫn có thể gửi tệp để phân tích.';if(selector==='#outputScreen')progress(100,'Đã xử lý xong; chưa xem trực tiếp được trên trình duyệt này. Có thể tải kết quả.',true);});
+      screen.appendChild(v);
+      media=v;
+    } else {
+      const img=document.createElement('img');img.src=url;img.alt=label;
+      img.onerror=()=>{screen.textContent='Không mở được ảnh này.';};
+      screen.appendChild(img);
+      media=img;
+    }
+    if(media){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='fullscreen-media-button';
+      button.textContent='Phóng to';
+      button.setAttribute('aria-label','Phóng to '+label);
+      button.addEventListener('click',async()=>{
+        try{
+          if(document.fullscreenElement) await document.exitFullscreen();
+          else if(media.requestFullscreen) await media.requestFullscreen();
+          else if(media.webkitEnterFullscreen) media.webkitEnterFullscreen();
+        }catch(_){}
+      });
+      screen.appendChild(button);
+    }
+  }
+  function bindPlaybackSync() {
+    const input=$('#inputScreen video'), output=$('#outputScreen video');
+    if (!input||!output) return;
+    output.muted=true;let syncing=false;
+    function sync(to,from,action) {
+      if (syncing) return;
+      syncing=true;
+      try {action(to,from);} finally {syncing=false;}
+    }
+    [input,output].forEach(from=>{
+      const to=from===input?output:input;
+      from.addEventListener('play',()=>sync(to,from,(t)=>{if(t.paused)t.play().catch(()=>{});}));
+      from.addEventListener('pause',()=>sync(to,from,t=>{if(!t.paused)t.pause();}));
+      from.addEventListener('seeked',()=>sync(to,from,(t,f)=>{if (Number.isFinite(f.currentTime)&&Math.abs(t.currentTime-f.currentTime)>0.25)t.currentTime=f.currentTime;}));
+      from.addEventListener('ratechange',()=>sync(to,from,(t,f)=>{if(t.playbackRate!==f.playbackRate)t.playbackRate=f.playbackRate;}));
+    });
+  }
+  function progress(n,message,isError=false) {
+    const amount=Math.max(0,Math.min(100,Number(n)||0));
+    $('#progressFill').style.width=amount+'%';
+    $('#progressBar').setAttribute('aria-valuenow',String(amount));
+    $('#uploadStatus').textContent=message;
+    $('#uploadStatus').classList.toggle('error',isError);
+  }
+  if($('#mediaFile')){$('#mediaFile').addEventListener('change',e=>{
+    const file=e.target.files&&e.target.files[0];
+    adminSourceFile=file||null;
+    if (localPreview){URL.revokeObjectURL(localPreview);localPreview=null;}
+    const imageFile=file&&(/^(image)\//.test(file.type)||/\.(jpg|jpe|jpeg|png|bmp|webp)$/i.test(file.name));
+    const videoFile=file&&(/^(video)\//.test(file.type)||/\.(mp4|avi|mov|mkv|wmv|webm)$/i.test(file.name));
+    const valid=Boolean(file && (imageFile||videoFile));
+    $('#processButton').disabled=!valid;
+    $('#downloadRow').hidden=true;$('#outputScreen').textContent='Chưa có kết quả';
+    $('#ocrResult').textContent='Chưa có kết quả nhận diện cho tệp mới.';$('#analysisSummary').textContent='';
+    activeJob++;if(jobPollTimer){clearTimeout(jobPollTimer);jobPollTimer=null;}$('#retryStatusButton').hidden=true;
+    progress(0,valid?'Đã chọn tệp. Nhấn Xử lý để bắt đầu.':'Chưa có tệp hợp lệ.');
+    if(valid){localPreview=URL.createObjectURL(file);setScreen('#inputScreen',localPreview,isVideo(file.name,file.type),'Dữ liệu đầu vào');}
+    else setScreen('#inputScreen',null,false,'Chưa chọn tệp đầu vào');
+    if (typeof setRoiBase === 'function') setRoiBase(adminSourceFile);
+  });}
+  let latestViolationEvents = [];
+  function labelVehicleEn(v) {
+    return ({car:'Car',truck:'Truck',bus:'Bus',motorcycle:'Motorcycle',motorbike:'Motorcycle'})[String(v||'').toLowerCase()] || 'Car';
+  }
+  function isConfirmedRedLightViolation(ev) {
+    if (!ev || typeof ev !== 'object') return false;
+    const hasId = ev.violation_id != null || ev.id != null;
+    const isRedEvent = ev.event_type === 'RED_LIGHT_VIOLATION' || String(ev.reason || '').toLowerCase().includes('vượt đèn đỏ') || String(ev.signal_state || ev.crossing_signal_state || '').toLowerCase() === 'red';
+    const hasTrackAndCrossing = ev.track_id != null && (ev.crossing_timestamp_seconds != null || ev.crossing_frame_index != null || ev.frame_index != null);
+    return Boolean(isRedEvent && (hasId || hasTrackAndCrossing));
+  }
+  function openViolationDetailFromEvent(ev) {
+    if (!ev) return;
+    // Only fetch DB record API when this event has a real numeric SQLite row ID.
+    // Upload-session events carry a string violation_id (e.g. PUBLIC-UPLOAD_...) and render directly from event data.
+    const numericId = ev.id != null && /^\d+$/.test(String(ev.id)) && Number(ev.id) > 0 ? Number(ev.id) : null;
+    if (adminView && numericId !== null) {
+      openViolationDetailModal(numericId);
+      return;
+    }
+    const vidLabel = ev.violation_id ?? ev.id ?? 'Vi phạm';
+    showModal('violationDetail', 'Chi tiết vi phạm vượt đèn đỏ · ' + vidLabel);
+    const box = $('#violationDetailContent');
+    const ocrConf = ev.ocr_confidence != null ? (Math.round(Number(ev.ocr_confidence) * 100) + '%') : '—';
+    const tsVal = ev.crossing_timestamp_seconds ?? ev.source_timestamp_seconds ?? ev.timestamp;
+    const tsStr = tsVal != null ? ('Video ' + formatSourceTime(tsVal)) : '—';
+    box.innerHTML = `
+      <div class="violation-meta-grid">
+        <div><strong>Mã vi phạm:</strong> ${escapeHtml(ev.violation_id ?? ev.id ?? '—')}</div>
+        <div><strong>Hành vi:</strong> <span style="color:#b12730;font-weight:700">Vượt đèn đỏ</span></div>
+        <div><strong>Loại phương tiện:</strong> ${escapeHtml(labelVehicleEn(ev.vehicle_type))}</div>
+        <div><strong>Biển số (OCR):</strong> <b>${escapeHtml(ev.plate || 'UNKNOWN')}</b></div>
+        <div><strong>Raw OCR / Tin cậy:</strong> ${escapeHtml(ev.raw_ocr || 'UNKNOWN')} (${escapeHtml(ocrConf)})</div>
+        <div><strong>Thời điểm crossing:</strong> ${escapeHtml(tsStr)} (Frame ${escapeHtml(ev.crossing_frame_index ?? ev.frame_index ?? '—')})</div>
+        <div><strong>Đèn lúc vượt vạch:</strong> ${escapeHtml(String(ev.crossing_signal_state || ev.signal_state || 'red').toUpperCase())}</div>
+      </div>
+      <div class="evidence-gallery">
+        ${renderEvidenceCard('Ảnh crop phương tiện (Vehicle Crop)', ev.vehicle_crop_path)}
+        ${renderEvidenceCard('Ảnh crop biển số (Plate Crop)', ev.plate_crop_path)}
+        ${renderEvidenceCard('Ảnh toàn cảnh gốc (Original Frame)', ev.original_frame_path)}
+        ${renderEvidenceCard('Ảnh đã chú thích (Annotated Frame)', ev.evidence_path)}
+      </div>
+      ${ev.violation_video_path ? renderEvidenceCard('Video bằng chứng', ev.violation_video_path, true) : ''}
+    `;
+  }
+  function renderRecognitionResults(violationEvents, opts={}) {
+    const target = $('#ocrResult');
+    const confirmed = Array.isArray(violationEvents) ? violationEvents.filter(isConfirmedRedLightViolation) : [];
+    latestViolationEvents = confirmed;
+    if (!confirmed.length) {
+      const msg = opts.insufficientGeometry
+        ? 'Chưa đủ dữ liệu để xác minh hành vi vượt đèn đỏ trên video này.'
+        : 'Không phát hiện phương tiện vượt đèn đỏ.';
+      target.innerHTML = '<div class="alert-info" id="noViolationNotice">' + escapeHtml(msg) + '</div>';
+      return;
+    }
+    const rows = confirmed.map((ev, index) => {
+      const tsVal = ev.crossing_timestamp_seconds ?? ev.source_timestamp_seconds ?? ev.timestamp;
+      const tsText = tsVal != null ? ('Video ' + formatSourceTime(tsVal)) : (ev.violation_time ? new Date(ev.violation_time).toLocaleString('vi-VN') : '—');
+      const vehicle = labelVehicleEn(ev.vehicle_type);
+      const plate = (ev.plate && String(ev.plate).trim() && String(ev.plate).toUpperCase() !== 'UNKNOWN') ? String(ev.plate).trim() : 'UNKNOWN';
+      const cropUrl = evidenceUrl(ev.vehicle_crop_path) || evidenceUrl(ev.evidence_path);
+      const plateCropUrl = evidenceUrl(ev.plate_crop_path);
+      const plateSubNote = plate === 'UNKNOWN'
+        ? `<br><small class="mini-note">${plateCropUrl ? 'Biển nhỏ/mờ (chưa đủ rõ cho OCR)' : 'Không phát hiện rõ biển số'}</small>`
+        : '';
+      const thumbs = [];
+      if (cropUrl) thumbs.push(`<img class="evidence-thumb" src="${cropUrl}" alt="Ảnh phương tiện vi phạm #${index + 1}">`);
+      if (plateCropUrl) thumbs.push(`<img class="evidence-thumb" src="${plateCropUrl}" alt="Ảnh crop biển số #${index + 1}" style="max-width:72px;object-fit:contain;background:#111">`);
+      const cropHtml = thumbs.length
+        ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${thumbs.join('')}</div>`
+        : '<span class="mini-note">Chưa có ảnh crop</span>';
+      return `<tr><td>${index + 1}</td><td>${escapeHtml(tsText)}</td><td>${escapeHtml(vehicle)}</td><td><strong>${escapeHtml(plate)}</strong>${plateSubNote}</td><td>${cropHtml}</td></tr>`;
+    }).join('');
+    target.innerHTML = `<table class="admin-table recognition-table"><thead><tr><th>STT</th><th>Thời gian</th><th>Phương tiện</th><th>Biển số</th><th>Chứng cứ</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  function renderImageAnalysisResults(stats) {
+    const target = $('#ocrResult');
+    if (!target) return;
+    const status = String(stats?.image_assessment_status || 'UNDETERMINED');
+    const note = String(stats?.image_assessment_note || 'Ảnh tĩnh không đủ dữ liệu thời gian để xác nhận VIOLATION_CONFIRMED.');
+    const stages = stats?.spatial_stage_counts || {};
+    const geom = stats?.geometry || {};
+    const slStatus = geom?.stop_line?.endpoints ? 'Đã xác định (Candidate)' : (geom?.stop_line?.status === 'NOT_APPLICABLE' ? 'Không áp dụng (Ảnh cận cảnh)' : 'Chưa xác định');
+    const sigAssocs = Array.isArray(geom?.signal_associations) ? geom.signal_associations : [];
+    const sigText = sigAssocs.length
+      ? sigAssocs.map(s => String(s.signal_state || 'unknown').toUpperCase()).join(' / ')
+      : String(stats?.frame_metadata?.signal_state || 'UNKNOWN').toUpperCase();
+    const statusLabelMap = {
+      'POSSIBLE_RED_LIGHT_VIOLATION': 'NGHI VẤN VƯỢT ĐÈN ĐỎ (POSSIBLE_RED_LIGHT_VIOLATION)',
+      'NO_VIOLATION_EVIDENCE': 'KHÔNG CÓ BẰNG CHỨNG VI PHẠM (NO_VIOLATION_EVIDENCE)',
+      'NEEDS_GEOMETRY_REVIEW': 'CẦN XÁC MINH HÌNH HỌC (NEEDS_GEOMETRY_REVIEW)',
+      'UNDETERMINED': 'CHƯA ĐỦ CĂN CỨ KẾT LUẬN (UNDETERMINED)'
+    };
+    const badgeText = statusLabelMap[status] || status;
+    const ocrRows = Array.isArray(stats?.ocr_results) ? stats.ocr_results : (Array.isArray(stats?.recognition_results) ? stats.recognition_results : []);
+    const tableHtml = ocrRows.length
+      ? `<table class="admin-table recognition-table" style="margin-top:10px"><thead><tr><th>STT</th><th>Phương tiện</th><th>Phát hiện biển số</th><th>Kết quả OCR</th><th>Ghi chú</th></tr></thead><tbody>${ocrRows.map((r, i) => {
+          const plate = (r.normalized_ocr && String(r.normalized_ocr).toUpperCase() !== 'UNKNOWN') ? String(r.normalized_ocr) : ((r.plate && String(r.plate).toUpperCase() !== 'UNKNOWN') ? String(r.plate) : 'UNKNOWN');
+          const detStatus = r.detection_status || (r.plate_detection_confidence ? 'plate_detected' : 'no_plate');
+          const reason = plate !== 'UNKNOWN' ? 'Đọc biển số hợp lệ' : (r.ocr_reason || (detStatus.includes('plate') ? 'Biển số nhỏ/mờ chưa đủ độ rõ cho OCR' : 'Không phát hiện vùng biển số'));
+          return `<tr><td>${i + 1}</td><td>${escapeHtml(labelVehicleEn(r.vehicle_type))}</td><td>${escapeHtml(detStatus)}</td><td><strong>${escapeHtml(plate)}</strong></td><td>${escapeHtml(reason)}</td></tr>`;
+        }).join('')}</tbody></table>`
+      : '<div class="mini-note" style="margin-top:8px">Không có phương tiện nào trong vùng giám sát để đọc biển số.</div>';
+    target.innerHTML = `
+      <div class="alert-info" id="imageAssessmentPanel">
+        <div><strong>Đánh giá ảnh tĩnh:</strong> ${escapeHtml(badgeText)}</div>
+        <div style="margin-top:4px">${escapeHtml(note)}</div>
+        <div class="mini-note" style="margin-top:6px">
+          Phương tiện giám sát: <strong>${stages.display_output ?? ocrRows.length}</strong> (Raw: ${stages.yolo_a_raw ?? ocrRows.length})
+          · Vạch dừng: <strong>${escapeHtml(slStatus)}</strong>
+          · Đèn tín hiệu: <strong>${escapeHtml(sigText)}</strong>
+        </div>
+      </div>
+      ${tableHtml}
+    `;
+  }
+
+  let geomReviewState = null;
+  function drawGeometryReviewCanvas() {
+    const cv = $('#geometryReviewCanvas');
+    if (!cv || !geomReviewState) return;
+    const ctx = cv.getContext('2d');
+    const st = geomReviewState;
+    const scaleX = cv.width / Math.max(1, st.width), scaleY = cv.height / Math.max(1, st.height);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (st.baseMedia) {
+      try { ctx.drawImage(st.baseMedia, 0, 0, cv.width, cv.height); } catch (_) {}
+    } else {
+      ctx.fillStyle = '#18222c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+    const drawPoly = (poly, stroke, fill, dashed=false) => {
+      if (!Array.isArray(poly) || poly.length < 6) return;
+      ctx.save();
+      if (dashed) ctx.setLineDash([8, 5]);
+      ctx.beginPath();
+      for (let i = 0; i < poly.length; i += 2) {
+        const px = poly[i] * scaleX, py = poly[i + 1] * scaleY;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    };
+    drawPoly(st.road_roi, '#35c9b3', null, true);
+    drawPoly(st.lane_roi, '#00c2ff', 'rgba(0,194,255,0.10)', false);
+    (st.crosswalks || []).forEach(cw => {
+      if (cw.length === 4) {
+        ctx.save(); ctx.strokeStyle = '#ff66cc'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+        ctx.strokeRect(cw[0]*scaleX, cw[1]*scaleY, (cw[2]-cw[0])*scaleX, (cw[3]-cw[1])*scaleY);
+        ctx.fillStyle = '#ff66cc'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Crosswalk', cw[0]*scaleX + 4, Math.max(14, cw[1]*scaleY - 4));
+        ctx.restore();
+      }
+    });
+    if (Array.isArray(st.signal_roi) && st.signal_roi.length === 4) {
+      const [sx1, sy1, sx2, sy2] = st.signal_roi;
+      ctx.save(); ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 2;
+      ctx.strokeRect(sx1*scaleX, sy1*scaleY, (sx2-sx1)*scaleX, (sy2-sy1)*scaleY);
+      ctx.fillStyle = '#ffd400'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Signal ROI', sx1*scaleX, Math.max(14, sy1*scaleY - 4));
+      ctx.restore();
+    }
+    if (Array.isArray(st.stop_line) && st.stop_line.length === 4) {
+      const [x1, y1, x2, y2] = st.stop_line;
+      const isConf = Boolean(st.confirmed);
+      const color = isConf ? '#e02424' : '#ff8c00';
+      const lbl = isConf ? 'Vạch dừng' : 'Đề xuất vạch dừng';
+      // Preview post-line violation region behind stop-line
+      const d = st.allowed_direction || 'up';
+      const dOff = {up:[0,-65], down:[0,65], left:[-65,0], right:[65,0]}[d] || [0,-65];
+      drawPoly([x1, y1, x2, y2, x2 + dOff[0], y2 + dOff[1], x1 + dOff[0], y1 + dOff[1]], 'rgba(224,36,36,0.8)', 'rgba(224,36,36,0.16)', false);
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x1*scaleX, y1*scaleY); ctx.lineTo(x2*scaleX, y2*scaleY); ctx.stroke();
+      [[x1, y1], [x2, y2]].forEach(([hx, hy]) => {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(hx*scaleX, hy*scaleY, 6, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+      });
+      ctx.fillStyle = color; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(lbl, Math.min(x1, x2)*scaleX + 6, Math.max(16, Math.min(y1, y2)*scaleY - 8));
+      ctx.restore();
+    }
+  }
+  function openGeometryReviewUI(job) {
+    // Final Stabilization: Geometry Review is completely hidden from the AI Upload tab (both public & admin).
+    const panel = $('#uploadGeometryReview');
+    if (panel) panel.hidden = true;
+  }
+  if ($('#geometryReviewCanvas')) {
+    const gcv = $('#geometryReviewCanvas');
+    const ptInSrc = e => {
+      const r = gcv.getBoundingClientRect();
+      return [
+        Math.round(((e.clientX - r.left) / Math.max(1, r.width)) * geomReviewState.width),
+        Math.round(((e.clientY - r.top) / Math.max(1, r.height)) * geomReviewState.height),
+      ];
+    };
+    gcv.addEventListener('pointerdown', e => {
+      if (!geomReviewState) return;
+      const [px, py] = ptInSrc(e);
+      const tool = $('#geomToolSelect').value;
+      if (tool === 'stop_line') {
+        const sl = geomReviewState.stop_line;
+        const d1 = Math.hypot(px - sl[0], py - sl[1]), d2 = Math.hypot(px - sl[2], py - sl[3]);
+        geomReviewState.dragHandle = d1 <= d2 ? 'p1' : 'p2';
+        if (geomReviewState.dragHandle === 'p1') { sl[0] = px; sl[1] = py; } else { sl[2] = px; sl[3] = py; }
+      } else {
+        geomReviewState.dragHandle = 'sig';
+        geomReviewState.dragStart = [px, py];
+        geomReviewState.signal_roi = [px, py, px + 10, py + 10];
+      }
+      gcv.setPointerCapture(e.pointerId);
+      drawGeometryReviewCanvas();
+    });
+    gcv.addEventListener('pointermove', e => {
+      if (!geomReviewState || !geomReviewState.dragHandle) return;
+      const [px, py] = ptInSrc(e);
+      if (geomReviewState.dragHandle === 'p1') { geomReviewState.stop_line[0] = px; geomReviewState.stop_line[1] = py; }
+      else if (geomReviewState.dragHandle === 'p2') { geomReviewState.stop_line[2] = px; geomReviewState.stop_line[3] = py; }
+      else if (geomReviewState.dragHandle === 'sig' && geomReviewState.dragStart) {
+        const [sx, sy] = geomReviewState.dragStart;
+        geomReviewState.signal_roi = [Math.min(sx, px), Math.min(sy, py), Math.max(sx, px), Math.max(sy, py)];
+      }
+      drawGeometryReviewCanvas();
+    });
+    gcv.addEventListener('pointerup', e => {
+      if (!geomReviewState) return;
+      geomReviewState.dragHandle = null; geomReviewState.dragStart = null;
+      if (gcv.hasPointerCapture(e.pointerId)) gcv.releasePointerCapture(e.pointerId);
+    });
+    $('#geomDirectionSelect').addEventListener('change', () => {
+      if (geomReviewState) { geomReviewState.allowed_direction = $('#geomDirectionSelect').value; drawGeometryReviewCanvas(); }
+    });
+    $('#confirmUploadGeometryBtn').addEventListener('click', async () => {
+      if (!geomReviewState || !geomReviewState.job_id) return;
+      const btn = $('#confirmUploadGeometryBtn');
+      btn.disabled = true;
+      $('#geomReviewStatus').textContent = 'Đang gửi xác nhận hình học và khởi chạy lại video từ frame đầu...';
+      try {
+        const resp = await fetch('/api/jobs/' + encodeURIComponent(geomReviewState.job_id) + '/geometry/confirm', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            stop_line: geomReviewState.stop_line,
+            signal_roi: geomReviewState.signal_roi,
+            lane_roi: geomReviewState.lane_roi,
+            allowed_direction: geomReviewState.allowed_direction,
+            vehicle_detection_roi: [0, 0, geomReviewState.width, geomReviewState.height],
+          }),
+        });
+        const res = await resp.json();
+        if (!resp.ok) throw Error(res.error || 'Xác nhận hình học thất bại.');
+        geomReviewState.confirmed = true;
+        drawGeometryReviewCanvas();
+        $('#geomReviewStatus').textContent = 'Đã xác nhận hình học (Vạch dừng đỏ). Đang xử lý lại video từ frame đầu...';
+        progress(5, 'Đã xác nhận hình học; đang chạy lại toàn bộ video từ đầu...');
+        if (typeof resumeUploadPoll === 'function') resumeUploadPoll();
+      } catch (err) {
+        $('#geomReviewStatus').textContent = 'Lỗi: ' + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  if($('#uploadForm')){$('#uploadForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const file=$('#mediaFile').files?.[0];if(!file) return;
+    activeJob++;const token=activeJob;
+    if(jobPollTimer){clearTimeout(jobPollTimer);jobPollTimer=null;}
+    $('#processButton').disabled=true;$('#mediaFile').disabled=true;$('#retryStatusButton').hidden=true;
+    $('#downloadRow').hidden=true;$('#outputScreen').textContent='Đang xử lý…';
+    progress(0,'Đang tải dữ liệu lên máy chủ…');
+    try {
+      const form=new FormData($('#uploadForm'));form.set('source_file',file);if(adminView)form.set('camera_id',$('#adminCameraId').value.trim()||'CAM-01');
+      const response=await fetch('/api/upload',{method:'POST',body:form,signal:AbortSignal.timeout(120000)});
+      const data=await response.json();
+      if(!response.ok||!data.job_id) throw Error(data.error||'Máy chủ không nhận được tác vụ.');
+      localStorage.setItem('trafficAnalysisJob',data.job_id);
+      let failures=0;
+      async function poll() {
+        if(token!==activeJob) return;
+        try {
+          const res=await fetch('/api/jobs/'+encodeURIComponent(data.job_id),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+          const job=await res.json();
+          if(!res.ok) throw Error(job.error||'Không lấy được trạng thái xử lý.');
+          failures=0;$('#retryStatusButton').hidden=true;
+          progress(job.progress??0,job.message||'Đang xử lý…');
+          job.job_id=data.job_id;
+          if(job.status==='needs_confirmation'||job.status==='ready_to_confirm') {
+            localStorage.removeItem('trafficAnalysisJob');
+            progress(100,'Không đủ dữ liệu để xác minh vi phạm trên video này.');
+            $('#analysisSummary').textContent='Không đủ dữ liệu để xác minh vi phạm trên video này.';
+            openGeometryReviewUI(job);
+            $('#processButton').disabled=false;$('#mediaFile').disabled=false;
+            return;
+          }
+          if(job.status==='done') {
+            localStorage.removeItem('trafficAnalysisJob');
+            openGeometryReviewUI(job);
+            const video=isVideo(job.result_url);
+            if(job.result_url){
+              if(video && job.web_ready===false) $('#outputScreen').textContent='Đã xử lý xong nhưng codec chưa hỗ trợ xem trực tiếp. Hãy tải tệp kết quả.';
+              else setScreen('#outputScreen',job.result_url,video,'Kết quả nhận diện');
+              const a=$('#downloadResult');a.href=job.download_url||job.result_url;a.download=job.result_url.split('/').pop()||'result';
+              $('#downloadRow').hidden=false;
+            } else $('#outputScreen').textContent='Tác vụ đã xong nhưng chưa có đường dẫn tệp kết quả.';
+            if(job.source_url) setScreen('#inputScreen',job.source_url,isVideo(job.source_url),'Dữ liệu gốc');
+            if(video) bindPlaybackSync();
+            $('#processButton').disabled=false;$('#mediaFile').disabled=false;
+            const codecWarning=job.stats?.output_video?.warning;
+            if (codecWarning) progress(100,codecWarning);
+            const stats=job.stats||{};
+            const mediaContext=stats.media_analysis_context;
+            const isConfirmedContext=mediaContext?.decision_state==='AUTO_CONFIRMED'||mediaContext?.decision_state==='ADMIN_CONFIRMED';
+            const confirmedEvents=stats.violation_events||[];
+            if (!video) {
+              renderImageAnalysisResults(stats);
+            } else {
+              renderRecognitionResults(job.stats?.violation_events || []);
+              if (!isConfirmedContext && confirmedEvents.length === 0 && $('#noViolationNotice')) {
+                $('#noViolationNotice').textContent = 'Chưa đủ dữ liệu để xác minh hành vi vượt đèn đỏ trên video này.';
+              }
+            }
+            $('#analysisSummary').textContent='';
+            const violationAlert=$('#analysisViolationAlert');
+            if(violationAlert){violationAlert.hidden=true;violationAlert.textContent='';}
+            return;
+          }
+          if(job.status==='error') {progress(0,job.message||'Xử lý thất bại.',true);$('#outputScreen').textContent='Không có kết quả: '+(job.message||'Lỗi xử lý');$('#processButton').disabled=false;$('#mediaFile').disabled=false;return;}
+          if(!['queued','processing'].includes(job.status)) throw Error('Trạng thái tác vụ không hợp lệ: '+job.status);
+          jobPollTimer=setTimeout(poll,900);
+        } catch (error) {failures++;progress(0,'Chưa lấy được tiến độ tác vụ '+data.job_id+': '+(error.message||'Mất kết nối'),true);if(failures<=5)jobPollTimer=setTimeout(poll,Math.min(10000,failures*2000));else{$('#retryStatusButton').hidden=false;$('#retryStatusButton').onclick=()=>{failures=0;poll();};$('#mediaFile').disabled=false;}}
+      }
+      resumeUploadPoll=poll;
+      await poll();
+    } catch (error) {progress(0,error.message||'Tải lên thất bại.',true);$('#outputScreen').textContent='Không có kết quả: '+(error.message||'Tải lên thất bại.');$('#processButton').disabled=false;$('#mediaFile').disabled=false;}
+  });}
+  const roiCanvas=$('#roiCanvas');
+  const roiState={width:960,height:540,base:null,stopLine:null,signalRoi:null,vehicleDetectionRoi:null,laneRoi:null,directionVector:null,laneDraft:[],dragStart:null,dragging:false,handle:null,referenceWidth:960,referenceHeight:540};
+  let roiCtx=null, roiWrap=null, roiVideo=null;
+  function roiPoint(event) {
+    const rect=roiCanvas.getBoundingClientRect();
+    return {x:Math.max(0,Math.min(roiState.width,(event.clientX-rect.left)*roiState.width/rect.width)),y:Math.max(0,Math.min(roiState.height,(event.clientY-rect.top)*roiState.height/rect.height))};
+  }
+  function redrawRoi() {
+    if (!roiCanvas || !roiState.base) return;
+    roiCtx.putImageData(roiState.base,0,0);
+    roiCtx.lineWidth=Math.max(3,roiState.width/320);roiCtx.font=Math.max(14,roiState.width/70)+'px Arial';
+    const handle=(x,y,color)=>{roiCtx.fillStyle=color;roiCtx.beginPath();roiCtx.arc(x,y,Math.max(6,roiState.width/100),0,Math.PI*2);roiCtx.fill();roiCtx.strokeStyle='#fff';roiCtx.stroke();};
+    if (roiState.stopLine) {roiCtx.strokeStyle='#f2c14e';roiCtx.beginPath();roiCtx.moveTo(roiState.stopLine[0],roiState.stopLine[1]);roiCtx.lineTo(roiState.stopLine[2],roiState.stopLine[3]);roiCtx.stroke();roiCtx.fillStyle='#f2c14e';roiCtx.fillText('VẠCH DỪNG',roiState.stopLine[0]+6,Math.max(18,roiState.stopLine[1]-8));handle(roiState.stopLine[0],roiState.stopLine[1],'#f2c14e');handle(roiState.stopLine[2],roiState.stopLine[3],'#f2c14e');}
+    if (roiState.signalRoi) {const r=roiState.signalRoi;roiCtx.strokeStyle='#e24b5b';roiCtx.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);roiCtx.fillStyle='#e24b5b';roiCtx.fillText('ROI ĐÈN',r[0]+6,Math.max(18,r[1]-8));[[r[0],r[1]],[r[2],r[3]],[r[2],r[1]],[r[0],r[3]]].forEach(p=>handle(p[0],p[1],'#e24b5b'));}
+    if(roiState.vehicleDetectionRoi){const r=roiState.vehicleDetectionRoi;roiCtx.strokeStyle='#56b4e9';roiCtx.fillStyle='rgba(86,180,233,.10)';roiCtx.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);roiCtx.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);roiCtx.fillStyle='#56b4e9';roiCtx.fillText('\u0056\u00d9NG PH\u00c1T HI\u1ec6N XE',r[0]+6,Math.max(18,r[1]-8));[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]].forEach(p=>handle(p[0],p[1],'#56b4e9'));}
+    const lane=roiState.laneDraft.length?roiState.laneDraft:roiState.laneRoi;
+    if(lane?.length>=4){const pts=Array.from({length:lane.length/2},(_,i)=>[lane[i*2],lane[i*2+1]]);roiCtx.strokeStyle='#36c58a';roiCtx.fillStyle='rgba(54,197,138,.16)';roiCtx.beginPath();pts.forEach((p,i)=>i?roiCtx.lineTo(...p):roiCtx.moveTo(...p));if(roiState.laneRoi&&!roiState.laneDraft.length)roiCtx.closePath();roiCtx.fill();roiCtx.stroke();roiCtx.fillStyle='#36c58a';roiCtx.fillText('ĐA GIÁC LÀN',pts[0][0]+6,Math.max(18,pts[0][1]-8));pts.forEach(p=>handle(p[0],p[1],'#36c58a'));}
+    if(roiState.directionVector){const v=roiState.directionVector;roiCtx.strokeStyle='#45a7ff';roiCtx.beginPath();roiCtx.moveTo(v[0],v[1]);roiCtx.lineTo(v[2],v[3]);roiCtx.stroke();const a=Math.atan2(v[3]-v[1],v[2]-v[0]),hx=v[2],hy=v[3],size=Math.max(12,roiState.width/60);roiCtx.beginPath();roiCtx.moveTo(hx,hy);roiCtx.lineTo(hx-size*Math.cos(a-.45),hy-size*Math.sin(a-.45));roiCtx.lineTo(hx-size*Math.cos(a+.45),hy-size*Math.sin(a+.45));roiCtx.closePath();roiCtx.fillStyle='#45a7ff';roiCtx.fill();roiCtx.fillText('HƯỚNG XE',v[0]+6,Math.max(18,v[1]-8));handle(v[0],v[1],'#45a7ff');handle(v[2],v[3],'#45a7ff');}
+  }
+  function drawRoiFrame(source) {
+    if (!roiCanvas || !source) return;
+    roiState.width=source.videoWidth||source.naturalWidth||roiState.width;roiState.height=source.videoHeight||source.naturalHeight||roiState.height;roiState.referenceWidth=roiState.width;roiState.referenceHeight=roiState.height;roiCanvas.width=roiState.width;roiCanvas.height=roiState.height;roiCtx.drawImage(source,0,0,roiState.width,roiState.height);roiState.base=roiCtx.getImageData(0,0,roiState.width,roiState.height);roiWrap.classList.add('active');redrawRoi();$('#roiStatus').textContent='Frame đã nạp. Đang tải vùng đã lưu cho camera/source này.';if($('#loadZoneButton'))$('#loadZoneButton').click();
+  }
+  function setRoiBase(file) {
+    if (!roiCanvas) return;
+    if (!file) {roiWrap.classList.remove('active');$('#roiSourceStatus').textContent='Chọn file ở tab Nhận diện AI trước.';return;}
+    if (isVideo(file.name,file.type)) {
+      roiVideo=document.createElement('video');roiVideo.muted=true;roiVideo.playsInline=true;roiVideo.preload='metadata';roiVideo.src=URL.createObjectURL(file);roiVideo.onloadedmetadata=()=>{$('#roiSourceStatus').textContent='Video đã nạp. Bấm Lấy ảnh mới nhất từ camera để nạp khung hình.';};
+      return;
+    }
+    const image=new Image();image.onload=()=>drawRoiFrame(image);image.src=URL.createObjectURL(file);
+  }
+  if (roiCanvas) {
+    roiCtx=roiCanvas.getContext('2d');roiWrap=$('#roiCanvasWrap');
+    function nearestHandle(p,mode){const candidates=[];const add=(array,key,indices)=>{if(array)indices.forEach(i=>candidates.push({key,index:i,x:array[i],y:array[i+1]}));};if(mode==='stop_line')add(roiState.stopLine,'stopLine',[0,2]);if((mode==='signal_roi'&&roiState.signalRoi)||(mode==='vehicle_detection_roi'&&roiState.vehicleDetectionRoi)){const key=mode==='signal_roi'?'signalRoi':'vehicleDetectionRoi',r=roiState[key];[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]].forEach((q,i)=>candidates.push({key,corner:i,x:q[0],y:q[1]}));}if(mode==='lane_roi')add(roiState.laneRoi,'laneRoi',Array.from({length:(roiState.laneRoi?.length||0)/2},(_,i)=>i*2));if(mode==='direction_vector')add(roiState.directionVector,'directionVector',[0,2]);const limit=Math.max(10,roiState.width/70);return candidates.map(c=>({...c,d:Math.hypot(c.x-p.x,c.y-p.y)})).filter(c=>c.d<=limit).sort((a,b)=>a.d-b.d)[0]||null;}
+    roiCanvas.addEventListener('pointerdown',event=>{const p=roiPoint(event),mode=$('#roiMode').value;roiState.handle=nearestHandle(p,mode);if(mode==='lane_roi'&&!roiState.handle){roiState.laneDraft.push(p.x,p.y);redrawRoi();return;}roiState.dragStart=p;roiState.dragging=!roiState.handle;roiCanvas.setPointerCapture(event.pointerId);});
+    function setAllowedDirection(value){$('#allowedDirection').value=value||'';$('#allowedDirectionLabel').textContent=({up:'Lên',down:'Xuống',left:'Sang trái',right:'Sang phải'})[value]||'Chưa hiệu chỉnh';}
+    roiCanvas.addEventListener('pointermove',event=>{const p=roiPoint(event),mode=$('#roiMode').value;if(roiState.handle){const h=roiState.handle;if(h.key==='stopLine'){roiState.stopLine[h.index]=p.x;roiState.stopLine[h.index+1]=p.y;}else if(h.key==='directionVector'){roiState.directionVector[h.index]=p.x;roiState.directionVector[h.index+1]=p.y;const dx=roiState.directionVector[2]-roiState.directionVector[0],dy=roiState.directionVector[3]-roiState.directionVector[1];setAllowedDirection(Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'down':'up'));}else if(h.key==='laneRoi'){roiState.laneRoi[h.index]=p.x;roiState.laneRoi[h.index+1]=p.y;}else if(h.key==='signalRoi'||h.key==='vehicleDetectionRoi'){const r=roiState[h.key];if(h.corner===0){r[0]=p.x;r[1]=p.y;}if(h.corner===1){r[2]=p.x;r[1]=p.y;}if(h.corner===2){r[2]=p.x;r[3]=p.y;}if(h.corner===3){r[0]=p.x;r[3]=p.y;}}redrawRoi();return;}if(!roiState.dragging||!roiState.dragStart)return;const s=roiState.dragStart;if(mode==='stop_line')roiState.stopLine=[s.x,s.y,p.x,p.y];if(mode==='direction_vector'){roiState.directionVector=[s.x,s.y,p.x,p.y];const dx=p.x-s.x,dy=p.y-s.y;setAllowedDirection(Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'down':'up'));}if(mode==='signal_roi')roiState.signalRoi=[Math.min(s.x,p.x),Math.min(s.y,p.y),Math.max(s.x,p.x),Math.max(s.y,p.y)];if(mode==='vehicle_detection_roi')roiState.vehicleDetectionRoi=[Math.min(s.x,p.x),Math.min(s.y,p.y),Math.max(s.x,p.x),Math.max(s.y,p.y)];redrawRoi();});
+    roiCanvas.addEventListener('pointerup',event=>{roiState.dragging=false;roiState.handle=null;roiState.dragStart=null;if(roiCanvas.hasPointerCapture(event.pointerId))roiCanvas.releasePointerCapture(event.pointerId);});
+    $('#finishLaneButton').addEventListener('click',()=>{if(roiState.laneDraft.length<6){$('#roiStatus').textContent='Đa giác làn cần ít nhất ba đỉnh.';return;}roiState.laneRoi=[...roiState.laneDraft];roiState.laneDraft=[];redrawRoi();});
+    $('#undoRoiButton').addEventListener('click',()=>{if(roiState.laneDraft.length)roiState.laneDraft.splice(-2,2);else if($('#roiMode').value==='lane_roi')roiState.laneRoi=null;else if($('#roiMode').value==='signal_roi')roiState.signalRoi=null;else if($('#roiMode').value==='vehicle_detection_roi')roiState.vehicleDetectionRoi=null;else if($('#roiMode').value==='direction_vector')roiState.directionVector=null;else roiState.stopLine=null;redrawRoi();});
+    $('#captureFrameButton').addEventListener('click',()=>{const liveImg=$('#livePreview');if(liveImg && !liveImg.hidden && liveImg.naturalWidth>0){drawRoiFrame(liveImg);$('#roiStatus').textContent='Đã lấy khung hình mới nhất từ camera trực tiếp.';return;}if(!roiVideo){if(adminSourceFile&&!isVideo(adminSourceFile.name,adminSourceFile.type)){$('#roiStatus').textContent='Ảnh hiện tại đã là khung hình tham chiếu.';}else{$('#roiStatus').textContent='Chưa có luồng camera đang chạy hoặc video tham chiếu.';}return;}roiVideo.currentTime=Math.max(0,(roiVideo.duration||0)*0.95);roiVideo.onseeked=()=>{drawRoiFrame(roiVideo);roiVideo.onseeked=null;};});
+    $('#loadZoneButton').addEventListener('click',async()=>{try{const camera=$('#adminCameraId').value.trim();if(!camera)throw Error('Nhập mã camera/source trước.');const response=await fetch('/api/camera-zones/'+encodeURIComponent(camera));const data=await response.json();if(!response.ok)throw Error(data.error||'Không tải được cấu hình.');const zone=data.zone||{},sx=roiState.width/(zone.reference_width||roiState.width),sy=roiState.height/(zone.reference_height||roiState.height);roiState.stopLine=zone.stop_line_configured?[zone.stop_line_x1*sx,zone.stop_line_y1*sy,zone.stop_line_x2*sx,zone.stop_line_y2*sy]:null;roiState.signalRoi=zone.signal_roi?.map((v,i)=>v*(i%2?sy:sx))||null;roiState.vehicleDetectionRoi=zone.vehicle_detection_roi?.map((v,i)=>v*(i%2?sy:sx))||null;let lane=zone.lane_roi?.map((v,i)=>v*(i%2?sy:sx))||null;if(lane?.length===4)lane=[lane[0],lane[1],lane[2],lane[1],lane[2],lane[3],lane[0],lane[3]];roiState.laneRoi=lane;roiState.laneDraft=[];roiState.directionVector=zone.direction_vector?.map((v,i)=>v*(i%2?sy:sx))||null;setAllowedDirection(zone.allowed_direction||zone.direction);redrawRoi();const ready=zone.stop_line_configured&&zone.signal_roi&&zone.lane_roi&&zone.allowed_direction;$('#roiStatus').textContent='Đã tải cấu hình '+(zone.camera_id||camera)+(ready?' đầy đủ.':' nhưng còn thiếu vùng/hướng; pipeline sẽ tiếp tục chặn vi phạm.');}catch(error){$('#roiStatus').textContent=error.message||'Không tải được cấu hình.';}});
+    $('#adminCameraId').addEventListener('change',()=>$('#loadZoneButton').click());
+    $('#saveZoneButton').addEventListener('click',async()=>{const camera=$('#adminCameraId').value.trim();if(!camera){$('#roiStatus').textContent='Nhập mã camera/source trước khi lưu.';return;}if(roiState.laneDraft.length){$('#roiStatus').textContent='Hoàn tất đa giác làn trước khi lưu.';return;}const line=roiState.stopLine,sr=roiState.signalRoi;const signal=sr?[Math.min(sr[0],sr[2]),Math.min(sr[1],sr[3]),Math.max(sr[0],sr[2]),Math.max(sr[1],sr[3])]:null;const derivedDir=$('#allowedDirection').value||null;const payload={stop_line_ratio:line?((line[1]+line[3])/2)/roiState.height:null,stop_line_x1:line?Math.round(line[0]):0,stop_line_y1:line?Math.round(line[1]):null,stop_line_x2:line?Math.round(line[2]):0,stop_line_y2:line?Math.round(line[3]):null,direction:derivedDir||'up',allowed_direction:derivedDir,direction_vector:roiState.directionVector?.map(Math.round)||null,signal_roi:signal?.map(Math.round)||null,vehicle_detection_roi:roiState.vehicleDetectionRoi?.map(Math.round)||null,lane_roi:roiState.laneRoi?.map(Math.round)||null,reference_width:roiState.width,reference_height:roiState.height};try{const response=await fetch('/api/camera-zones/'+encodeURIComponent(camera),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw Error(data.error||'Không lưu được cấu hình.');const zone=data.zone||{},ready=zone.stop_line_configured&&zone.signal_roi&&zone.lane_roi&&zone.allowed_direction;redrawRoi();$('#roiStatus').textContent='Đã lưu cấu hình '+camera+(ready?' đầy đủ.':' ở trạng thái chưa đầy đủ; hệ thống vẫn chặn tạo vi phạm.');}catch(error){$('#roiStatus').textContent=error.message||'Không lưu được cấu hình.';}});
+  }
+
+  const liveSourceSelect=$('#liveSource'),liveRtspInput=$('#liveRtspUrl'),liveRtspField=$('#liveRtspField'),liveDeviceField=$('#liveDeviceField'),liveDeviceSelect=$('#liveDeviceIndex'),liveRefreshDevicesBtn=$('#refreshLiveDevices'),liveStateBadge=$('#liveStateBadge'),liveActiveInfo=$('#liveActiveInfo'),liveCalibrationWarning=$('#liveCalibrationWarning'),livePlaceholder=$('#livePlaceholder'),livePreview=$('#livePreview'),liveStartBtn=$('#liveStart'),liveStopBtn=$('#liveStop'),liveCameraInput=$('#liveCameraId');
+  let liveStatusTimer=null,liveStarting=false,liveDevicesCache=[];
+  function syncLiveSourceInputs(){
+    if(!liveSourceSelect)return;
+    const isRtsp=liveSourceSelect.value==='rtsp';
+    if(liveRtspField)liveRtspField.hidden=!isRtsp;
+    if(liveRtspInput)liveRtspInput.hidden=!isRtsp;
+    if(liveDeviceField)liveDeviceField.hidden=isRtsp;
+    if(liveRefreshDevicesBtn)liveRefreshDevicesBtn.hidden=isRtsp;
+  }
+  if(liveSourceSelect){liveSourceSelect.addEventListener('change',syncLiveSourceInputs);syncLiveSourceInputs();}
+  if(liveStartBtn){
+    const uiStateMeta={
+      disconnected:{label:'Chưa kết nối',cls:''},
+      connecting:{label:'Đang kết nối',cls:'connecting'},
+      active:{label:'Đang hoạt động',cls:'active'},
+      error:{label:'Lỗi',cls:'error'}
+    };
+    const renderLiveUi=(s,overrideError=null)=>{
+      const state=(s&&s.ui_state)||((s&&s.status==='connected')?'active':(s&&(s.status==='starting'||s.status==='reconnecting'))?'connecting':(s&&(s.status==='error'||s.status==='inference_error'))?'error':'disconnected');
+      const meta=uiStateMeta[state]||uiStateMeta.disconnected;
+      if(liveStateBadge){liveStateBadge.textContent=meta.label;liveStateBadge.className='live-badge'+(meta.cls?' '+meta.cls:'');}
+      const camName=(s&&s.camera_id)||(liveCameraInput&&liveCameraInput.value.trim())||'CAM-01';
+      let devText=(s&&s.device_label)||'';
+      if(!devText&&liveSourceSelect&&liveSourceSelect.value==='webcam'&&liveDeviceSelect&&liveDeviceSelect.selectedOptions.length){
+        devText=liveDeviceSelect.selectedOptions[0].textContent;
+      }else if(!devText&&liveSourceSelect&&liveSourceSelect.value==='rtsp'){
+        devText='IP Camera RTSP';
+      }
+      const resText=(s&&Array.isArray(s.resolution)&&s.resolution.length===2)?` (${s.resolution[0]}×${s.resolution[1]})`:'';
+      if(liveActiveInfo){liveActiveInfo.textContent=`Camera: ${camName} · Thiết bị: ${devText||'Chưa chọn'}${resText}`;}
+      const metricsEl=$('#liveMetrics');
+      const errText=overrideError||(s&&s.error_message)||null;
+      if(metricsEl){
+        if(state==='error'||errText){
+          metricsEl.className='alert-error';
+          metricsEl.textContent=errText||'Không thể kết nối hoặc đọc hình ảnh từ thiết bị camera.';
+        }else if(state==='active'){
+          metricsEl.className='alert-info';
+          const backendTag=s.backend?` · Backend ${s.backend}`:'';
+          metricsEl.textContent=`Đang hoạt động${backendTag} · Nguồn ${s.source_fps||0} FPS · Xử lý AI ${s.processing_fps||0} FPS · Độ trễ ${s.display_latency_ms??'—'} ms · Đã thu ${s.frames_captured||0} khung hình`;
+        }else if(state==='connecting'){
+          metricsEl.className='alert-info';
+          metricsEl.textContent='Đang kết nối tới thiết bị camera và nạp luồng hình ảnh trực tiếp…';
+        }else{
+          metricsEl.className='alert-info';
+          metricsEl.textContent='Chưa kết nối camera. Chọn thiết bị webcam và nhấn Bắt đầu camera.';
+        }
+      }
+      const zoneSummary=s&&s.zone_summary;
+      if(liveCalibrationWarning){
+        if(zoneSummary&&zoneSummary.warning){
+          liveCalibrationWarning.hidden=false;
+          liveCalibrationWarning.textContent=zoneSummary.warning;
+        }else{
+          liveCalibrationWarning.hidden=true;
+          liveCalibrationWarning.textContent='';
+        }
+      }
+      const isRunning=(state==='active'||state==='connecting');
+      liveStartBtn.disabled=liveStarting||isRunning;
+      if(liveStopBtn)liveStopBtn.disabled=liveStarting||!isRunning;
+      if(livePreview&&livePlaceholder){
+        if(state==='active'){
+          livePlaceholder.hidden=true;
+          livePreview.hidden=false;
+          if(!livePreview.getAttribute('src')||!livePreview.getAttribute('src').includes('/api/live-camera/stream')){
+            livePreview.src='/api/live-camera/stream?ts='+Date.now();
+          }
+        }else if(state==='connecting'){
+          livePlaceholder.hidden=false;
+          livePlaceholder.textContent='Đang mở thiết bị camera và nhận khung hình đầu tiên…';
+          livePreview.hidden=true;
+        }else{
+          if(livePreview.getAttribute('src'))livePreview.removeAttribute('src');
+          livePreview.hidden=true;
+          livePlaceholder.hidden=false;
+          livePlaceholder.textContent=state==='error'?(errText||'Không thể hiển thị hình ảnh từ camera.'):'Chưa có luồng hình ảnh. Chọn thiết bị camera ở trên và nhấn Bắt đầu camera để hiển thị trực tiếp.';
+        }
+      }
+    };
+    const loadWebcamDevices=async(preserveSelection=true)=>{
+      if(!liveDeviceSelect)return;
+      const prevVal=preserveSelection?liveDeviceSelect.value:'';
+      if(liveRefreshDevicesBtn)liveRefreshDevicesBtn.disabled=true;
+      try{
+        const resp=await fetch('/api/live-camera/devices',{cache:'no-store'});
+        const data=await resp.json();
+        if(!resp.ok)throw Error(data.error||'Không quét được danh sách thiết bị camera.');
+        liveDevicesCache=Array.isArray(data.devices)?data.devices:[];
+        liveDeviceSelect.innerHTML='';
+        if(!liveDevicesCache.length){
+          const opt=document.createElement('option');
+          opt.value='0';
+          opt.textContent='Không phát hiện webcam khả dụng (thử index 0)';
+          liveDeviceSelect.appendChild(opt);
+        }else{
+          for(const dev of liveDevicesCache){
+            const opt=document.createElement('option');
+            opt.value=String(dev.index);
+            const recTag=dev.recommended?' [Khuyên dùng]':'';
+            const resTag=(dev.width&&dev.height)?` · ${dev.width}×${dev.height}`:'';
+            opt.textContent=`${dev.label}${resTag}${recTag}`;
+            liveDeviceSelect.appendChild(opt);
+          }
+          const activeIdx=data.active_device_index;
+          const recIdx=data.recommended_index;
+          if(activeIdx!==null&&activeIdx!==undefined&&liveDevicesCache.some(d=>String(d.index)===String(activeIdx))){
+            liveDeviceSelect.value=String(activeIdx);
+          }else if(preserveSelection&&prevVal!==''&&liveDevicesCache.some(d=>String(d.index)===prevVal)){
+            liveDeviceSelect.value=prevVal;
+          }else if(recIdx!==null&&recIdx!==undefined){
+            liveDeviceSelect.value=String(recIdx);
+          }
+        }
+      }catch(error){
+        liveDeviceSelect.innerHTML='<option value="0">Webcam #0 (mặc định)</option>';
+      }finally{
+        if(liveRefreshDevicesBtn)liveRefreshDevicesBtn.disabled=false;
+      }
+    };
+    const refreshLiveStatus=async()=>{
+      try{
+        const cam=encodeURIComponent((liveCameraInput&&liveCameraInput.value.trim())||'CAM-01');
+        const response=await fetch('/api/live-camera/status?camera_id='+cam,{cache:'no-store'});
+        const data=await response.json();
+        if(!response.ok)throw Error(data.error||'Không lấy được trạng thái camera.');
+        const s=data.status||{};
+        renderLiveUi(s);
+        if(s.ui_state!=='active'&&s.ui_state!=='connecting'&&liveStatusTimer){
+          clearInterval(liveStatusTimer);liveStatusTimer=null;
+        }
+      }catch(error){
+        renderLiveUi({ui_state:'error',camera_id:(liveCameraInput&&liveCameraInput.value.trim())||'CAM-01'},error.message||'Không lấy được trạng thái camera.');
+      }
+    };
+    if(livePreview){
+      livePreview.addEventListener('error',()=>{
+        if(!livePreview.hidden){refreshLiveStatus();}
+      });
+    }
+    if(liveRefreshDevicesBtn){
+      liveRefreshDevicesBtn.addEventListener('click',async()=>{await loadWebcamDevices(false);await refreshLiveStatus();});
+    }
+    if(liveCameraInput){
+      liveCameraInput.addEventListener('change',()=>{refreshLiveStatus();});
+    }
+    if(liveDeviceSelect){
+      liveDeviceSelect.addEventListener('change',()=>{
+        if(liveStateBadge&&liveStateBadge.textContent==='Chưa kết nối'){refreshLiveStatus();}
+      });
+    }
+    liveStartBtn.addEventListener('click',async()=>{
+      if(liveStarting)return;
+      liveStarting=true;
+      const cameraId=(liveCameraInput&&liveCameraInput.value.trim())||'CAM-01';
+      const isWebcam=!liveSourceSelect||liveSourceSelect.value==='webcam';
+      const source=isWebcam?'webcam':(liveRtspInput?liveRtspInput.value.trim():'');
+      if(!source){
+        liveStarting=false;
+        renderLiveUi({ui_state:'error',camera_id:cameraId},'Vui lòng nhập đường dẫn RTSP hợp lệ trước khi bắt đầu.');
+        return;
+      }
+      const selectedIdx=isWebcam&&liveDeviceSelect?Number.parseInt(liveDeviceSelect.value,10):null;
+      const selectedDev=isWebcam?liveDevicesCache.find(d=>Number(d.index)===selectedIdx):null;
+      const payload={camera_id:cameraId,source};
+      if(isWebcam&&Number.isInteger(selectedIdx)){
+        payload.device_index=selectedIdx;
+        if(selectedDev&&selectedDev.label)payload.device_label=selectedDev.label;
+      }
+      renderLiveUi({ui_state:'connecting',camera_id:cameraId,device_label:payload.device_label||(isWebcam?`Webcam #${selectedIdx??0}`:'IP Camera RTSP')});
+      try{
+        const response=await fetch('/api/live-camera/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const data=await response.json();
+        if(!response.ok||!data.ok){
+          const errMsg=data.error||'Không thể khởi động camera.';
+          renderLiveUi(Object.assign({},data.status||{},{ui_state:'error',camera_id:cameraId,error_message:errMsg}),errMsg);
+          return;
+        }
+        if(livePreview){livePreview.src='/api/live-camera/stream?ts='+Date.now();}
+        renderLiveUi(data.status||{ui_state:'active',camera_id:cameraId});
+        if(liveStatusTimer)clearInterval(liveStatusTimer);
+        liveStatusTimer=setInterval(refreshLiveStatus,1200);
+      }catch(error){
+        renderLiveUi({ui_state:'error',camera_id:cameraId},error.message||'Lỗi kết nối khi khởi động camera.');
+      }finally{
+        liveStarting=false;
+        refreshLiveStatus();
+      }
+    });
+    if(liveStopBtn){
+      liveStopBtn.addEventListener('click',async()=>{
+        if(liveStatusTimer){clearInterval(liveStatusTimer);liveStatusTimer=null;}
+        if(livePreview){livePreview.removeAttribute('src');livePreview.hidden=true;}
+        try{
+          const response=await fetch('/api/live-camera/stop',{method:'POST'});
+          const data=await response.json();
+          if(!response.ok)throw Error(data.error||'Không thể dừng camera.');
+          renderLiveUi(data.status||{ui_state:'disconnected',camera_id:(liveCameraInput&&liveCameraInput.value.trim())||'CAM-01'});
+        }catch(error){
+          renderLiveUi({ui_state:'error',camera_id:(liveCameraInput&&liveCameraInput.value.trim())||'CAM-01'},error.message||'Không thể dừng camera.');
+        }
+      });
+    }
+    loadWebcamDevices(false).then(()=>refreshLiveStatus());
+  }
+  function escapeHtml(value) {return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  function adminEvidenceLink(path) {const url=evidenceUrl(path);return url?`<a href="${url}" target="_blank" rel="noopener">Mở</a>`:'—';}
+  function renderEvidenceCard(title, path, isVid=false) {
+    const url=evidenceUrl(path);
+    if (!url) return `<div class="evidence-card"><h4>${escapeHtml(title)}</h4><div class="empty-ev">Chưa có tệp bằng chứng</div></div>`;
+    if (isVid) return `<div class="evidence-card"><h4>${escapeHtml(title)}</h4><video controls playsinline preload="metadata" src="${url}"></video></div>`;
+    return `<div class="evidence-card"><h4>${escapeHtml(title)}</h4><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(title)}"></a></div>`;
+  }
+  async function openViolationDetailModal(violationId) {
+    showModal('violationDetail', 'Chi tiết hồ sơ vi phạm #' + violationId);
+    const box=$('#violationDetailContent');
+    box.textContent='Đang tải đầy đủ bằng chứng từ máy chủ…';
+    try {
+      const res=await fetch('/api/admin/violations/'+encodeURIComponent(violationId),{headers:{Accept:'application/json'},cache:'no-store'});
+      const ct = String(res.headers.get('content-type') || '').toLowerCase();
+      if (!ct.includes('application/json')) throw Error('Máy chủ trả về phản hồi không phải JSON (HTTP ' + res.status + ').');
+      const data=await res.json();
+      if (!res.ok || !data.violation) throw Error(data.error||'Không tải được chi tiết hồ sơ.');
+      const v=data.violation;
+      const meta=v.metadata||{};
+      const origPath=v.original_frame_path||meta.original_frame_path;
+      const ocrConf=v.ocr_confidence!=null?(Math.round(Number(v.ocr_confidence)*100)+'%'):'—';
+      const tsStr=v.crossing_timestamp_seconds!=null?('Video '+formatSourceTime(v.crossing_timestamp_seconds)):(v.source_timestamp_seconds!=null?('Video '+formatSourceTime(v.source_timestamp_seconds)):(v.violation_time||'—'));
+      box.innerHTML=`
+        <div class="violation-meta-grid">
+          <div><strong>Mã vi phạm:</strong> #${escapeHtml(v.id)}</div>
+          <div><strong>Hành vi:</strong> <span style="color:#b12730;font-weight:700">${escapeHtml(v.reason||'Vượt đèn đỏ')}</span></div>
+          <div><strong>Trạng thái xác minh:</strong> ${escapeHtml(v.verification_status||v.status||'pending')}</div>
+          <div><strong>Biển số (OCR):</strong> <b>${escapeHtml(v.plate||'UNKNOWN')}</b></div>
+          <div><strong>Raw OCR / Tin cậy:</strong> ${escapeHtml(v.raw_ocr||'UNKNOWN')} (${escapeHtml(ocrConf)})</div>
+          <div><strong>Loại phương tiện:</strong> ${escapeHtml(labelVehicle(v.vehicle_type))}</div>
+          <div><strong>Frame / Thời điểm:</strong> ${escapeHtml(v.crossing_frame_index??v.frame_index??'—')} · ${escapeHtml(tsStr)}</div>
+          <div><strong>Đèn lúc vượt vạch:</strong> ${escapeHtml(String(v.signal_state_at_crossing||v.light_state||'red').toUpperCase())}</div>
+        </div>
+        <div class="evidence-gallery">
+          ${renderEvidenceCard('Ảnh toàn cảnh gốc (Original Frame)', origPath)}
+          ${renderEvidenceCard('Ảnh đã chú thích (Annotated Frame)', v.evidence_path)}
+          ${renderEvidenceCard('Ảnh crop phương tiện (Vehicle Crop)', v.vehicle_crop_path)}
+          ${renderEvidenceCard('Ảnh crop biển số (Plate Crop)', v.plate_crop_path)}
+        </div>
+        ${v.violation_video_path||v.result_path?renderEvidenceCard('Video bằng chứng', v.violation_video_path||v.result_path, true):''}
+        <div class="action-row" style="margin-top:12px"><a class="button" href="/api/admin/violations/${encodeURIComponent(v.id)}/report.pdf" target="_blank" rel="noopener">Xuất biên bản PDF</a></div>
+      `;
+    } catch (error) {
+      box.innerHTML=`<div class="dialog-error">${escapeHtml(error.message||'Lỗi tải chi tiết hồ sơ.')}</div>`;
+    }
+  }
+  async function loadAdminDashboard() {
+    if (document.body.dataset.initialPage!=='admin') return;
+    try {
+      const response=await fetch('/api/admin/overview',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok)throw Error(data.error||'Không tải được dữ liệu Admin.');
+      const overview=data.overview||{};$('#adminTotal').textContent=overview.real_total??overview.total??0;$('#adminPending').textContent=overview.pending??0;$('#adminVerified').textContent=overview.verified??0;
+$('#adminEvents').innerHTML=(data.violations||[]).filter(r=>!r.test_only).map(r=>{
+ const status=r.status||'pending';
+ const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
+ const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
+ const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified">Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected">Bác bỏ</button>';
+ return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(status)}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
+}).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
+    } catch(error) {$('#adminEvents').innerHTML=`<tr><td colspan="7">${escapeHtml(error.message||'Không tải được dữ liệu Admin.')}</td></tr>`;}
+  }
+  if ($('#adminEvents')) {
+    $('#adminEvents').addEventListener('click',async event=>{const detail=event.target.closest('[data-detail]'),review=event.target.closest('[data-review]'),del=event.target.closest('[data-delete]');if(detail){await openViolationDetailModal(detail.dataset.detail);return;}if(review){await fetch('/api/admin/violations/'+review.dataset.review+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:review.dataset.status})});await loadAdminDashboard();}if(del&&confirm('Xóa hồ sơ này?')){await fetch('/api/admin/violations/'+del.dataset.delete,{method:'DELETE'});await loadAdminDashboard();}});
+    loadAdminDashboard();
+  }
+
+})();
+</script>
+</body>
+</html>

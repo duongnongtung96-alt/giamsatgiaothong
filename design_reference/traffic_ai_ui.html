@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hệ thống giám sát và tra cứu vi phạm giao thông đèn đỏ</title>
+  <!-- UI reference only. Use the existing Flask backend, API routes and real evidence data when integrating. -->
+  <style>
+  :root{--navy:#142b50;--navy-deep:#101a2f;--wine:#9c242c;--gold:#cb982f;--gold-light:#e4bd67;--ink:#182639;--muted:#627188;--border:#dce4ee;--background:#f8fafc;--cream:#fff5da}
+  *{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink);font:13px/1.55 Arial,"Helvetica Neue",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+  .site{min-height:100vh;display:flex;flex-direction:column}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+  /* Header đơn sắc, không có họa tiết trống đồng hoặc ảnh nền. */
+  .hero{position:relative;overflow:hidden;border-top:2px solid #c69a43;border-bottom:2px solid #c69a43;background:#fff3d5}
+  .hero-inner{min-height:156px;display:grid;place-items:center;padding:22px 20px;text-align:center}
+  .hero-eyebrow{font-family:Arial,"Helvetica Neue",sans-serif;font-size:11.5px;line-height:1.45;text-transform:uppercase;font-weight:600;color:#744e1b;letter-spacing:.045em}
+  .hero h1{font-family:Arial,"Helvetica Neue",sans-serif;font-size:clamp(21px,2.15vw,27px);line-height:1.35;max-width:1080px;margin:8px auto;color:#8f2027;font-weight:700;letter-spacing:0;text-transform:uppercase}
+  .hero-sub{font-family:Arial,"Helvetica Neue",sans-serif;font-size:12px;line-height:1.5;color:#66552b;font-weight:400;letter-spacing:0;margin-top:5px}
+  nav{background:var(--navy);border-bottom:3px solid var(--gold)}.nav-tabs{display:flex;align-items:stretch;gap:1px;overflow-x:auto;scrollbar-width:thin}.nav-tabs button{border:0;background:transparent;color:#fff;padding:14px 21px;font-size:12px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}.nav-tabs button:hover{background:#203e6d}.nav-tabs button.active{background:var(--wine);border-bottom-color:var(--gold-light)}
+  main{flex:1;padding:27px 0 36px}.page{display:none}.page.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:18px;padding:19px 21px}.heading{font-size:16px;color:var(--navy);font-weight:750;margin:0 0 17px;display:flex;gap:9px;align-items:center}.heading .symbol{color:var(--wine);font-size:20px}.field-grid{display:grid;grid-template-columns:1fr 2fr;gap:14px}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;height:38px;border:1px solid #c7d3e0;border-radius:4px;padding:7px 11px;color:#24354c;background:#fafcff}.action-row{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}.button{border:1px solid transparent;background:var(--navy);border-radius:4px;color:#fff;display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:9px 15px;min-height:36px;font-size:12px;font-weight:700;text-decoration:none}.button:hover{filter:brightness(.9)}.button.red{background:var(--wine)}.button.green{background:#14734e}.button.outline{background:white;border-color:#c8d2df;color:#2e4666}.button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
+  .section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:0 1px 12px;margin:19px 0 14px;border-bottom:1px solid #dbe3ee;font-size:14px;color:var(--navy);font-weight:750}.section-title small{font-size:11px;color:#718095;font-weight:400}
+  .record{padding:17px 18px}.evidence-photo{width:100%;aspect-ratio:2.15;position:relative;background:linear-gradient(145deg,#162a3c,#52636d);border:1px solid #d7e0e9;border-radius:4px;overflow:hidden}.evidence-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}.evidence-photo .tag{position:absolute;top:10px;left:10px;background:#a42a32;color:#fff;font-size:11px;padding:5px 8px;font-weight:700}.evidence-photo .unavailable{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#cdd5de}.evidence-photo:has(img:not([src])) .unavailable{display:flex}
+  .plate-row{margin-top:9px;padding:10px 12px;border:1px solid #9fb0c6;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:10px}.plate-row span{color:#536c8b;font-size:12px}.plate-row b{letter-spacing:.03em;color:#07182c;font-size:15px}
+  .record-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px 0 13px;padding-bottom:10px;border-bottom:1px solid #e9edf2}.pill{border:1px solid #c5d7f6;background:#edf4ff;color:#2b4785;padding:4px 8px;border-radius:3px;font-size:11px;font-weight:650}.pill.warn{background:#fff5e7;border-color:#e8d2a7;color:#8b5c22}.pill.done{background:#eef8f2;border-color:#b9ddc7;color:#24704c}
+  .offense{font-weight:750;color:#b12730;margin:0 0 15px;font-size:13px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:12px}.detail-grid strong{color:#26354b}.record-bottom{margin-top:18px;border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.record-bottom .fine{font-size:12px;color:#536780}.fine b{color:var(--wine);font-size:14px}.no-record{text-align:center;padding:37px 20px}.no-record h3{color:#23754e;margin:0 0 8px;font-size:16px}.no-record p{color:#6b788a;margin:0}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.media-card{border:1px solid #dce4ed;border-radius:4px;padding:9px;background:#fff}.media-card strong{display:block;margin:0 0 9px;font-size:12px}.screen{background:#192436;aspect-ratio:16/9;display:grid;place-items:center;color:#c8d2de;text-align:center;overflow:hidden;border-radius:3px}.screen video,.screen img{width:100%;height:100%;object-fit:contain}.upload-controls{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:15px}.upload-controls input{max-width:100%;font-size:12px}.help-copy{color:#617088;font-size:12px;margin:0 0 15px}.camera-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.camera-card{border:1px solid #dce3eb;border-radius:4px;overflow:hidden}.camera-art{background:#e4e9ef;aspect-ratio:16/10;display:grid;place-items:center;font-size:31px;color:#8493a4}.camera-content{padding:12px}.camera-content h3{font-size:13px;margin:0 0 6px}.camera-content p{margin:0 0 11px;font-size:12px;color:#6a7b8d}.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide-step{border:1px solid #dce3eb;padding:16px;border-radius:5px}.guide-step h3{margin:0 0 7px;color:var(--navy);font-size:13px}.guide-step p{margin:0;color:#6a788b;font-size:12px}
+  footer{background:var(--navy-deep);padding:19px 0;color:#eff3f9}footer .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer-title{font-size:12px;font-weight:800;text-transform:uppercase}.copyright{font-size:11px;color:#a0aac0;margin-top:4px}.contacts{display:flex;gap:16px;flex-wrap:wrap;color:#b6c1d2;margin-top:7px;font-size:11.5px}.contacts a{color:#d8dfeb;text-decoration:none}.contacts a:hover{text-decoration:underline}.officer-entry{border:0;background:none;color:#b8c7dc;display:flex;gap:7px;align-items:center;font-size:11.5px;text-decoration:underline;padding:6px 0}.officer-entry:hover{color:#fff}.lock{display:block;width:14px;height:14px;flex:none}
+  .modal-overlay{display:none;position:fixed;inset:0;background:#0b1627a6;align-items:center;justify-content:center;padding:16px;z-index:100}.modal-overlay.open{display:flex}.dialog{width:min(440px,100%);background:white;border:1px solid #dce2eb;border-radius:5px;box-shadow:0 20px 50px #0003;padding:21px 23px}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e4e9f0;padding-bottom:13px;margin-bottom:17px}.dialog h2{font-size:16px;color:var(--navy);margin:0}.dialog-head button{border:0;background:none;font-size:25px;color:#8592a6}.dialog p{margin:0 0 14px;color:#526278}.dialog input{width:100%;height:39px;padding:7px 10px;border:1px solid #c9d4e0;border-radius:4px;margin-bottom:13px}.dialog label{display:block;font-weight:650;font-size:12px;margin-bottom:6px}.dialog-error{color:#ad2c33;font-size:11px;margin-top:5px}
+  @media(max-width:700px){.hero-inner{min-height:145px;padding:20px 10px}.hero h1{font-size:19px;line-height:1.4}.container{width:min(100% - 24px,1120px)}.nav-tabs button{padding:12px 10px;font-size:11px}main{padding:16px 0 25px}.card{padding:15px}.field-grid,.media-grid,.camera-grid,.guide-grid,.detail-grid{grid-template-columns:1fr}.record{padding:12px}.evidence-photo{aspect-ratio:16/10}.footer-grid{align-items:flex-start!important;flex-direction:column}.section-title{align-items:flex-start;flex-direction:column;gap:4px}}
+  </style>
+</head>
+<body>
+<div class="site">
+  <header class="hero">
+    <div class="container hero-inner">
+      <div><div class="hero-eyebrow">Thông tin giao thông</div>
+        <h1>HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</h1>
+        <div class="hero-sub">Tra cứu thông tin vi phạm và theo dõi tình hình giao thông</div>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Điều hướng chính"><div class="container nav-tabs">
+    <button class="active" data-page="lookup">Tra cứu vi phạm</button>
+    <button data-page="analysis">Nhận diện AI</button>
+    <button data-page="cameras">Camera giao thông</button>
+    <button data-page="guide">Hướng dẫn</button>
+  </div></nav>
+  <main class="container">
+    <section class="page active" id="lookup">
+      <div class="card"><h2 class="heading"><span class="symbol">⌕</span>Tra cứu phương tiện vi phạm giao thông qua biển kiểm soát</h2>
+      <form id="searchForm"><div class="field-grid">
+        <div class="field"><label for="vehicleType">Loại phương tiện:</label><select id="vehicleType"><option value="all">Tất cả loại xe (ô tô và xe máy)</option><option value="car">Ô tô</option><option value="motorcycle">Xe máy</option></select></div>
+        <div class="field"><label for="plateInput">Biển số xe cần kiểm tra:</label><input id="plateInput" value="30H-892.34" autocomplete="off" placeholder="Nhập biển kiểm soát" required></div>
+      </div><div class="action-row"><button class="button" type="submit">⌕ &nbsp; Tra cứu ngay</button></div></form></div>
+      <div class="section-title"><span>Bằng chứng và kết quả ghi nhận</span><small>Thông tin phương tiện</small></div>
+      <article class="card record" id="record">
+        <div class="evidence-photo">
+          <!-- Replace with a verified camera image URL from backend when integrating. This image is only a visual asset in static UI reference. -->
+          <img id="evidenceImage" src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200&amp;auto=format&amp;fit=crop&amp;q=85" alt="Hình ảnh phương tiện" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="unavailable">Không có ảnh chứng cứ</div><span class="tag">Hình ảnh camera ghi nhận</span>
+        </div>
+        <div class="plate-row"><span>Biển số nhận diện:</span><b id="plateValue">30H-892.34</b></div>
+        <div class="record-meta"><span class="pill" id="recordId">Mã bản ghi: VP-2026-0891</span><span class="pill warn" id="recordStatus">Trạng thái: Chờ xác minh</span></div>
+        <p class="offense">⚠ Hành vi ghi nhận: Không chấp hành tín hiệu đèn đỏ</p>
+        <div class="detail-grid"><div><strong>Thời gian ghi nhận:</strong> <span id="recordTime">14:32:05 - 12/11/2026</span></div><div><strong>Địa điểm ghi nhận:</strong> <span id="recordPlace">Ngã tư Nguyễn Trãi - Khuất Duy Tiến, Hà Nội</span></div><div><strong>Loại phương tiện:</strong> <span id="recordVehicle">Ô tô</span></div><div><strong>Tình trạng xử lý:</strong> <span id="processStatus">Chờ xác minh</span></div></div>
+        <div class="record-bottom"><div class="fine" id="fineContainer">Mức phạt: <b id="fineValue">Theo quyết định xử phạt</b></div><div class="action-row" style="margin:0"><button class="button outline" id="feedbackButton">Gửi phản hồi / Kháng nghị</button><button class="button green" id="payButton">Nộp phạt trực tuyến</button></div></div>
+      </article>
+      <div class="card no-record hidden" id="noRecord"><h3>✓ Chưa phát hiện vi phạm</h3><p id="notFoundText">Không tìm thấy bản ghi liên quan đến biển kiểm soát.</p></div>
+    </section>
+    <section class="page" id="analysis"><div class="card"><h2 class="heading">Nhận diện giao thông từ hình ảnh và video</h2><p class="help-copy">Chọn một tệp ảnh hoặc video để theo dõi quá trình xử lý và xem kết quả.</p>
+      <div class="media-grid"><div class="media-card"><strong>Hình ảnh / video đầu vào</strong><div class="screen" id="inputScreen">Chưa chọn tệp đầu vào</div></div><div class="media-card"><strong>Hình ảnh / video sau nhận diện</strong><div class="screen" id="outputScreen">Chưa có kết quả</div></div></div>
+      <div class="upload-controls"><div class="field"><label for="mediaFile">Chọn ảnh hoặc video:</label><input id="mediaFile" type="file" accept="image/*,video/*"></div><button class="button" type="button" id="processButton" disabled>Xử lý</button></div>
+    </div></section>
+    <section class="page" id="cameras"><div class="card"><h2 class="heading">Camera giao thông</h2><div class="camera-grid">
+      <div class="camera-card"><div class="camera-art">▣</div><div class="camera-content"><h3>Camera giao thông 01</h3><p>Chưa kết nối</p><button class="button outline" disabled>Xem camera</button></div></div>
+      <div class="camera-card"><div class="camera-art">▣</div><div class="camera-content"><h3>Camera giao thông 02</h3><p>Chưa kết nối</p><button class="button outline" disabled>Xem camera</button></div></div>
+      <div class="camera-card"><div class="camera-art">▣</div><div class="camera-content"><h3>Camera giao thông 03</h3><p>Chưa kết nối</p><button class="button outline" disabled>Xem camera</button></div></div>
+    </div></div></section>
+    <section class="page" id="guide"><div class="card"><h2 class="heading">Hướng dẫn sử dụng</h2><div class="guide-grid">
+      <div class="guide-step"><h3>Tra cứu vi phạm</h3><p>Nhập biển kiểm soát và loại phương tiện, sau đó nhấn Tra cứu ngay.</p></div>
+      <div class="guide-step"><h3>Kiểm tra kết quả</h3><p>Xem thời gian, địa điểm, tình trạng hồ sơ và chứng cứ tương ứng.</p></div>
+      <div class="guide-step"><h3>Theo dõi giao thông</h3><p>Chọn nguồn camera có sẵn để xem tình hình giao thông.</p></div>
+    </div></div></section>
+  </main>
+  <footer><div class="container footer-grid"><div>
+    <div class="footer-title">HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</div>
+    <div class="copyright">BẢN QUYỀN © 2026 HỆ THỐNG GIÁM SÁT &amp; TRA CỨU VI PHẠM GIAO THÔNG ĐÈN ĐỎ</div>
+    <div class="contacts"><span>Hỗ trợ: <a href="tel:0866090605">0866090605</a></span><span>Email: <a href="mailto:dtc235200159@ictu.edu.vn">dtc235200159@ictu.edu.vn</a></span></div>
+  </div><button class="officer-entry" type="button" id="officerLogin"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Cổng xác thực cán bộ nghiệp vụ</span></button></div></footer>
+</div>
+<div class="modal-overlay" id="modal" role="presentation"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog-head"><h2 id="modalTitle">Thông báo</h2><button id="closeModal" aria-label="Đóng">×</button></div>
+  <div id="paymentBody" hidden><p>Bạn có muốn chuyển đến Cổng Dịch vụ công Quốc gia để tra cứu và nộp phạt trực tuyến không?</p><div class="action-row"><button class="button outline" data-close>Hủy</button><a class="button" href="https://dichvucong.gov.vn/" rel="noopener noreferrer" target="_blank">Đồng ý chuyển hướng</a></div></div>
+  <div id="authBody" hidden><p>Vui lòng nhập thông tin xác thực nghiệp vụ.</p><form id="authForm"><label for="officerCode">Mã thẻ cán bộ:</label><input id="officerCode" autocomplete="username" placeholder="Nhập mã thẻ cán bộ" required><label for="officerPassword">Mật khẩu xác thực nghiệp vụ:</label><input id="officerPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><div class="dialog-error hidden" id="authError"></div><div class="action-row"><button type="button" class="button outline" data-close>Hủy</button><button type="submit" class="button">Đăng nhập nghiệp vụ</button></div></form></div>
+  <div id="messageBody" hidden><p id="messageText"></p><div class="action-row"><button class="button outline" data-close>Đóng</button></div></div>
+</div></div>
+<script>
+(() => {
+  'use strict';
+  // Static UI-only records. They must never be served as official violation decisions.
+  const records={
+    '30H89234':{id:'VP-2026-0891',plate:'30H-892.34',type:'car',vehicle:'Ô tô',time:'14:32:05 - 12/11/2026',place:'Ngã tư Nguyễn Trãi - Khuất Duy Tiến, Hà Nội',status:'Chờ xác minh',fine:'Theo quyết định xử phạt',evidence:'https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200&auto=format&fit=crop&q=85'},
+    '29D156789':{id:'VP-2026-0890',plate:'29D1-567.89',type:'motorcycle',vehicle:'Xe máy',time:'14:28:19 - 12/11/2026',place:'Ngã tư Nguyễn Trãi - Khuất Duy Tiến, Hà Nội',status:'Đang rà soát',fine:'Theo quyết định xử phạt',evidence:'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1200&auto=format&fit=crop&q=85'}
+  };
+  const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);
+  const modal=$('#modal');const norm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  function showModal(kind,title,text){$('#modalTitle').textContent=title;['payment','auth','message'].forEach(k=>$('#'+k+'Body').hidden=k!==kind);if(text)$('#messageText').textContent=text;modal.classList.add('open');}
+  function closeModal(){modal.classList.remove('open');$('#officerPassword').value='';}
+  $$('[data-page]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('[data-page]').forEach(p=>p.classList.toggle('active',p===button));window.location.hash=id==='lookup'?'tra-cuu':id;}));
+  $('#searchForm').addEventListener('submit',e=>{e.preventDefault();const key=norm($('#plateInput').value);const type=$('#vehicleType').value;const r=records[key];const match=r&&(type==='all'||type===r.type);
+    $('#record').classList.toggle('hidden',!match);$('#noRecord').classList.toggle('hidden',!!match);
+    if(!match){$('#notFoundText').textContent='Không tìm thấy bản ghi phù hợp với biển kiểm soát '+$('#plateInput').value.toUpperCase()+'.';return;}
+    $('#plateValue').textContent=r.plate;$('#recordId').textContent='Mã bản ghi: '+r.id;$('#recordStatus').textContent='Trạng thái: '+r.status;$('#recordTime').textContent=r.time;$('#recordPlace').textContent=r.place;$('#recordVehicle').textContent=r.vehicle;$('#processStatus').textContent=r.status;$('#fineValue').textContent=r.fine;
+    const img=$('#evidenceImage');img.style.display='block';img.nextElementSibling.style.display='none';img.src=r.evidence;
+  });
+  $('#payButton').addEventListener('click',()=>showModal('payment','Xác nhận chuyển trang'));
+  $('#feedbackButton').addEventListener('click',()=>showModal('message','Gửi phản hồi / Kháng nghị','Thông tin phản hồi cần được tiếp nhận và xử lý thông qua bộ phận quản lý hồ sơ.'));
+  $('#officerLogin').addEventListener('click',()=>showModal('auth','Xác thực thẻ cán bộ nghiệp vụ'));
+  $('#closeModal').addEventListener('click',closeModal);$$('[data-close]').forEach(b=>b.addEventListener('click',closeModal));modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  $('#authForm').addEventListener('submit',e=>{e.preventDefault();$('#authError').textContent='Chưa có phản hồi từ dịch vụ xác thực. Không tạo phiên đăng nhập khi chưa được backend xác minh.';$('#authError').classList.remove('hidden');$('#officerPassword').value='';});
+  let uploadedUrl=null;
+  $('#mediaFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];$('#processButton').disabled=!file;const screen=$('#inputScreen');if(uploadedUrl){URL.revokeObjectURL(uploadedUrl);uploadedUrl=null;}screen.replaceChildren();if(!file){screen.textContent='Chưa chọn tệp đầu vào';return;}uploadedUrl=URL.createObjectURL(file);
+    if(file.type.startsWith('video/')){const v=document.createElement('video');v.src=uploadedUrl;v.controls=true;v.preload='metadata';screen.appendChild(v);}else if(file.type.startsWith('image/')){const img=document.createElement('img');img.src=uploadedUrl;img.alt='Ảnh đã chọn';screen.appendChild(img);}else screen.textContent='Định dạng tệp không được hỗ trợ';
+  });
+  $('#processButton').addEventListener('click',()=>showModal('message','Thông báo','Tệp đã được chọn. Chức năng nhận diện cần kết nối với backend hiện có để trả kết quả thật.'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "camera_id": "TEST-CCTV-6S",
+  "reference_width": 768,
+  "reference_height": 576,
+  "stop_line_x1": 0,
+  "stop_line_x2": 768,
+  "stop_line_y1": 350,
+  "stop_line_y2": 350,
+  "stop_line_ratio": 0.6076388889,
+  "direction": "up",
+  "signal_roi": [0, 0, 768, 160],
+  "location": "TEST ONLY - experimental line, not verified violation ground truth"
+}

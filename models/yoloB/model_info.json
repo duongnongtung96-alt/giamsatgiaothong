@@ -1,0 +1,28 @@
+{
+  "model_role": "YOLO-B",
+  "task": "traffic_light_detection",
+  "checkpoint": "best.pt",
+  "checkpoint_size_bytes": 5482699,
+  "sha256": "e1a3490112b73544aaad8d0960c1c7d46185338b0a1fcaeed24d6caa3a44c2f0",
+  "architecture": "YOLO11n + CBAM",
+  "cbam_layer": 17,
+  "detect_inputs": [
+    17,
+    20,
+    23
+  ],
+  "classes": {
+    "0": "green",
+    "1": "red",
+    "2": "yellow"
+  },
+  "class_mapping": {
+    "green": "green_light",
+    "red": "red_light",
+    "yellow": "yellow_light"
+  },
+  "ultralytics_version": "8.4.208",
+  "runtime_profile": "official_v2",
+  "confidence_threshold": 0.25,
+  "note": "YOLO-B V2 is the official default traffic-light model. YOLO-B V1 is not a runtime fallback."
+}

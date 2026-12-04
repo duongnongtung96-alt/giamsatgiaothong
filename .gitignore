@@ -1,0 +1,68 @@
+# Python environments, caches, and bytecode
+.venv/
+.venv-cuda/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Local secrets, environment variables, and credentials
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases (all SQLite files, WAL/SHM/journal anywhere in workspace)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite*
+data/*.db
+data/*.sqlite*
+
+# Datasets, archives, runtime uploads, outputs, and training artifacts
+datasets/
+uploads/
+results/
+training_results/
+runtime_tmp/
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.log
+*.tmp
+
+# Backups and intermediate / duplicate model checkpoints
+# (Active 4 checkpoints models/yolo{A,B,C,D}/best.pt are kept under ~21.4 MB total)
+backups/
+.codex_backups/
+models/**/weights/
+models/**/epoch*.pt
+models/**/last.pt
+models/yoloB/yoloB_finetuned_v2.pt
+models/yoloC/args.yaml
+
+# Internal audit reports, test logs, and private webcam/evidence screenshots
+reports/
+docs/system_audit/
+docs/test-results/
+TASK36_FULL_PROJECT_AUDIT.md
+TASK36B_CLEANUP_REPORT.md
+HUONG_DAN_AP_PATCH.txt
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
