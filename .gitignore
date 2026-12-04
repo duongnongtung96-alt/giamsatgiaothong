@@ -35,6 +35,8 @@ data/*.sqlite*
 datasets/
 uploads/
 results/
+results/video_repair/**/*.webm
+*.webm
 training_results/
 runtime_tmp/
 *.zip
