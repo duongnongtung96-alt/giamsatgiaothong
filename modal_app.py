@@ -172,15 +172,28 @@ def flask_backend():
         sys.path.insert(0, "/app")
     os.chdir("/app")
 
-    # Reload Modal Volume ONCE on clean startup before opening SQLite (never reload mid-write).
+    # Reload Modal Volume ONCE on clean startup before opening SQLite (fail-fast on failure).
     try:
         data_volume.reload()
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Modal Volume startup reload skipped/failed: %s", exc)
+        logger.error("Modal Volume startup reload FAILED; aborting startup to prevent stale data: %s", exc)
+        raise RuntimeError(f"Modal Volume startup reload failed ({VOLUME_NAME}): {exc}") from exc
 
     _prepare_storage_layout()
 
-    # Import Flask app ONLY after storage env vars and directories are ready.
+    # Fail-fast if the SQLite database has not been uploaded to the Modal Volume yet.
+    # Never allow initialize_evidence_db() to silently create an empty replacement database.
+    db_file_path = Path(DB_FILE)
+    if not db_file_path.is_file() or db_file_path.stat().st_size == 0:
+        msg = (
+            f"Missing required SQLite database on Modal Volume at '{DB_FILE}'. "
+            f"Refusing to create an empty database. Upload a verified backup first: "
+            f"modal volume put {VOLUME_NAME} <backup.db> /database/traffic_evidence.db"
+        )
+        logger.error(msg)
+        raise FileNotFoundError(msg)
+
+    # Import Flask app ONLY after storage env vars, Volume reload, and DB presence are verified.
     import app as traffic_app
     from flask import jsonify, request
     from werkzeug.middleware.proxy_fix import ProxyFix
@@ -336,6 +349,9 @@ def flask_backend():
             _graceful_shutdown("SIGTERM")
             if callable(prev_sigterm):
                 prev_sigterm(signum, frame)
+            elif prev_sigterm == signal.SIG_DFL:
+                signal.signal(signum, signal.SIG_DFL)
+                os.kill(os.getpid(), signum)
 
         try:
             signal.signal(signal.SIGTERM, _handle_sigterm)

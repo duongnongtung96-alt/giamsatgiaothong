@@ -79,7 +79,7 @@ Sau khi deploy thành công, Modal sẽ cấp URL HTTPS cố định dạng:
 
 ---
 
-## 6. Quy trình Rollback tức thì
-- **Rollback Cloudflare:** Đổi `BACKEND_ORIGIN` trên Cloudflare Pages về lại URL Quick Tunnel từ máy local (`start_traffic_ai.bat`) và redeploy Pages (~30 giây).
-- **Rollback Database:** Khôi phục từ bản sao lưu `backups/traffic_evidence_pre_modal_<timestamp>.db` bằng lệnh `modal volume put`.
+## 6. Quy trình Rollback (Kiến trúc Cloudflare Pages → Modal, không dùng Tunnel)
+- **Rollback Backend trên Modal:** Triển khai lại commit/phiên bản `modal_app.py` ổn định trước đó (`modal deploy modal_app.py`) hoặc trỏ `BACKEND_ORIGIN` trên Cloudflare Pages về URL Modal ổn định trước đó và redeploy Pages.
+- **Rollback Database trên Modal Volume:** Khôi phục từ bản sao lưu `backups/traffic_evidence_pre_modal_<timestamp>.db` bằng lệnh `modal volume put <volume_name> <backup.db> /database/traffic_evidence.db`.
 - **Rollback Git:** Nhánh `main` không hề bị sửa đổi; mọi cấu hình Modal nằm độc lập trên nhánh `deploy/modal-backend`.

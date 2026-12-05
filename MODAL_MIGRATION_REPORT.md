@@ -19,7 +19,7 @@ Cloudflare Pages (https://giamsatgiaothong.pages.dev — giao diện giữ nguy�
 Cloudflare Pages Functions (functions/_proxy.js — chuyển tiếp Cookie & X-Forwarded-*)
    │  HTTPS (BACKEND_ORIGIN -> URL Modal sau khi được phê duyệt)
    ▼
-Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, concurrent=16, timeout=600s)
+Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, max_inputs=1, timeout=600s)
    ├── ProxyFix + Flask Backend (app.py nguyên bản — không sửa logic nghiệp vụ)
    ├── 4 mô hình YOLO + CBAM Layer 17 (YOLO-A/B/C bắt buộc, YOLO-D tùy chọn)
    ├── ByteTrack + SignalStateSmoother + Geometry + CrossingGate + ViolationEngine
@@ -58,7 +58,7 @@ Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, concurrent=16, time
 
 ## 4. Cấu hình Modal & Thiết kế Lưu trữ
 - **Compute:** `gpu="T4"`, `cpu=4.0`, `memory=16384` (16 GB RAM), `timeout=600`, `scaledown_window=300`.
-- **Concurrency & Single-Writer Guard:** `max_containers=1` + `@modal.concurrent(max_inputs=16)` bảo đảm chỉ 1 container ghi SQLite và giữ nhất quán `JOB_STATUS` / `UPLOAD_JOB_CONTEXTS` trong RAM.
+- **Concurrency & Single-Writer Guard:** `max_containers=1` + `@modal.concurrent(max_inputs=1)` (mặc định tuần tự cho staging) bảo đảm chỉ 1 container và 1 HTTP input tại một thời điểm ghi SQLite, tránh `database is locked` và giữ nhất quán `JOB_STATUS` / `UPLOAD_JOB_CONTEXTS` trong RAM.
 - **Storage Volume:** Mount `/mnt/traffic-ai-data` với 4 thư mục `/database`, `/uploads`, `/web_outputs`, `/evidence` (symlink `web_outputs/evidence -> ../evidence`). Temp nhanh đặt tại `/tmp/traffic_ai_tmp` (không ghi lên Volume).
 - **Kỷ luật commit Volume:** `after_request` chỉ gọi `data_volume.commit()` sau request ghi thành công (`POST/PUT/PATCH/DELETE` HTTP 2xx/3xx) và nằm trong `INFERENCE_LOCK` + `commit_lock`, tuyệt đối không commit khi đang ghi dở DB hay bằng chứng.
 - **Secret & Cookie:** `TRAFFIC_AI_SECRET_KEY` đọc từ Modal Secret `traffic-ai-secrets` (do chủ dự án tự tạo). `TRAFFIC_AI_COOKIE_SECURE=1`, `TRAFFIC_AI_COOKIE_SAMESITE=Lax`, `TRAFFIC_AI_CORS_ORIGINS=https://giamsatgiaothong.pages.dev`.
@@ -107,7 +107,7 @@ $env:TRAFFIC_AI_MODAL_ENV = "staging"
 .\.venv\Scripts\modal.exe deploy modal_app.py
 ```
 
-**Rollback tức thì:** Nhánh `main`, backend local và `BACKEND_ORIGIN` trên Cloudflare Pages production hiện hoàn toàn không bị thay đổi. Khi cần rollback sau này, chỉ cần giữ/trả `BACKEND_ORIGIN` về URL local tunnel và khôi phục DB từ `backups/traffic_evidence_pre_modal_backup.db`.
+**Rollback tức thì:** Nhánh `main` và `BACKEND_ORIGIN` trên Cloudflare Pages production hiện chưa bị thay đổi. Trong kiến trúc Cloudflare Pages → Modal (không phụ thuộc Tunnel), rollback thực hiện bằng cách triển khai lại phiên bản Modal ổn định trước đó (hoặc giữ nguyên `BACKEND_ORIGIN` trước cutover) và khôi phục DB trên Modal Volume từ `backups/traffic_evidence_pre_modal_backup.db`.
 
 ---
 

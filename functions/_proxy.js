@@ -41,7 +41,7 @@ export async function proxyToBackend(context) {
       JSON.stringify({
         error:
           "Chưa cấu hình biến môi trường BACKEND_ORIGIN trên Cloudflare Pages. " +
-          "Vui lòng gắn địa chỉ máy chủ AI backend (Flask/Waitress + YOLO/OCR) trong Cloudflare Pages → Settings → Environment Variables.",
+          "Vui lòng gắn địa chỉ URL máy chủ AI backend (Modal / Flask AI) vào biến BACKEND_ORIGIN trong Cloudflare Pages → Settings → Environment Variables.",
         code: "backend_origin_not_configured",
       }),
       {
@@ -111,7 +111,7 @@ export async function proxyToBackend(context) {
   } catch (err) {
     return new Response(
       JSON.stringify({
-        error: "Không thể kết nối tới máy chủ AI backend. Vui lòng kiểm tra Waitress và Tunnel đang hoạt động.",
+        error: "Không thể kết nối tới máy chủ AI backend. Vui lòng kiểm tra dịch vụ AI backend và cấu hình BACKEND_ORIGIN.",
         code: "backend_unreachable",
       }),
       {
