@@ -1169,9 +1169,9 @@
         const status=String(r.status||'pending').toLowerCase();
         const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
         const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
-        const canReview=(status==='pending'||status==='ai_detected');
-        const reviewDisabled=canReview?'':' disabled';
-        const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified"'+reviewDisabled+'>Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected"'+reviewDisabled+'>Bác bỏ</button>';
+        const verifyDisabled=status==='verified'?' disabled':'';
+        const rejectDisabled=status==='rejected'?' disabled':'';
+        const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified"'+verifyDisabled+'>Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected"'+rejectDisabled+'>Bác bỏ</button>';
         return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(labelViolationStatus(status))}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
       }).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
       return true;

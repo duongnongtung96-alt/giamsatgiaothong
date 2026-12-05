@@ -937,12 +937,6 @@ class ViolationRecordService:
                         raise ValueError(
                             f"Hồ sơ #{int(violation_id)} hiện đã ở trạng thái '{status}', không cần cập nhật trùng lặp."
                         )
-                    if status in {"verified", "rejected"} and current_status not in {"pending", "ai_detected"}:
-                        connection.rollback()
-                        raise ValueError(
-                            f"Không thể chuyển hồ sơ #{int(violation_id)} từ trạng thái '{current_status}' sang '{status}'. "
-                            "Chỉ hồ sơ đang chờ xác minh (pending) mới được xác minh hoặc bác bỏ."
-                        )
                     if status in {"verified", "processed"} and int(row["test_only"] or 0) == 0:
                         check = self.inspect_evidence_integrity(row)
                         if not check["healthy"]:

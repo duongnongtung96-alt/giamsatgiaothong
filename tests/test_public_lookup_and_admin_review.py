@@ -204,9 +204,11 @@ class PublicLookupVerifyRejectTests(unittest.TestCase):
         r_dup = admin.post(f"/api/admin/violations/{vid_ok}/review", json={"status": "verified"})
         self.assertEqual(r_dup.status_code, 400)
 
-        # Verified -> rejected MUST be blocked (400), DB remains verified
-        r_ver_to_rej = admin.post(f"/api/admin/violations/{vid_ok}/review", json={"status": "rejected"})
-        self.assertEqual(r_ver_to_rej.status_code, 400)
+        # Missing evidence record: pending -> rejected works, then rejected -> verified MUST fail (400) & stay rejected
+        r_miss_rej = admin.post(f"/api/admin/violations/{vid_missing}/review", json={"status": "rejected"})
+        self.assertEqual(r_miss_rej.status_code, 200)
+        r_miss_rej_to_ver = admin.post(f"/api/admin/violations/{vid_missing}/review", json={"status": "verified"})
+        self.assertEqual(r_miss_rej_to_ver.status_code, 400)
         con = sqlite3.connect(self.db_path)
         try:
             st_after = con.execute("SELECT status FROM violations WHERE id = ?", (vid_ok,)).fetchone()[0]
@@ -214,7 +216,7 @@ class PublicLookupVerifyRejectTests(unittest.TestCase):
         finally:
             con.close()
         self.assertEqual(st_after, "verified")
-        self.assertEqual(st_miss, "pending")
+        self.assertEqual(st_miss, "rejected")
 
     # ------------------------------------------------------------------
     # FIX C: Reject & 4-Card Dashboard Overview Consistency
@@ -260,26 +262,35 @@ class PublicLookupVerifyRejectTests(unittest.TestCase):
         r_rej_dup = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "rejected"})
         self.assertEqual(r_rej_dup.status_code, 400)
 
-        # Rejected -> verified MUST be blocked (400), DB stays rejected
-        r_rej_to_ver = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "verified"})
-        self.assertEqual(r_rej_to_ver.status_code, 400)
-        con = sqlite3.connect(self.db_path)
-        try:
-            st_rej = con.execute("SELECT status FROM violations WHERE id = ?", (id_p1,)).fetchone()[0]
-        finally:
-            con.close()
-        self.assertEqual(st_rej, "rejected")
-
-        # After reject: real_total=2, pending=1, verified=0, rejected=1
+        # After reject: real_total=2, pending=1, verified=0, rejected=1; hidden from public lookup
         ov1 = admin.get("/api/admin/overview").get_json()["overview"]
         self.assertEqual((ov1["real_total"], ov1["pending"], ov1["verified"], ov1["rejected"]), (2, 1, 0, 1))
         self.assertEqual(ov1["pending"] + ov1["verified"] + ov1["rejected"], ov1["real_total"])
+        guest = app_module.app.test_client()
+        self.assertEqual(guest.get("/api/violations/search?plate=51A-111.11").get_json()["violations"], [])
+
+        # Bidirectional: rejected -> verified (with valid evidence) -> 200 & reappears in public lookup!
+        r_rej_to_ver = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "verified"})
+        self.assertEqual(r_rej_to_ver.status_code, 200)
+        self.assertEqual(r_rej_to_ver.get_json()["status"], "verified")
+        self.assertEqual(len(guest.get("/api/violations/search?plate=51A-111.11").get_json()["violations"]), 1)
+        ov_rv = admin.get("/api/admin/overview").get_json()["overview"]
+        self.assertEqual((ov_rv["real_total"], ov_rv["pending"], ov_rv["verified"], ov_rv["rejected"]), (2, 1, 1, 0))
+
+        # Bidirectional: verified -> rejected -> 200 & disappears from public lookup!
+        r_ver_to_rej = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "rejected"})
+        self.assertEqual(r_ver_to_rej.status_code, 200)
+        self.assertEqual(r_ver_to_rej.get_json()["status"], "rejected")
+        self.assertEqual(guest.get("/api/violations/search?plate=51A-111.11").get_json()["violations"], [])
+        ov_vr = admin.get("/api/admin/overview").get_json()["overview"]
+        self.assertEqual((ov_vr["real_total"], ov_vr["pending"], ov_vr["verified"], ov_vr["rejected"]), (2, 1, 0, 1))
 
         # pending -> verified on second record
         r_ver = admin.post(f"/api/admin/violations/{id_p2}/review", json={"status": "verified"})
         self.assertEqual(r_ver.status_code, 200)
+        self.assertEqual(len(guest.get("/api/violations/search?plate=51A-222.22").get_json()["violations"]), 1)
 
-        # After verify: real_total=2, pending=0, verified=1, rejected=1
+        # Final stats: real_total=2, pending=0, verified=1, rejected=1
         ov2 = admin.get("/api/admin/overview").get_json()["overview"]
         self.assertEqual((ov2["real_total"], ov2["pending"], ov2["verified"], ov2["rejected"]), (2, 0, 1, 1))
         self.assertEqual(ov2["pending"] + ov2["verified"] + ov2["rejected"], ov2["real_total"])
