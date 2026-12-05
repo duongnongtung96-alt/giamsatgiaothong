@@ -1161,13 +1161,14 @@
     el.className=isError?'alert-error':'alert-info';
     el.textContent=message;
   }
-  async function loadAdminDashboard(rethrow=false) {
+  async function loadAdminDashboard(rethrow=false, clearNotice=true) {
     if (document.body.dataset.initialPage!=='admin') return true;
     try {
       const response=await fetch('/api/admin/overview',{headers:{Accept:'application/json'},cache:'no-store'});
       let data={};
       try { data=await response.json(); } catch (_) { data={}; }
       if(!response.ok) throw Error(data.error||('Không tải được dữ liệu Admin (HTTP '+response.status+').'));
+      if (clearNotice) showAdminNotice('');
       const overview=data.overview||{};
       $('#adminTotal').textContent=overview.real_total??overview.total??0;
       $('#adminPending').textContent=overview.pending??0;
@@ -1177,9 +1178,9 @@
         const status=String(r.status||'pending').toLowerCase();
         const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
         const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
-        const verifyDisabled=status==='verified'?' disabled':'';
-        const rejectDisabled=status==='rejected'?' disabled':'';
-        const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified"'+verifyDisabled+'>Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected"'+rejectDisabled+'>Bác bỏ</button>';
+        const canReview=(status==='pending'||status==='ai_detected');
+        const reviewDisabled=canReview?'':' disabled';
+        const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified"'+reviewDisabled+'>Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected"'+reviewDisabled+'>Bác bỏ</button>';
         return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(labelViolationStatus(status))}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
       }).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
       return true;
@@ -1201,6 +1202,7 @@
         const lockKey='review:'+vid;
         if(pendingAdminActions.has(lockKey)||review.disabled) return;
         pendingAdminActions.add(lockKey);
+        showAdminNotice('');
         const rowBtns=review.closest('.admin-actions')?[...review.closest('.admin-actions').querySelectorAll('button')]:[review];
         const prevStates=rowBtns.map(b=>b.disabled);
         rowBtns.forEach(b=>{b.disabled=true;});
@@ -1213,18 +1215,19 @@
           let data={};
           try { data=await response.json(); } catch (_) { data={}; }
           if(!response.ok||!data.ok){
-            showAdminNotice(data.error||('Không thể cập nhật trạng thái hồ sơ #'+vid+' (HTTP '+response.status+').'),true);
+            const errMsg=data.error||('Không thể cập nhật trạng thái (HTTP '+response.status+').');
+            showAdminNotice('Hồ sơ #'+vid+': '+errMsg,true);
             return;
           }
           const actionLabel=targetStatus==='verified'?'Đã xác minh':'Đã bác bỏ';
           try {
-            await loadAdminDashboard(true);
+            await loadAdminDashboard(true,false);
             showAdminNotice(actionLabel+' hồ sơ #'+vid+' thành công.',false);
           } catch (refreshErr) {
             showAdminNotice(actionLabel+' hồ sơ #'+vid+' đã lưu trên máy chủ, nhưng tải lại bảng thống kê thất bại: '+(refreshErr.message||'Lỗi kết nối'),true);
           }
         } catch (error) {
-          showAdminNotice(error.message||('Lỗi kết nối khi cập nhật hồ sơ #'+vid+'.'),true);
+          showAdminNotice('Hồ sơ #'+vid+': '+(error.message||'Lỗi kết nối khi cập nhật trạng thái.'),true);
         } finally {
           pendingAdminActions.delete(lockKey);
           rowBtns.forEach((b,idx)=>{ if (document.body.contains(b)) b.disabled=prevStates[idx]; });
@@ -1237,6 +1240,7 @@
         if(pendingAdminActions.has(lockKey)||del.disabled) return;
         if(!confirm('Xóa hồ sơ #'+vid+' này?')) return;
         pendingAdminActions.add(lockKey);
+        showAdminNotice('');
         del.disabled=true;
         try {
           const response=await fetch('/api/admin/violations/'+encodeURIComponent(vid),{
@@ -1246,24 +1250,25 @@
           let data={};
           try { data=await response.json(); } catch (_) { data={}; }
           if(!response.ok||!data.ok){
-            showAdminNotice(data.error||('Không thể xóa hồ sơ #'+vid+' (HTTP '+response.status+').'),true);
+            const errMsg=data.error||('Không thể xóa hồ sơ (HTTP '+response.status+').');
+            showAdminNotice('Hồ sơ #'+vid+': '+errMsg,true);
             return;
           }
           try {
-            await loadAdminDashboard(true);
+            await loadAdminDashboard(true,false);
             showAdminNotice('Đã xóa hồ sơ #'+vid+' thành công.',false);
           } catch (refreshErr) {
             showAdminNotice('Đã xóa hồ sơ #'+vid+' trên máy chủ, nhưng tải lại bảng thống kê thất bại: '+(refreshErr.message||'Lỗi kết nối'),true);
           }
         } catch (error) {
-          showAdminNotice(error.message||('Lỗi kết nối khi xóa hồ sơ #'+vid+'.'),true);
+          showAdminNotice('Hồ sơ #'+vid+': '+(error.message||'Lỗi kết nối khi xóa hồ sơ.'),true);
         } finally {
           pendingAdminActions.delete(lockKey);
           if (document.body.contains(del)) del.disabled=false;
         }
       }
     });
-    loadAdminDashboard();
+    loadAdminDashboard(false,true);
   }
 
 })();

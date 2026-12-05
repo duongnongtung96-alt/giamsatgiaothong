@@ -204,6 +204,18 @@ class PublicLookupVerifyRejectTests(unittest.TestCase):
         r_dup = admin.post(f"/api/admin/violations/{vid_ok}/review", json={"status": "verified"})
         self.assertEqual(r_dup.status_code, 400)
 
+        # Verified -> rejected MUST be blocked (400), DB remains verified
+        r_ver_to_rej = admin.post(f"/api/admin/violations/{vid_ok}/review", json={"status": "rejected"})
+        self.assertEqual(r_ver_to_rej.status_code, 400)
+        con = sqlite3.connect(self.db_path)
+        try:
+            st_after = con.execute("SELECT status FROM violations WHERE id = ?", (vid_ok,)).fetchone()[0]
+            st_miss = con.execute("SELECT status FROM violations WHERE id = ?", (vid_missing,)).fetchone()[0]
+        finally:
+            con.close()
+        self.assertEqual(st_after, "verified")
+        self.assertEqual(st_miss, "pending")
+
     # ------------------------------------------------------------------
     # FIX C: Reject & 4-Card Dashboard Overview Consistency
     # ------------------------------------------------------------------
@@ -247,6 +259,16 @@ class PublicLookupVerifyRejectTests(unittest.TestCase):
         # Duplicate rejected -> 400
         r_rej_dup = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "rejected"})
         self.assertEqual(r_rej_dup.status_code, 400)
+
+        # Rejected -> verified MUST be blocked (400), DB stays rejected
+        r_rej_to_ver = admin.post(f"/api/admin/violations/{id_p1}/review", json={"status": "verified"})
+        self.assertEqual(r_rej_to_ver.status_code, 400)
+        con = sqlite3.connect(self.db_path)
+        try:
+            st_rej = con.execute("SELECT status FROM violations WHERE id = ?", (id_p1,)).fetchone()[0]
+        finally:
+            con.close()
+        self.assertEqual(st_rej, "rejected")
 
         # After reject: real_total=2, pending=1, verified=0, rejected=1
         ov1 = admin.get("/api/admin/overview").get_json()["overview"]

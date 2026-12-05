@@ -5795,7 +5795,12 @@ def safe_output_path(relative_path: str | None) -> Path | None:
         return None
     root = OUTPUT_DIR.resolve()
     candidate = root.joinpath(*parts).resolve()
-    if candidate != root and root not in candidate.parents:
+    allowed_roots = [root]
+    if parts[0] == "evidence":
+        ev_link = OUTPUT_DIR / "evidence"
+        if ev_link.is_symlink() or ev_link.is_dir():
+            allowed_roots.append(ev_link.resolve())
+    if not any(candidate == allowed or allowed in candidate.parents for allowed in allowed_roots):
         return None
     return candidate
 
@@ -7409,7 +7414,12 @@ def _resolve_evidence_file_path(raw_path: Any) -> Path | None:
     for base in (BASE_DIR, OUTPUT_DIR, UPLOAD_DIR):
         root = base.resolve()
         cand = root.joinpath(*parts).resolve()
-        if (cand == root or root in cand.parents) and cand.is_file():
+        allowed_roots = [root]
+        if parts[0] == "evidence" and base == OUTPUT_DIR:
+            ev_link = OUTPUT_DIR / "evidence"
+            if ev_link.is_symlink() or ev_link.is_dir():
+                allowed_roots.append(ev_link.resolve())
+        if any(cand == ar or ar in cand.parents for ar in allowed_roots) and cand.is_file():
             return cand
     return None
 

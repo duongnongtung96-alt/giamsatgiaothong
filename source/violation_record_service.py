@@ -928,15 +928,21 @@ class ViolationRecordService:
                     if row is None:
                         connection.rollback()
                         raise KeyError("Không tìm thấy hồ sơ.")
+                    if int(row["test_only"] or 0) == 1 and status in {"verified", "processed"}:
+                        connection.rollback()
+                        raise PermissionError("Hồ sơ mô phỏng không thể được xác minh như vi phạm thực tế.")
                     current_status = str(row["status"] or "pending").strip().lower()
                     if current_status == status:
                         connection.rollback()
                         raise ValueError(
                             f"Hồ sơ #{int(violation_id)} hiện đã ở trạng thái '{status}', không cần cập nhật trùng lặp."
                         )
-                    if int(row["test_only"] or 0) == 1 and status in {"verified", "processed"}:
+                    if status in {"verified", "rejected"} and current_status not in {"pending", "ai_detected"}:
                         connection.rollback()
-                        raise PermissionError("Hồ sơ mô phỏng không thể được xác minh như vi phạm thực tế.")
+                        raise ValueError(
+                            f"Không thể chuyển hồ sơ #{int(violation_id)} từ trạng thái '{current_status}' sang '{status}'. "
+                            "Chỉ hồ sơ đang chờ xác minh (pending) mới được xác minh hoặc bác bỏ."
+                        )
                     if status in {"verified", "processed"} and int(row["test_only"] or 0) == 0:
                         check = self.inspect_evidence_integrity(row)
                         if not check["healthy"]:
