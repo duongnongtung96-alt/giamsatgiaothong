@@ -5787,8 +5787,14 @@ def safe_delete_file(path: Path) -> None:
 def safe_output_path(relative_path: str | None) -> Path | None:
     if not relative_path:
         return None
+    cleaned = str(relative_path).strip().replace("\\", "/")
+    if not cleaned or cleaned.startswith("/"):
+        return None
+    parts = [part for part in cleaned.split("/") if part and part != "."]
+    if not parts or any(part == ".." or ":" in part for part in parts):
+        return None
     root = OUTPUT_DIR.resolve()
-    candidate = (OUTPUT_DIR / Path(relative_path)).resolve()
+    candidate = root.joinpath(*parts).resolve()
     if candidate != root and root not in candidate.parents:
         return None
     return candidate
@@ -7391,12 +7397,19 @@ def _load_pdf_font(size: int, bold: bool = False):
 def _resolve_evidence_file_path(raw_path: Any) -> Path | None:
     if not raw_path or not isinstance(raw_path, str):
         return None
-    p = Path(raw_path)
+    cleaned = raw_path.strip().replace("\\", "/")
+    if not cleaned:
+        return None
+    p = Path(cleaned)
     if p.is_file():
         return p
+    parts = [part for part in cleaned.lstrip("/").split("/") if part and part != "."]
+    if not parts or any(part == ".." or ":" in part for part in parts):
+        return None
     for base in (BASE_DIR, OUTPUT_DIR, UPLOAD_DIR):
-        cand = (base / raw_path.lstrip("/\\")).resolve()
-        if cand.is_file():
+        root = base.resolve()
+        cand = root.joinpath(*parts).resolve()
+        if (cand == root or root in cand.parents) and cand.is_file():
             return cand
     return None
 

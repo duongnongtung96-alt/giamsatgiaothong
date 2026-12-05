@@ -593,7 +593,7 @@ class ViolationRecordService:
         }
         for field, _ in REQUIRED_EVIDENCE_FIELDS:
             rel = _normalize_relative_path(row[field])
-            target = self._safe_output_path(row[field]) if rel else None
+            target = self._safe_output_path(rel) if rel else None
             if target is None:
                 result["files"][field] = {"path": rel, "exists": False, "readable": False, "reason": "missing_path"}
                 result["missing_required"].append(field)
@@ -618,7 +618,7 @@ class ViolationRecordService:
             if not rel:
                 result["files"][field] = {"path": None, "exists": False, "readable": False, "reason": "not_provided"}
                 continue
-            target = self._safe_output_path(row[field])
+            target = self._safe_output_path(rel)
             if target is None:
                 result["files"][field] = {"path": rel, "exists": False, "readable": False, "reason": "invalid_path"}
                 result["missing_optional"].append(field)
@@ -928,6 +928,12 @@ class ViolationRecordService:
                     if row is None:
                         connection.rollback()
                         raise KeyError("Không tìm thấy hồ sơ.")
+                    current_status = str(row["status"] or "pending").strip().lower()
+                    if current_status == status:
+                        connection.rollback()
+                        raise ValueError(
+                            f"Hồ sơ #{int(violation_id)} hiện đã ở trạng thái '{status}', không cần cập nhật trùng lặp."
+                        )
                     if int(row["test_only"] or 0) == 1 and status in {"verified", "processed"}:
                         connection.rollback()
                         raise PermissionError("Hồ sơ mô phỏng không thể được xác minh như vi phạm thực tế.")

@@ -309,10 +309,12 @@ class AdminAndDemoTests(unittest.TestCase):
         self.assertNotIn("Quản trị hệ thống đồ án", html)
         self.assertNotIn('id="adminDemo"', html)
         admin_section = html.split('id="admin"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(admin_section.count('class="admin-stat"'), 3)
+        self.assertEqual(admin_section.count('class="admin-stat"'), 4)
         self.assertIn("Vi phạm thực tế", admin_section)
         self.assertIn("Chờ xác minh", admin_section)
         self.assertIn("Đã xác minh", admin_section)
+        self.assertIn("Đã bác bỏ", admin_section)
+        self.assertIn('id="adminRejected"', admin_section)
         self.assertNotIn("Hồ sơ mô phỏng", admin_section)
         self.assertEqual(html.count("Trang công khai"), 1)
         self.assertEqual(html.count("Đăng xuất"), 1)

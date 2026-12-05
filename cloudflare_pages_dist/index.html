@@ -52,7 +52,7 @@
   .roi-card{margin-top:15px;border:1px solid var(--border);border-radius:5px;padding:12px;background:#fff}
   .roi-toolbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.roi-toolbar .field{min-width:170px;flex:1}.roi-canvas-wrap{margin-top:10px;background:#192436;border-radius:4px;overflow:auto;display:none}.roi-canvas-wrap.active{display:block}.roi-canvas{display:block;max-width:100%;height:auto;cursor:crosshair}
   .ocr-result{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:#fff9ec;color:#725628;font-size:12px;min-height:18px}
-  .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.admin-stat{border:1px solid var(--border);border-radius:5px;background:#fff;padding:13px}.admin-stat small{display:block;color:var(--muted);font-size:11px}.admin-stat b{display:block;color:var(--navy);font-size:22px;margin-top:4px}.admin-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:5px}.admin-table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}.admin-table th,.admin-table td{padding:9px;border-bottom:1px solid #e8edf3;text-align:left;vertical-align:top}.admin-table th{background:#f3f6fa;color:var(--navy)}.admin-table a{color:var(--wine);font-weight:700}.admin-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-actions .button{min-height:28px;padding:5px 8px;font-size:10px}.admin-session{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.admin-stat{border:1px solid var(--border);border-radius:5px;background:#fff;padding:13px}.admin-stat small{display:block;color:var(--muted);font-size:11px}.admin-stat b{display:block;color:var(--navy);font-size:22px;margin-top:4px}.admin-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:5px}.admin-table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}.admin-table th,.admin-table td{padding:9px;border-bottom:1px solid #e8edf3;text-align:left;vertical-align:top}.admin-table th{background:#f3f6fa;color:var(--navy)}.admin-table a{color:var(--wine);font-weight:700}.admin-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-actions .button{min-height:28px;padding:5px 8px;font-size:10px}.admin-session{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
   .evidence-thumb{width:84px;height:52px;object-fit:cover;border-radius:3px;border:1px solid #cfd9e6;display:block;background:#192436;cursor:pointer}
   .dialog.wide{width:min(920px,100%);max-height:90vh;overflow-y:auto}
   .evidence-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
@@ -383,15 +383,21 @@
     }
     renderEvidence(r);
   }
+  let searchInFlight=false;
   $('#searchForm').addEventListener('submit', async e => {
     e.preventDefault();
+    if (searchInFlight) return;
     const plate=$('#plateInput').value.trim(), type=$('#vehicleType').value;
     if (!plate) {showEmpty('Vui lòng nhập biển kiểm soát.','Nhập biển kiểm soát');return;}
+    const submitBtn=$('#searchForm button[type="submit"]');
+    searchInFlight=true;
+    if (submitBtn) submitBtn.disabled=true;
     showEmpty('Đang kiểm tra cơ sở dữ liệu…','Đang tra cứu');
     try {
-      const response=await fetch('/api/violations/search?plate='+encodeURIComponent(plate)+'&vehicle_type='+encodeURIComponent(type),{headers:{Accept:'application/json'}});
-      const data=await response.json();
-      if (!response.ok) throw Error(data.error||'Không thể tra cứu dữ liệu.');
+      const response=await fetch('/api/violations/search?plate='+encodeURIComponent(plate)+'&vehicle_type='+encodeURIComponent(type),{headers:{Accept:'application/json'},cache:'no-store'});
+      let data={};
+      try { data=await response.json(); } catch (_) { data={}; }
+      if (!response.ok) throw Error(data.error||('Không thể tra cứu dữ liệu (HTTP '+response.status+').'));
       const allRecords=Array.isArray(data.violations)?data.violations:[];
       const realRecords=Array.isArray(data.real)?data.real:[];
       const simulatedRecords=Array.isArray(data.simulated)?data.simulated:[];
@@ -400,7 +406,12 @@
         ||allRecords.find(r=>norm(r.plate)===norm(plate) && vehicleMatches(type,r.vehicle_type) && publicRecordAllowed(r));
       if (record) renderRecord(record);
       else showEmpty('Không có hồ sơ phù hợp trong dữ liệu công khai.');
-    } catch (error) {showEmpty(error.message||'Không thể kết nối tới máy chủ.','Tra cứu chưa thành công');}
+    } catch (error) {
+      showEmpty(error.message||'Không thể kết nối tới máy chủ.','Tra cứu chưa thành công');
+    } finally {
+      searchInFlight=false;
+      if (submitBtn) submitBtn.disabled=false;
+    }
   });
 
   function formatSourceTime(seconds) {
@@ -1122,22 +1133,116 @@
       box.innerHTML=`<div class="dialog-error">${escapeHtml(error.message||'Lỗi tải chi tiết hồ sơ.')}</div>`;
     }
   }
-  async function loadAdminDashboard() {
-    if (document.body.dataset.initialPage!=='admin') return;
-    try {
-      const response=await fetch('/api/admin/overview',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok)throw Error(data.error||'Không tải được dữ liệu Admin.');
-      const overview=data.overview||{};$('#adminTotal').textContent=overview.real_total??overview.total??0;$('#adminPending').textContent=overview.pending??0;$('#adminVerified').textContent=overview.verified??0;
-$('#adminEvents').innerHTML=(data.violations||[]).filter(r=>!r.test_only).map(r=>{
- const status=r.status||'pending';
- const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
- const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
- const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified">Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected">Bác bỏ</button>';
- return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(status)}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
-}).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
-    } catch(error) {$('#adminEvents').innerHTML=`<tr><td colspan="7">${escapeHtml(error.message||'Không tải được dữ liệu Admin.')}</td></tr>`;}
+  function showAdminNotice(message, isError=false) {
+    const el=$('#adminActionNotice');
+    if (!el) return;
+    if (!message) { el.hidden=true; el.textContent=''; return; }
+    el.hidden=false;
+    el.className=isError?'alert-error':'alert-info';
+    el.textContent=message;
   }
+  async function loadAdminDashboard(rethrow=false) {
+    if (document.body.dataset.initialPage!=='admin') return true;
+    try {
+      const response=await fetch('/api/admin/overview',{headers:{Accept:'application/json'},cache:'no-store'});
+      let data={};
+      try { data=await response.json(); } catch (_) { data={}; }
+      if(!response.ok) throw Error(data.error||('Không tải được dữ liệu Admin (HTTP '+response.status+').'));
+      const overview=data.overview||{};
+      $('#adminTotal').textContent=overview.real_total??overview.total??0;
+      $('#adminPending').textContent=overview.pending??0;
+      $('#adminVerified').textContent=overview.verified??0;
+      if ($('#adminRejected')) $('#adminRejected').textContent=overview.rejected??0;
+      $('#adminEvents').innerHTML=(data.violations||[]).filter(r=>!r.test_only).map(r=>{
+        const status=String(r.status||'pending').toLowerCase();
+        const thumbUrl=evidenceUrl(r.evidence_path)||evidenceUrl(r.vehicle_crop_path);
+        const thumbHtml=thumbUrl?`<img class="evidence-thumb" src="${thumbUrl}" alt="Chứng cứ #${escapeHtml(r.id)}" data-detail="${r.id}">`:'<span class="mini-note">Chưa có ảnh</span>';
+        const verifyDisabled=status==='verified'?' disabled':'';
+        const rejectDisabled=status==='rejected'?' disabled':'';
+        const actions='<button class="button outline" data-detail="'+r.id+'">Chi tiết</button><a class="button outline" href="'+apiUrl('/api/admin/violations/'+encodeURIComponent(r.id)+'/report.pdf')+'" target="_blank" rel="noopener">Xuất biên bản PDF</a><button class="button green" data-review="'+r.id+'" data-status="verified"'+verifyDisabled+'>Xác minh</button><button class="button outline" data-review="'+r.id+'" data-status="rejected"'+rejectDisabled+'>Bác bỏ</button>';
+        return `<tr><td>${thumbHtml}</td><td>${escapeHtml('EVT-'+r.id)}<br><small>${escapeHtml(r.source_timestamp_seconds!=null?'Video '+formatSourceTime(r.source_timestamp_seconds):(r.violation_time||''))}</small></td><td><strong style="color:#b12730">${escapeHtml(r.reason||'Vượt đèn đỏ')}</strong><br><strong>${escapeHtml(r.plate)}</strong></td><td>${escapeHtml(labelVehicle(r.vehicle_type))}</td><td>${escapeHtml(labelViolationStatus(status))}</td><td>${adminEvidenceLink(r.evidence_path)} / ${adminEvidenceLink(r.vehicle_crop_path)} / ${adminEvidenceLink(r.plate_crop_path)}</td><td><div class="admin-actions">${actions}<button class="button red" data-delete="${r.id}">Xóa</button></div></td></tr>`;
+      }).join('')||'<tr><td colspan="7">Chưa có hồ sơ.</td></tr>';
+      return true;
+    } catch(error) {
+      if (rethrow) throw error;
+      $('#adminEvents').innerHTML=`<tr><td colspan="7">${escapeHtml(error.message||'Không tải được dữ liệu Admin.')}</td></tr>`;
+      return false;
+    }
+  }
+  const pendingAdminActions=new Set();
   if ($('#adminEvents')) {
-    $('#adminEvents').addEventListener('click',async event=>{const detail=event.target.closest('[data-detail]'),review=event.target.closest('[data-review]'),del=event.target.closest('[data-delete]');if(detail){await openViolationDetailModal(detail.dataset.detail);return;}if(review){await fetch('/api/admin/violations/'+review.dataset.review+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:review.dataset.status})});await loadAdminDashboard();}if(del&&confirm('Xóa hồ sơ này?')){await fetch('/api/admin/violations/'+del.dataset.delete,{method:'DELETE'});await loadAdminDashboard();}});
+    $('#adminEvents').addEventListener('click',async event=>{
+      const detail=event.target.closest('[data-detail]');
+      const review=event.target.closest('[data-review]');
+      const del=event.target.closest('[data-delete]');
+      if(detail){await openViolationDetailModal(detail.dataset.detail);return;}
+      if(review){
+        const vid=review.dataset.review, targetStatus=review.dataset.status;
+        const lockKey='review:'+vid;
+        if(pendingAdminActions.has(lockKey)||review.disabled) return;
+        pendingAdminActions.add(lockKey);
+        const rowBtns=review.closest('.admin-actions')?[...review.closest('.admin-actions').querySelectorAll('button')]:[review];
+        const prevStates=rowBtns.map(b=>b.disabled);
+        rowBtns.forEach(b=>{b.disabled=true;});
+        try {
+          const response=await fetch('/api/admin/violations/'+encodeURIComponent(vid)+'/review',{
+            method:'POST',
+            headers:{'Content-Type':'application/json',Accept:'application/json'},
+            body:JSON.stringify({status:targetStatus})
+          });
+          let data={};
+          try { data=await response.json(); } catch (_) { data={}; }
+          if(!response.ok||!data.ok){
+            showAdminNotice(data.error||('Không thể cập nhật trạng thái hồ sơ #'+vid+' (HTTP '+response.status+').'),true);
+            return;
+          }
+          const actionLabel=targetStatus==='verified'?'Đã xác minh':'Đã bác bỏ';
+          try {
+            await loadAdminDashboard(true);
+            showAdminNotice(actionLabel+' hồ sơ #'+vid+' thành công.',false);
+          } catch (refreshErr) {
+            showAdminNotice(actionLabel+' hồ sơ #'+vid+' đã lưu trên máy chủ, nhưng tải lại bảng thống kê thất bại: '+(refreshErr.message||'Lỗi kết nối'),true);
+          }
+        } catch (error) {
+          showAdminNotice(error.message||('Lỗi kết nối khi cập nhật hồ sơ #'+vid+'.'),true);
+        } finally {
+          pendingAdminActions.delete(lockKey);
+          rowBtns.forEach((b,idx)=>{ if (document.body.contains(b)) b.disabled=prevStates[idx]; });
+        }
+        return;
+      }
+      if(del){
+        const vid=del.dataset.delete;
+        const lockKey='delete:'+vid;
+        if(pendingAdminActions.has(lockKey)||del.disabled) return;
+        if(!confirm('Xóa hồ sơ #'+vid+' này?')) return;
+        pendingAdminActions.add(lockKey);
+        del.disabled=true;
+        try {
+          const response=await fetch('/api/admin/violations/'+encodeURIComponent(vid),{
+            method:'DELETE',
+            headers:{Accept:'application/json'}
+          });
+          let data={};
+          try { data=await response.json(); } catch (_) { data={}; }
+          if(!response.ok||!data.ok){
+            showAdminNotice(data.error||('Không thể xóa hồ sơ #'+vid+' (HTTP '+response.status+').'),true);
+            return;
+          }
+          try {
+            await loadAdminDashboard(true);
+            showAdminNotice('Đã xóa hồ sơ #'+vid+' thành công.',false);
+          } catch (refreshErr) {
+            showAdminNotice('Đã xóa hồ sơ #'+vid+' trên máy chủ, nhưng tải lại bảng thống kê thất bại: '+(refreshErr.message||'Lỗi kết nối'),true);
+          }
+        } catch (error) {
+          showAdminNotice(error.message||('Lỗi kết nối khi xóa hồ sơ #'+vid+'.'),true);
+        } finally {
+          pendingAdminActions.delete(lockKey);
+          if (document.body.contains(del)) del.disabled=false;
+        }
+      }
+    });
     loadAdminDashboard();
   }
 
