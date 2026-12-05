@@ -19,7 +19,7 @@ Cloudflare Pages (https://giamsatgiaothong.pages.dev — giao diện giữ nguy�
 Cloudflare Pages Functions (functions/_proxy.js — chuyển tiếp Cookie & X-Forwarded-*)
    │  HTTPS (BACKEND_ORIGIN -> URL Modal sau khi được phê duyệt)
    ▼
-Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, max_inputs=1, timeout=600s)
+Modal CPU Container (CPU-only, 2 vCPU, RAM 8 GB, max_containers=1, max_inputs=1, scaledown=60s, timeout=600s)
    ├── ProxyFix + Flask Backend (app.py nguyên bản — không sửa logic nghiệp vụ)
    ├── 4 mô hình YOLO + CBAM Layer 17 (YOLO-A/B/C bắt buộc, YOLO-D tùy chọn)
    ├── ByteTrack + SignalStateSmoother + Geometry + CrossingGate + ViolationEngine
@@ -57,7 +57,7 @@ Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, max_inputs=1, timeo
 ---
 
 ## 4. Cấu hình Modal & Thiết kế Lưu trữ
-- **Compute:** `gpu="T4"`, `cpu=4.0`, `memory=16384` (16 GB RAM), `timeout=600`, `scaledown_window=300`.
+- **Compute (CPU-only, Modal Starter Free — không GPU, không cần thẻ thanh toán):** `cpu=2.0`, `memory=8192` (8 GB RAM), `timeout=600`, `scaledown_window=60` (tự tắt sau 60s idle để tiết kiệm $30/tháng compute credits), `device="cpu"`.
 - **Concurrency & Single-Writer Guard:** `max_containers=1` + `@modal.concurrent(max_inputs=1)` (mặc định tuần tự cho staging) bảo đảm chỉ 1 container và 1 HTTP input tại một thời điểm ghi SQLite, tránh `database is locked` và giữ nhất quán `JOB_STATUS` / `UPLOAD_JOB_CONTEXTS` trong RAM.
 - **Storage Volume:** Mount `/mnt/traffic-ai-data` với 4 thư mục `/database`, `/uploads`, `/web_outputs`, `/evidence` (symlink `web_outputs/evidence -> ../evidence`). Temp nhanh đặt tại `/tmp/traffic_ai_tmp` (không ghi lên Volume).
 - **Kỷ luật commit Volume:** `after_request` chỉ gọi `data_volume.commit()` sau request ghi thành công (`POST/PUT/PATCH/DELETE` HTTP 2xx/3xx) và nằm trong `INFERENCE_LOCK` + `commit_lock`, tuyệt đối không commit khi đang ghi dở DB hay bằng chứng.
@@ -73,7 +73,7 @@ Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, max_inputs=1, timeo
 | **B. API & Auth Contract (Local)** | **PASS** | `GET /api/auth/status` → `200`, `GET /api/violations` (Guest) → `403`, `GET /api/violations/search?plate=12H-019.21` → `200` (`count=1`). Syntax `modal_app.py` và `verify_modal_env.py` đạt `PY_COMPILE_EXIT=0`. |
 | **C. AI & Full Regression Suite (Local)** | **PASS** | `python -m unittest discover -s tests -p "test_*.py"`: **390 PASS / 0 FAIL / 0 ERROR / 3 SKIP** (`393 tests` trong `33.845s`). Không có thay đổi nghiệp vụ. |
 | **D. Storage Backup, Restore & Unicode (Local)** | **PASS** | Backup `backups/traffic_evidence_pre_modal_backup.db` khớp SHA-256 100% (`90,112 B`). Restore thử sang thư mục Unicode (`bằng_chứng_việt`) trả `PRAGMA integrity_check = ok`, `journal_mode = delete`, đủ `6` bản ghi `violations`. |
-| **E. Staging Deploy trên Modal (GPU T4, Restart Persistence)** | **BLOCKED** | Theo nguyên tắc bảo mật bắt buộc (*không tự tạo Modal Secrets*), tài khoản Modal hiện có `0` Secret và `0` Volume. Cần chủ dự án chạy 2 lệnh tạo `traffic-ai-staging-data` và `traffic-ai-secrets` (mục 7) rồi mới chạy `modal deploy modal_app.py` để đo FPS GPU T4, kiểm thử restart persistence và OCR trên Linux. |
+| **E. Staging Deploy trên Modal (CPU-only, Restart Persistence)** | **BLOCKED** | Theo nguyên tắc bảo mật bắt buộc (*không tự tạo Modal Secrets*), tài khoản Modal hiện có `0` Secret và `0` Volume. Cần chủ dự án chạy lệnh tạo `traffic-ai-staging-data` và `traffic-ai-secrets` rồi deploy staging (`modal deploy modal_app.py`) để benchmark FPS CPU-only trên video thật, kiểm thử restart persistence và OCR trên Linux. |
 | **F. Cloudflare → Modal Integration & Production Cutover** | **BLOCKED (Chờ Staging & Phê duyệt)** | Chưa chuyển `BACKEND_ORIGIN` production; giữ nguyên backend local (`127.0.0.1:5000`) và Cloudflare Pages hiện tại cho tới khi staging PASS và chủ dự án duyệt. |
 
 ---
@@ -81,12 +81,11 @@ Modal GPU Container (T4, CPU 4, RAM 16 GB, max_containers=1, max_inputs=1, timeo
 ## 6. Giới hạn còn tồn tại & Chi phí dự kiến
 1. **Local USB/Laptop Webcam:** Không hoạt động trên container cloud Modal (không có thiết bị webcam vật lý). Chỉ luồng RTSP/HTTP công khai mới khả dụng từ cloud.
 2. **Giới hạn 1 container (`max_containers=1`):** Cần thiết cho SQLite + RAM `JOB_STATUS`. Nếu sau này cần scale nhiều container đồng thời, nên chuyển sang **PostgreSQL managed** + Redis job store (chỉ thực hiện khi được phê duyệt).
-3. **Cold start khi scale-to-zero:** Container idle sau 5 phút (`scaledown_window=300`) sẽ tự tắt để tiết kiệm chi phí; lần gọi kế tiếp mất ~10–25 giây để khởi động container và nạp 4 model lên GPU T4. Khi bảo vệ đồ án có thể tạm đặt `min_containers=1` để phản hồi tức thì.
-4. **Chi phí dự kiến trên Modal (ước tính theo bảng giá tham khảo Modal):**
-   - Gói miễn phí Modal Starter thường cấp **$30/tháng credit**.
-   - **GPU T4:** ~$0.59/giờ (~$0.000164/giây) khi container đang chạy; **$0 khi idle/scale-to-zero**.
-   - **CPU (4 vCPU) + RAM (16 GB):** cộng thêm theo giây thực chạy.
-   - **Nguồn có thể phát sinh chi phí:** Để `min_containers=1` liên tục 24/7 (~$430+/tháng nếu không tắt), hoặc xử lý video dài liên tục, hoặc lưu trữ Volume dung lượng lớn không dọn dẹp. **Khuyến nghị:** Luôn giữ `min_containers=0` ở staging và chỉ bật ấm container trong khung giờ demo/bảo vệ.
+3. **Hiệu năng CPU-only & Cold start:** Container chạy hoàn toàn trên CPU (`device="cpu"`, `2 vCPU`, `8 GB RAM`), không sử dụng GPU nên tốc độ xử lý video (FPS) sẽ thấp hơn GPU và **bắt buộc phải benchmark trên video nghiệm thu thật** ở môi trường staging để xác định thời gian xử lý thực tế trong giới hạn `timeout=600s`. Container tắt sau 60 giây idle (`scaledown_window=60`), lần gọi kế tiếp mất vài giây để khởi động lại và nạp model.
+4. **Chi phí dự kiến trên Modal Starter Free (không cần thêm thẻ thanh toán):**
+   - Gói miễn phí Modal Starter cấp **$30/tháng compute credits**.
+   - **CPU-only (`2 vCPU` + `8 GB RAM`):** chi phí rất thấp theo từng giây thực chạy; **$0 khi idle/scale-to-zero** sau `60s`.
+   - **Nguồn có thể phát sinh tiêu hao credits:** Xử lý video dài liên tục với tần suất cao hoặc lưu trữ Volume dung lượng lớn không dọn dẹp. **Khuyến nghị:** Giữ `scaledown_window=60` và không bật `min_containers=1` khi không demo.
 
 ---
 

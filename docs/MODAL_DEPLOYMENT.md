@@ -50,14 +50,14 @@ Sau khi deploy thành công, Modal sẽ cấp URL HTTPS cố định dạng:
 ---
 
 ## 4. Kiểm thử Staging bắt buộc trước khi duyệt Production
-1. **Health & Model check:**
-   - `GET <MODAL_URL>/api/health` → `HTTP 200`, `core_ready: true`, `device: "cuda:0"`.
+1. **Health & Model check (CPU-only):**
+   - `GET <MODAL_URL>/api/health` → `HTTP 200`, `core_ready: true`, `device: "cpu"` (chạy trên Modal Starter Free CPU-only `2 vCPU / 8 GB RAM`, không yêu cầu GPU hay thẻ thanh toán).
    - `GET <MODAL_URL>/api/auth/status` → `HTTP 200`, `{"authenticated":false,"role":"guest","username":""}`.
 2. **Phân quyền & Tra cứu Guest:**
    - `GET <MODAL_URL>/api/violations` (Guest) → `HTTP 403`.
    - `GET <MODAL_URL>/api/violations/search?plate=12H-019.21&vehicle_type=all` → `HTTP 200`.
-3. **Upload, AI Inference, OCR & Persistence:**
-   - Đăng nhập Admin → tải video nghiệm thu → xác nhận tạo hồ sơ & bằng chứng → khởi động lại container (`modal app stop` / scale-to-zero rồi gọi lại) → xác minh DB và ảnh bằng chứng vẫn tồn tại.
+3. **Upload, AI Inference (CPU-only Benchmark), OCR & Persistence:**
+   - Đăng nhập Admin → tải video nghiệm thu thật → đo thời gian xử lý & FPS trên CPU (`device="cpu"` sẽ chậm hơn GPU, cần benchmark thực tế trong `timeout=600s`) → xác nhận tạo hồ sơ & bằng chứng → khởi động lại container (`scaledown_window=60s` hoặc `modal app stop`) → xác minh DB và ảnh bằng chứng vẫn tồn tại.
 4. **Backup & Restore trên Volume:**
    ```powershell
    .\.venv\Scripts\modal.exe volume get traffic-ai-staging-data /database/traffic_evidence.db backups\modal_staging_verify.db

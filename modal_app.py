@@ -62,7 +62,7 @@ app_secret = modal.Secret.from_name(SECRET_NAME)
 
 
 def _build_image() -> modal.Image:
-    """Build minimal Linux GPU image matching local Python 3.11 + Ultralytics 8.4.208 CBAM."""
+    """Build minimal Linux CPU image matching local Python 3.11 + Ultralytics 8.4.208 CBAM."""
     img = (
         modal.Image.debian_slim(python_version="3.11")
         .apt_install(
@@ -136,11 +136,10 @@ def _prepare_storage_layout() -> None:
 
 @app.function(
     image=image,
-    gpu="T4",
-    cpu=4.0,
-    memory=16384,
+    cpu=2.0,
+    memory=8192,
     timeout=600,
-    scaledown_window=300,
+    scaledown_window=60,
     max_containers=1,  # Strict single-writer guard for SQLite + in-RAM JOB_STATUS
     volumes={MOUNT_PATH: data_volume},
     secrets=[app_secret],
